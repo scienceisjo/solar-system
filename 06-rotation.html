@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* 전자칠판 보정 — 화면이 왼쪽에 몰리는 현상 방지 */
+(function(){try{var sw=screen.width,iw=innerWidth;
+ if(sw>=1600&&iw>0&&sw/iw>1.15)document.querySelector('meta[name=viewport]')
+  .setAttribute('content','width='+sw+', user-scalable=no, viewport-fit=cover');}catch(e){}})();
+</script>
+<meta name="theme-color" content="#ffffff">
+<title>6. 별은 돌지 않았다, 내가 돌았다 · VII. 태양계 · 중1 과학</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ── 발표 크기(2026-09-03) ── 전자칠판·빔에서 글자가 작다는 피드백. 큰 화면에서만 전체를 키운다. */
+@media (min-width:1000px){html{zoom:1.35}}
+
+/* ═══════════════════════════════════════════════════════════════
+   해누리 관측소 일지 — VII. 태양계 공통 프레임 (Meta 흰 캔버스 계열)
+   흰 캔버스 · 헤어라인 · 알약 버튼 · 코발트는 기록·시작 흐름 · 강조는 태양 주황
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+ --bg:#fff; --soft:#f1f4f7; --soft2:#e9eef3; --hair:#ced0d4; --hair-soft:#dee3e9;
+ --ink:#0a1317; --ink2:#1c1e21; --steel:#5d6c7b; --stone:#8595a4; --disabled:#bcc0c4;
+ --primary:#0064e0; --primary-deep:#0457cb; --fb:#1876f2;
+ --accent:#d9822b; --accent-deep:#b8661a; --accent-soft:#fdf1e4;
+ --ok:#31a24c; --warn:#f7b928; --crit:#e41e3f;
+ /* 단원 색 약속 — 개념마다 하나, 단원 내내 고정 */
+ --c1:#d9822b;  /* 태양·햇빛 */
+ --c2:#2a6fdb;  /* 지구 */
+ --c3:#7c6bb5;  /* 달 */
+ --c4:#2f8f6b;  /* 행성·천체 */
+ --c5:#c23b6e;  /* 운동(자전·공전·방향) */
+ --c6:#4b4f5c;  /* 그림자·가려짐 */
+ --disp:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ --mono:"JetBrains Mono",ui-monospace,"Pretendard",monospace;
+ --r:24px; --r-md:16px; --r-sm:8px; --header-h:64px;
+ --shadow-2:rgba(20,22,26,.3) 0px 1px 4px 0px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{background:var(--bg)}
+body{font-family:var(--disp);color:var(--ink2);line-height:1.62;letter-spacing:-.16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(0,100,224,.22)}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
+button{font-family:var(--disp)}
+
+/* ═════════ 표지 ═════════ */
+#cover{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:26px 18px;overflow-y:auto;background:#fff}
+#cover.hide{display:none}
+body.cover-on header.top,body.cover-on main,body.cover-on #app-credit,body.cover-on .prog-list,body.cover-on #toast{display:none!important}
+.cover-in{width:100%;max-width:760px;text-align:center;animation:coverUp .6s cubic-bezier(.22,1,.36,1)}
+@keyframes coverUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.cover-emoji{font-size:clamp(30px,7vw,44px);letter-spacing:.18em;line-height:1}
+.cover-unit{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--accent-deep);
+ background:var(--accent-soft);border-radius:100px;padding:6px 14px}
+.cover-title{font-weight:700;font-size:clamp(28px,6.4vw,52px);line-height:1.14;margin:14px 0 10px;letter-spacing:-1.2px;color:var(--ink)}
+.cover-sub{color:var(--steel);font-size:clamp(14px,2.6vw,17px)}
+.cover-meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps-card{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r);padding:22px 24px;margin:26px auto 0;max-width:560px;text-align:left}
+.steps-card h3{font-size:17px;font-weight:700;text-align:center;color:var(--ink);margin-bottom:14px;letter-spacing:-.3px}
+.steps-card ol{list-style:none;display:grid;gap:11px}
+.steps-card li{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:var(--ink2);line-height:1.5}
+.steps-card li .sn{flex:none;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--ink);color:#fff;margin-top:2px}
+.steps-card li.opt .sn{background:var(--soft);color:var(--steel)}
+.steps-card li b{color:var(--ink)}
+.cover-cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:26px}
+.cover-hint{font-size:12.5px;color:var(--steel)}
+
+/* ═════════ 헤더 · 탭 ═════════ */
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hair-soft)}
+.top-bar{max-width:1180px;margin:0 auto;height:var(--header-h);display:flex;align-items:center;gap:12px;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;background:none;border:0;cursor:pointer;color:inherit;text-align:left;padding:0}
+.brand .logo{width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:19px;background:var(--ink);color:#fff}
+.brand b{font-weight:700;font-size:17px;letter-spacing:-.4px;white-space:nowrap;color:var(--ink)}
+.brand b span{color:var(--accent)}
+.brand .sub{font-size:11px;color:var(--steel);white-space:nowrap}
+@media(max-width:560px){.brand .sub{display:none}.brand b{display:none}.hbtn{width:36px;height:36px;font-size:15px}.head-right{gap:5px}}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.hb-wrap{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hbtn{width:40px;height:40px;border-radius:9999px;display:grid;place-items:center;font-size:17px;background:#fff;border:1px solid var(--hair);color:var(--ink);cursor:pointer;text-decoration:none;transition:.15s}
+.hbtn:hover{background:var(--soft)}
+.hb-lab{font-size:10px;line-height:1.15;white-space:nowrap;font-weight:700;color:var(--steel)}
+@media(max-width:520px){.hb-lab{display:none}}
+body.teacher #tmodeBtn{background:var(--ink);border-color:var(--ink);color:#fff}
+body.lecture #lectBtn{background:var(--accent);border-color:var(--accent);color:#fff}
+.progress-mini{display:flex;align-items:center;gap:9px;cursor:pointer}
+.progress-mini .bar{width:96px;height:8px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.progress-mini .bar>i{display:block;height:100%;width:0;background:var(--primary);transition:width .5s cubic-bezier(.22,1,.36,1)}
+.progress-mini .pct{font-family:var(--mono);font-size:12px;color:var(--ink);font-weight:700;min-width:36px;text-align:right}
+@media(max-width:480px){.progress-mini .bar{width:52px}}
+nav.tabs{max-width:1180px;margin:0 auto;padding:4px 12px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--hair);padding:8px 16px;border-radius:100px;cursor:pointer;white-space:nowrap;transition:.15s}
+nav.tabs button .sn{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;background:var(--soft);color:var(--steel)}
+nav.tabs button:hover{background:var(--soft)}
+nav.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav.tabs button.active .sn{background:#fff;color:var(--ink)}
+nav.tabs button.done .sn{background:var(--ok);color:#fff}
+nav.tabs button.done .sn::after{content:"✓"}
+nav.tabs button.done .sn i{display:none}
+nav.tabs .tab-sep{flex:none;width:1px;height:20px;background:var(--hair);margin:0 4px}
+nav.tabs button.optional{color:var(--steel);border-color:var(--hair-soft)}
+nav.tabs button.optional.active{color:#fff}
+
+/* ═════════ 레이아웃 · 글자 ═════════ */
+main{max-width:1180px;margin:0 auto;padding:22px 16px 90px}
+.panel{display:none;animation:fade .4s ease}
+.panel.show{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.stepline{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.stepline .sbadge{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.3px;color:#fff;background:var(--ink);padding:5px 13px;border-radius:100px;font-weight:700}
+.stepline .swhat{font-size:13px;color:var(--steel)}
+.stepline.opt .sbadge{background:var(--soft);color:var(--ink)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.3px;color:var(--steel);font-weight:700;margin-bottom:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+h1.big{font-weight:700;font-size:clamp(30px,6.4vw,58px);line-height:1.14;letter-spacing:-1.2px;color:var(--ink)}
+h2.sec{font-weight:700;font-size:clamp(22px,4vw,34px);letter-spacing:-.6px;line-height:1.18;margin:0 0 6px;color:var(--ink)}
+h3.card-t{font-size:19px;font-weight:700;letter-spacing:-.3px;color:var(--ink)}
+.lead{font-size:clamp(15px,2.3vw,17.5px);color:var(--ink2);max-width:66ch}
+.lead.wide{max-width:none}
+.muted,.help,.honest{color:var(--steel)}
+.help{font-size:13.5px;margin-top:8px;line-height:1.55}
+.honest{font-size:12.5px;margin-top:8px;display:flex;gap:6px;align-items:flex-start}
+b.k,.k{color:var(--ink);font-weight:800}
+p b.k,li b.k,.lead b.k,.help b.k,.note b.k,td b.k{background:linear-gradient(transparent 60%,rgba(0,100,224,.16) 60%)}
+.t1{color:var(--c1)}.t2{color:var(--c2)}.t3{color:var(--c3)}.t4{color:var(--c4)}.t5{color:var(--c5)}.t6{color:var(--c6)}
+.divider{height:1px;background:var(--hair-soft);margin:22px 0}
+.card{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r);padding:28px}
+@media(max-width:640px){.card{padding:20px;border-radius:20px}}
+.card+.card{margin-top:18px}
+.card.soft{background:var(--soft)}
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:100px;background:var(--soft);color:var(--ink)}
+.badge.warn{background:var(--warn);color:var(--ink)}
+.badge.acc{background:var(--accent-soft);color:var(--accent-deep)}
+.badge.out{background:#fff;border:1px dashed var(--hair);color:var(--steel)}
+.pill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{font-size:13px;padding:6px 13px;border-radius:100px;background:var(--soft);color:var(--ink2)}
+.pill b{color:var(--ink)}
+
+/* 노트 */
+.note{display:flex;gap:12px;align-items:flex-start;border-left:3px solid var(--primary);background:var(--soft);padding:13px 15px;border-radius:0 16px 16px 0;margin-top:14px;font-size:14.5px;color:var(--ink2);position:relative}
+.note .ic{flex:none;font-size:17px;line-height:1.4}
+.note.myth{border-left-color:var(--crit);background:rgba(228,30,63,.06)}
+.note.myth b{color:var(--crit)}
+.note.class{display:none;background:rgba(0,100,224,.05);border:1px dashed var(--primary);border-left:3px solid var(--primary)}
+.note.class b{color:var(--primary-deep)}
+body.teacher .note.class{display:flex}
+body.teacher .note.class::after{content:"교사용";position:absolute;right:12px;top:8px;font-size:10px;color:var(--primary-deep);opacity:.8}
+.note.limit{border-left-color:var(--warn);background:#fff8dc}
+.note.limit b{color:#8a5f0a}
+
+/* 판서 모드 — 🖍️ 를 켜면 문장(.say)이 접히고 키워드 줄(.keyline-s)만 남는다 */
+.keyline-s{display:none;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 20px}
+body.lecture .keyline-s{display:flex}
+body.lecture .say{display:none}
+.keyline-s .kw{font-size:clamp(18px,2.5vw,24px);font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:100px;padding:8px 18px;line-height:1.35}
+.keyline-s .kw.hi{background:var(--ink);border-color:var(--ink);color:#fff}
+.keyline-s .kw.q{border-style:dashed;color:var(--steel)}
+.keyline-s .arw{font-size:22px;color:var(--stone);font-weight:800}
+.keyline-s .memo{flex:1 1 100%;min-height:34px}
+@media print{.say{display:revert!important}.keyline-s{display:flex!important}}
+
+/* 버튼 */
+.btn{font-weight:700;font-size:14px;letter-spacing:-.14px;cursor:pointer;padding:12px 26px;border-radius:100px;border:2px solid var(--ink);background:transparent;color:var(--ink);display:inline-flex;align-items:center;gap:9px;transition:.15s;user-select:none;line-height:1.3}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:#000;color:#fff;border-color:#000}
+.btn.primary:hover{background:#444950;border-color:#444950}
+.btn.blue,#coverGo,#gameStart{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.blue:hover,#coverGo:hover,#gameStart:hover{background:var(--primary-deep);border-color:var(--primary-deep)}
+.btn.ghost{border:2px solid rgba(10,19,23,.14)}
+.btn.ghost:hover{border-color:rgba(10,19,23,.3);background:var(--soft)}
+.btn.sm{padding:8px 16px;font-size:13.5px}
+.btn.xl{font-size:16px;padding:16px 34px}
+.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled,.btn[disabled]{background:var(--disabled);border-color:var(--disabled);color:#fff;cursor:not-allowed;transform:none}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+
+/* 선택지(예측·판별) */
+.choices{display:grid;gap:10px;margin-top:14px}
+.choice{text-align:left;font-size:15.5px;color:var(--ink2);background:#fff;border:1px solid rgba(10,19,23,.14);border-radius:var(--r-sm);padding:14px 16px;cursor:pointer;transition:.15s;display:flex;gap:12px;align-items:center;line-height:1.45}
+.choice .key{flex:none;width:27px;height:27px;border-radius:9999px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;background:var(--soft);color:var(--steel)}
+.choice:hover:not(.done){background:var(--soft);border-color:rgba(10,19,23,.35)}
+.choice.correct{background:rgba(49,162,76,.08);border:2px solid var(--ok)}
+.choice.correct .key{background:var(--ok);color:#fff}
+.choice.wrong{background:rgba(228,30,63,.06);border:2px solid var(--crit)}
+.choice.wrong .key{background:var(--crit);color:#fff}
+.choice.sel{border:2px solid var(--primary);background:rgba(0,100,224,.06)}
+.choice.dim{opacity:.55}
+.choice.done{cursor:default}
+.explain{margin-top:14px;border-radius:var(--r-md);padding:15px 17px;font-size:14.5px;line-height:1.6;border:1px solid var(--hair-soft);background:var(--soft);color:var(--ink2);display:none}
+.explain.show{display:block;animation:fade .3s}
+.explain.ok{background:rgba(49,162,76,.08);border-color:rgba(49,162,76,.55)}
+.explain.no{background:rgba(228,30,63,.06);border-color:rgba(228,30,63,.45)}
+.explain b{color:var(--ink)}
+.explain .why{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:var(--primary-deep);margin-bottom:5px}
+
+/* 실험실 · 무대 · 조작판 */
+.lab{display:grid;grid-template-columns:1fr;gap:16px;background:var(--soft);border:1px solid var(--hair-soft);border-radius:32px;padding:16px}
+@media(min-width:900px){.lab{grid-template-columns:minmax(0,1fr) 300px;align-items:start}.lab .controls{position:sticky;top:calc(var(--header-h) + 60px)}}
+.lab.one{grid-template-columns:1fr}
+.stage{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);overflow:hidden;position:relative}
+.stage.dark{background:#0b1226;border-color:#0b1226}
+.stage .cv-wrap{position:relative;width:100%}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage svg{display:block;width:100%;height:auto}
+.stage .hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;flex-wrap:wrap}
+.stage .tag{font-family:var(--mono);font-size:11.5px;background:rgba(255,255,255,.88);border:1px solid var(--hair-soft);padding:4px 9px;border-radius:8px;color:var(--ink2)}
+.stage.dark .tag{background:rgba(11,18,38,.8);color:#dfe6f5;border-color:#2a3558}
+.stage .hint{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font-size:13px;color:var(--ink2);background:linear-gradient(0deg,rgba(255,255,255,.95),transparent);text-align:center;pointer-events:none}
+.stage.dark .hint{color:#dfe6f5;background:linear-gradient(0deg,rgba(11,18,38,.95),transparent)}
+.controls{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r);padding:18px}
+.controls h4{font-size:15px;font-weight:700;margin-bottom:3px}
+.controls .ctl{margin-top:15px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;color:var(--ink);font-weight:600;margin-bottom:7px}
+.ctl label .val{font-family:var(--mono);font-size:13px;color:var(--primary-deep)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--primary) 0%,var(--primary) var(--p,40%),var(--hair-soft) var(--p,40%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--primary);cursor:grab}
+.seg{display:flex;background:var(--soft);border:1px solid var(--hair-soft);border-radius:100px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{flex:1;font-weight:700;font-size:13.5px;color:var(--ink2);background:transparent;border:0;padding:9px 10px;border-radius:100px;cursor:pointer;transition:.15s;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff}
+.readout{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.readout .r{flex:1;min-width:120px;background:var(--soft);border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:11px 14px}
+.readout .r .lab2{font-size:11.5px;color:var(--steel);letter-spacing:.3px}
+.readout .r .v{font-family:var(--mono);font-size:21px;font-weight:700;color:var(--ink);line-height:1.2}
+.readout .r .v.acc{color:var(--primary-deep)}
+.tog{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--hair);border-radius:100px;padding:7px 14px;cursor:pointer;user-select:none}
+.tog input{width:15px;height:15px;accent-color:var(--primary)}
+.tog.on{border-color:var(--primary);color:var(--ink)}
+
+/* 기록표 · 그래프 */
+.datalog{margin-top:18px;border-top:1px dashed var(--hair);padding-top:16px}
+.dl-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dl-head h4{font-size:16px;font-weight:700}
+.dl-head .btn-row{margin:0;margin-left:auto;flex:none}
+.dtable-wrap{overflow-x:auto;border:1px solid var(--hair-soft);border-radius:var(--r-md);background:#fff}
+.dtable{width:100%;border-collapse:collapse;font-size:14px;min-width:340px}
+.dtable th{background:#fff;color:var(--steel);font-weight:700;font-size:12.5px;padding:9px 10px;text-align:center;border-bottom:1px solid var(--hair-soft);white-space:nowrap}
+.dtable td{padding:8px 10px;text-align:center;color:var(--ink);font-family:var(--mono);border-bottom:1px solid var(--hair-soft);white-space:nowrap}
+.dtable tr:last-child td{border-bottom:0}
+.dtable td.txt{font-family:var(--disp)}
+.dtable td.del{cursor:pointer;color:var(--stone);font-family:var(--disp)}
+.dtable td.del:hover{color:var(--crit)}
+.dtable .empty{color:var(--steel);font-family:var(--disp);padding:18px;font-size:13px}
+.graph-wrap{margin-top:12px;background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);overflow:hidden}
+.graph-wrap canvas,.graph-wrap svg{display:block;width:100%;height:auto}
+
+/* 비교표(교과서식 빈칸) */
+.ctab-wrap{overflow-x:auto;border:1px solid var(--hair-soft);border-radius:var(--r-md);background:#fff;margin-top:14px}
+.ctab{border-collapse:collapse;width:100%;min-width:560px}
+.ctab th,.ctab td{border:1px solid var(--hair-soft);padding:11px 13px;vertical-align:top;font-size:15px;line-height:1.9;color:var(--ink2)}
+.ctab thead th{background:var(--soft);text-align:center;font-weight:700;font-size:16px;color:var(--ink);vertical-align:middle}
+.ctab th.rh{background:var(--soft);width:96px;min-width:96px;text-align:center;font-weight:700;color:var(--ink);vertical-align:middle;line-height:1.4}
+.ctab td.c{text-align:center}
+@media(max-width:560px){.ctab th,.ctab td{padding:9px 10px;font-size:14px}}
+
+/* 그림 슬롯 · 사진 */
+.fig{margin:16px 0 0;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--hair-soft);background:#fff}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{font-size:12.5px;color:var(--steel);padding:10px 14px;line-height:1.5;text-align:center;border-top:1px solid var(--hair-soft)}
+.fig.slot{display:none;border:1px dashed var(--hair);background:var(--soft);padding:22px 18px;text-align:center}
+body.teacher .fig.slot{display:block}
+.fig.slot .fe{font-size:26px;opacity:.6}
+.fig.slot .fn{font-family:var(--mono);font-size:12px;color:var(--primary-deep);margin-top:8px;word-break:break-all}
+.fig.slot .fd{font-size:12.5px;color:var(--steel);margin-top:6px;line-height:1.5}
+.svgfig{margin-top:14px;background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:12px}
+.svgfig svg{display:block;width:100%;height:auto}
+.svgfig .cap{font-size:12.5px;color:var(--steel);text-align:center;margin-top:8px}
+
+/* 영상 */
+.vwrap{margin-top:16px}
+.vlead{font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.vbox{position:relative;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:#000;border:1px solid var(--hair-soft)}
+.vbox.tall{max-width:430px;aspect-ratio:9/16}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:12.5px;color:var(--steel);text-align:center;margin-top:8px}
+
+/* 입력칸 */
+textarea{width:100%;font-family:var(--disp);font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:var(--r-sm);padding:12px 14px;min-height:88px;resize:vertical;outline:none;margin-top:8px;line-height:1.6;transition:.15s}
+textarea:focus{border:2px solid var(--fb);padding:11px 13px}
+textarea::placeholder{color:var(--stone)}
+input[type=text],input[type=number],select{font-family:var(--disp);font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:var(--r-sm);padding:9px 12px;outline:none}
+input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--fb);box-shadow:0 0 0 2px rgba(24,118,242,.2)}
+.savemark{font-size:12.5px;color:var(--ok);font-weight:700;margin-top:6px;display:inline-block;opacity:0;transition:.3s}
+.savemark.on{opacity:1}
+.think{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:16px 18px;margin-top:16px}
+.think .th{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.think .th .req{font-size:11.5px;font-weight:700;color:var(--primary-deep);background:#fff;border:1px solid var(--primary);border-radius:100px;padding:2px 9px}
+.think .cnt{font-size:12px;color:var(--steel);margin-top:4px}
+.think .cnt.ok{color:var(--ok);font-weight:700}
+.checkline{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border:1px solid var(--hair-soft);border-radius:var(--r-md);background:#fff;cursor:pointer;font-size:14.5px;margin-top:8px;color:var(--ink2)}
+.checkline:hover{border-color:var(--ink)}
+.checkline.on{background:rgba(0,100,224,.06);border-color:var(--primary);color:var(--ink)}
+.checkline input{margin-top:4px;accent-color:var(--primary);flex:none}
+
+/* 용어 · 사례 · 링크 카드 */
+.terms{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:720px){.terms{grid-template-columns:repeat(var(--tn,4),1fr)}}
+.term{background:#fff;border:1px solid var(--hair-soft);border-top:3px solid var(--c,var(--primary));border-radius:var(--r-md);padding:14px}
+.term .nm{font-weight:700;font-size:16.5px;margin-bottom:3px;color:var(--ink)}
+.term .de{font-size:13px;color:var(--steel);line-height:1.5}
+.use-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:680px){.use-grid{grid-template-columns:1fr 1fr}}
+.use{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:10px}
+.use .u-t{font-weight:700;font-size:16.5px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.use .u-d{font-size:14px;color:var(--ink2);line-height:1.6}
+.linkcard{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r);padding:18px 20px;transition:.15s}
+.linkcard:hover{background:var(--soft);border-color:var(--hair)}
+.linkcard .lc-t{font-weight:700;font-size:16.5px;color:var(--ink)}
+.linkcard .lc-d{font-size:13.5px;color:var(--steel);margin-top:4px;line-height:1.55}
+
+/* 빈칸(cloze) */
+.cloze-line{font-size:15.5px;line-height:2.1;color:var(--ink2)}
+.cloze-line+.cloze-line{margin-top:6px}
+.cloze{display:inline-block;min-width:56px;text-align:center;padding:2px 12px;margin:0 2px;border-radius:100px;background:var(--soft);border:1px dashed var(--hair);color:transparent;cursor:pointer;font-weight:800;transition:.15s;user-select:none;line-height:1.3}
+.cloze::after{content:"?";font-size:12px;color:var(--steel);font-weight:800}
+.cloze:hover{background:#fff;border-color:var(--ink)}
+.cloze.revealed{border:1px solid;cursor:default;animation:clozePop .42s;background:rgba(0,100,224,.06)}
+.cloze.revealed::after{content:none}
+@keyframes clozePop{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+.cloze-done{display:none;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:700;color:var(--ok)}
+.cloze-set.complete .cloze-done{display:inline-flex;animation:fade .4s}
+.cloze-hint{font-size:12.5px;color:var(--steel);margin-top:10px}
+
+/* 미니 퀴즈 */
+.miniquiz{background:var(--soft);border:1px solid var(--hair-soft);border-radius:var(--r);padding:18px;margin-top:16px}
+.miniquiz .mq-head{display:flex;align-items:center;gap:9px;margin-bottom:4px;flex-wrap:wrap}
+.miniquiz .mq-badge{font-size:12px;font-weight:800;color:#fff;background:var(--ink);padding:4px 10px;border-radius:100px}
+.miniquiz .mq-prog{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--steel)}
+.mq-q{margin-top:14px}
+.mq-q .mq-text{font-size:15px;font-weight:600;margin-bottom:9px;line-height:1.6}
+.mq-q .mq-text .qn{font-family:var(--mono);font-size:11px;color:var(--steel);margin-right:6px}
+.mq-choices{display:grid;gap:8px}
+.mq-opt{text-align:left;font-size:14.5px;color:var(--ink2);background:#fff;border:1px solid rgba(10,19,23,.14);border-radius:var(--r-sm);padding:11px 14px;cursor:pointer;transition:.15s;display:flex;gap:10px;align-items:center;line-height:1.5}
+.mq-opt .k{flex:none;width:24px;height:24px;border-radius:9999px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:12px;background:var(--soft);color:var(--steel)}
+.mq-opt:hover:not(.locked){background:var(--soft);border-color:rgba(10,19,23,.35)}
+.mq-opt.correct{background:rgba(49,162,76,.08);border:2px solid var(--ok)}
+.mq-opt.correct .k{background:var(--ok);color:#fff}
+.mq-opt.wrong{background:rgba(228,30,63,.06);border:2px solid var(--crit)}
+.mq-opt.wrong .k{background:var(--crit);color:#fff}
+.mq-opt.locked{cursor:default}
+.mq-fb{margin-top:9px;font-size:13.5px;line-height:1.55;border-radius:var(--r-sm);padding:11px 13px;display:none}
+.mq-fb.show{display:block;animation:fade .3s}
+.mq-fb.ok{background:rgba(49,162,76,.08);border:1px solid rgba(49,162,76,.55)}
+.mq-fb.no{background:rgba(228,30,63,.06);border:1px solid rgba(228,30,63,.45)}
+.mq-fb b{color:var(--ink)}
+.mq-done{display:none;align-items:center;gap:8px;margin-top:14px;padding:11px 14px;border-radius:var(--r-md);background:rgba(49,162,76,.08);border:1px solid rgba(49,162,76,.55);color:var(--ok);font-weight:700;font-size:14px}
+.miniquiz.alldone .mq-done{display:flex;animation:fade .4s}
+
+/* 확인 문제(형성평가) */
+.game-hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mq-lv{font-size:12px;font-weight:700;padding:4px 10px;border-radius:100px;background:#fff;border:1px solid var(--hair-soft);color:var(--steel)}
+.mq-lv[data-lv="하"]{color:var(--ok)}.mq-lv[data-lv="중"]{color:var(--primary-deep)}.mq-lv[data-lv="상"]{color:var(--crit)}
+.score-box{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;background:var(--soft);border:1px solid var(--hair-soft);padding:6px 13px;border-radius:100px}
+.score-box .lab2{font-size:11px;color:var(--steel);font-weight:400;font-family:var(--disp)}
+.score-box .num{font-size:17px;color:var(--primary)}
+.qfig{margin:12px 0;background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:12px;overflow-x:auto}
+.qfig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.bogi{margin:10px 0 4px;padding:12px 16px;background:var(--soft);border:1px solid var(--hair-soft);border-radius:var(--r-md)}
+.bogi .bogi-t{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid var(--hair);border-radius:100px;padding:2px 10px;margin-bottom:6px;color:var(--ink)}
+.bogi li{list-style:none;display:flex;gap:9px;font-size:14.5px;line-height:1.6;margin:4px 0;color:var(--ink2)}
+.bogi li .bk{flex:none;font-weight:800;color:var(--ink)}
+.eq-ta{min-height:110px}
+.eq-keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.eq-key{font-size:12.5px;font-weight:700;border:1px solid var(--hair);border-radius:100px;padding:3px 10px;color:var(--steel)}
+.eq-key.on{border-color:var(--ok);color:var(--ok)}
+.eq-rub{margin-top:14px;background:var(--soft);border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:14px 16px}
+.eq-h{font-weight:700;font-size:14px;margin:8px 0 6px;color:var(--ink)}
+.eq-model{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-sm);padding:10px 12px;font-size:14.5px;line-height:1.65}
+.eq-item{display:flex;gap:9px;align-items:flex-start;font-size:14px;padding:6px 0;cursor:pointer}
+.eq-item input{margin-top:4px;accent-color:var(--primary)}
+.eq-item .p{margin-left:auto;color:var(--steel);flex:none}
+.eq-rej{font-size:13px;color:var(--steel);margin-top:6px;line-height:1.55}
+.eq-sum{font-weight:800;font-size:15px;margin-top:8px;color:var(--ink)}
+.earned{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.medal{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:8px 13px;border-radius:100px;background:#fff;border:1px solid var(--hair);color:var(--steel);opacity:.55;transition:.4s}
+.medal.got{opacity:1;background:rgba(49,162,76,.08);border-color:var(--ok);color:var(--ok)}
+.medal .e{font-size:18px}
+
+/* 회수 카드 · 진행도 · 토스트 */
+.prog-list{position:fixed;right:14px;top:calc(var(--header-h) + 8px);z-index:60;width:272px;background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:14px 16px;box-shadow:var(--shadow-2);display:none}
+.prog-list.show{display:block;animation:fade .3s}
+.prog-list h4{font-size:15px;font-weight:700;margin-bottom:10px}
+.prog-list li{list-style:none;display:flex;gap:8px;font-size:13px;color:var(--steel);padding:4px 0;line-height:1.45}
+.prog-list li.on{color:var(--ink)}
+.prog-list li .mk{flex:none;color:var(--stone)}
+.prog-list li.on .mk{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:200;background:var(--ink);color:#fff;padding:12px 22px;border-radius:100px;font-weight:600;font-size:14.5px;box-shadow:var(--shadow-2);opacity:0;pointer-events:none;transition:.3s;display:flex;align-items:center;gap:9px;max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.good{box-shadow:inset 0 0 0 2px var(--ok),var(--shadow-2)}
+#toast.bad{box-shadow:inset 0 0 0 2px var(--crit),var(--shadow-2)}
+#toast b{color:#fff}
+
+/* 드래그·분류 공통 */
+.dz{min-height:64px;border:2px dashed var(--hair);border-radius:var(--r-md);padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;background:var(--soft);transition:.15s}
+.dz.over{border-color:var(--primary);background:rgba(0,100,224,.06)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:100px;padding:7px 14px;cursor:grab;user-select:none;touch-action:none;transition:.15s}
+.chip:active{cursor:grabbing}
+.chip.sel{border-color:var(--primary);background:rgba(0,100,224,.08)}
+.chip.ok{border-color:var(--ok);background:rgba(49,162,76,.1)}
+.chip.no{border-color:var(--crit);background:rgba(228,30,63,.08)}
+
+/* 접근성 · 인쇄 */
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.08s!important;scroll-behavior:auto}}
+@media print{
+ #cover,header.top,nav.tabs,#toast,.prog-list,.cta-row,.btn{display:none!important}
+ html{zoom:1}
+ .panel{display:block!important;page-break-after:always}
+ .note.class{display:flex!important}
+ .cloze{color:#111!important;border-style:solid}
+ .cloze::after{content:none}
+}
+
+.duo{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:820px){.duo{grid-template-columns:1fr 1fr}}
+.duo .stage{min-height:300px}
+.duo .ttl{position:absolute;left:12px;top:10px;font-size:13px;font-weight:800;background:rgba(255,255,255,.9);border-radius:100px;padding:4px 11px;color:var(--ink);z-index:2}
+.stage.dark .ttl{background:rgba(11,18,38,.85);color:#dfe6f5}
+.clock{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--ink)}
+.dirgrid{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:14px}
+@media(min-width:900px){.dirgrid{grid-template-columns:repeat(4,1fr)}}
+.dcard{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:10px}
+.dcard svg{display:block;width:100%;height:auto;border-radius:10px}
+.dcard .dsel{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.dcard .dsel button{flex:1;font-size:13px;font-weight:700;padding:6px 4px;border-radius:100px;border:1px solid var(--hair);background:#fff;cursor:pointer;color:var(--ink)}
+.dcard .dsel button.ok{background:rgba(49,162,76,.1);border-color:var(--ok);color:var(--ok)}
+.dcard .dsel button.no{background:rgba(228,30,63,.08);border-color:var(--crit);color:var(--crit)}
+.dcard .dfb{font-size:12.5px;color:var(--steel);margin-top:6px;line-height:1.5;min-height:18px}
+.spin{display:inline-block;animation:spinY 6s linear infinite}
+@keyframes spinY{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <div class="cover-in">
+    <div class="cover-emoji">🌍 🔁 ✨</div>
+    <div><span class="cover-unit">☀️ 중1 과학 · VII. 태양계 · 6차시</span></div>
+    <h1 class="cover-title">별은 돌지 않았다,<br>내가 돌았다</h1>
+    <p class="cover-sub">같은 밤을 지구 위에서, 그리고 우주에서 나란히 본다 — 하늘이 도는 까닭은 하나</p>
+    <div class="cover-meta">
+      <span class="badge">⏱️ 45분</span>
+      <span class="badge">📘 2. 지구와 달 · 238~239쪽</span>
+      <span class="badge warn" id="coverSaved" style="display:none">🔖 이어서 하기</span>
+    </div>
+    <div class="steps-card">
+      <h3>💡 학습 단계 안내</h3>
+      <ol>
+        <li><span class="sn">1</span><div><b>생각 열기</b> — 회전의자 시연 · 북쪽 하늘 별의 움직임 예측</div></li>
+        <li><span class="sn">2</span><div><b>탐구하기</b> — 두 시점 전환기로 밤하늘과 우주를 나란히 관찰</div></li>
+        <li><span class="sn">3</span><div><b>개념 잡기</b> — 천구 · 자전 · 일주 운동 — 빈칸 채우기</div></li>
+        <li><span class="sn">4</span><div><b>적용하기</b> — 동서남북 하늘 사진 4장 방위 판별</div></li>
+        <li><span class="sn">5</span><div><b>확인하기</b> — 확인 문제 6개</div></li>
+        <li class="opt"><span class="sn">+</span><div><b>🌙 더 알아보기</b> — 북극성은 왜 안 움직이나 · 시험에 안 나옴</div></li>
+      </ol>
+    </div>
+    <div class="cover-cta">
+      <button class="btn xl" id="coverGo">관측소 입장 🔭</button>
+      <span class="cover-hint">진행 상황은 이 기기에 자동 저장돼요 · 왼쪽 위 제목을 누르면 이 화면으로 돌아옵니다</span>
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="top-bar">
+    <button class="brand" id="brandBtn" title="표지로 돌아가기">
+      <div class="logo">🔁</div>
+      <div><b>별은 돌지 않았다, <span>내가</span> 돌았다</b><div class="sub">VII. 태양계 · 6차시 · 중1 과학</div></div>
+    </button>
+    <div class="head-right">
+      <span class="hb-wrap"><a class="hbtn" href="index.html" title="단원 허브로">🏠</a><span class="hb-lab">허브페이지로 이동</span></span>
+      <span class="hb-wrap"><button class="hbtn" id="lectBtn" title="판서 모드 — 문장을 접고 키워드만">🖍️</button><span class="hb-lab">판서 모드</span></span>
+      <span class="hb-wrap"><button class="hbtn" id="tmodeBtn" title="교사 모드 — 교실 연결 노트 표시">🧑‍🏫</button><span class="hb-lab">교사노트 on/off</span></span>
+      <div class="progress-mini" id="progWrap" title="진행도 — 누르면 무엇이 남았는지 보여요">
+        <div class="bar"><i id="progBar"></i></div>
+        <div class="pct" id="progPct">0%</div>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabNav">
+    <button data-tab="open" class="active"><span class="sn"><i>1</i></span>생각 열기</button>
+    <button data-tab="sim" class=""><span class="sn"><i>2</i></span>탐구하기</button>
+    <button data-tab="concept" class=""><span class="sn"><i>3</i></span>개념 잡기</button>
+    <button data-tab="apply" class=""><span class="sn"><i>4</i></span>적용하기</button>
+    <button data-tab="check" class=""><span class="sn"><i>5</i></span>확인하기</button>
+    <span class="tab-sep"></span>
+    <button data-tab="more" class="optional"><span class="sn"><i>+</i></span>🌙 더 알아보기</button>
+  </nav>
+</header>
+
+<div class="prog-list" id="progList"><h4>남은 활동</h4><ul id="progItems"></ul></div>
+
+<main>
+<section class="panel" id="panel-open">
+
+  <div class="stepline"><span class="sbadge">STEP 1</span><span class="swhat">생각 열기 · 회전의자 위에서</span></div>
+  <h1 class="big">별은 돌지 않았다,<br>내가 돌았다</h1>
+  <p class="lead say" style="margin-top:16px">교실 회전의자에 앉아 눈을 반쯤 감고 천천히 한 바퀴 돌아 보세요. 칠판, 창문, 친구들이 <b class="k">차례로 지나갑니다.</b>
+   교실이 돈 걸까요, 내가 돈 걸까요? 답은 뻔하죠. 그런데 밤하늘의 별이 <b class="k">하룻밤 사이 자리를 옮기는 것</b>을 보면 우리는 "별이 움직인다"고 말합니다.
+   회전의자와 지구 — 무엇이 다를까요?</p>
+  <div class="keyline-s"><span class="kw">회전의자 → 교실이 지나감</span><span class="arw">=</span><span class="kw hi">지구 자전 → 별이 지나감?</span><span class="memo"></span></div>
+
+  <div class="grid c2" style="margin-top:20px">
+    <div class="card">
+      <div class="eyebrow">즉석 시연</div>
+      <h3 class="card-t">🪑 회전의자 실험</h3>
+      <p class="lead" style="font-size:15.5px;margin-top:8px">한 명이 의자에 앉아 <b class="k">시계 반대 방향</b>(위에서 봤을 때)으로 천천히 돕니다. 앉은 사람에게 묻습니다 — "교실은 어느 쪽으로 도는 것처럼 보이나요?" 반드시 <b class="k">반대 방향</b>이라고 답합니다.
+       움직이는 버스 창밖의 가로수, 마주 선 열차 중 한쪽이 출발할 때의 느낌도 같은 경험이에요. 이런 걸 <b class="k">상대적인 겉보기 운동</b>이라고 합니다.</p>
+      <div class="note class"><span class="ic">💬</span><div><b>교실 연결</b> — 교과서 238쪽 회전목마·휴지통 그림을 대신하는 시연입니다. "내가 도는데 왜 교실이 도는 것처럼 느껴질까?"를 끝까지 학생 말로 받아 내세요. 핵심은 <b class="k">우주에서 바라보는 관점</b>으로 옮겨 가는 것(교육과정 [9과07-03] 해설)이며, 관측자 위도별 차이는 다루지 않습니다.</div></div>
+    </div>
+    <div class="card poe" data-poe="north">
+      <div class="badge" style="margin-bottom:10px">🔮 예측 (Predict)</div>
+      <h3 class="card-t">북쪽 하늘의 별들은 하룻밤 동안 어떻게 움직여 보일까?</h3>
+      <div class="choices">
+        <button class="choice" data-v="a"><span class="key">가</span>움직이지 않는다 — 별은 고정되어 있으니까</button>
+        <button class="choice" data-v="b"><span class="key">나</span>동쪽에서 떠서 서쪽으로 지는 직선에 가까운 길</button>
+        <button class="choice" data-v="c"><span class="key">다</span>북극성을 중심으로 시계 반대 방향으로 원을 그린다</button>
+        <button class="choice" data-v="d"><span class="key">라</span>북극성을 중심으로 시계 방향으로 원을 그린다</button>
+      </div>
+      <div class="explain"></div>
+      <p class="help">2단계 시뮬레이터에서 직접 확인합니다.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <div class="eyebrow">오늘의 목표</div>
+    <h3 class="card-t" style="margin-bottom:14px">이번 시간이 끝나면 이걸 말할 수 있다</h3>
+    <div class="grid c2">
+      <div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:none;width:30px;height:30px;border-radius:9px;background:var(--c5);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:700">1</div>
+        <div><b class="k">별이 하루에 한 바퀴 도는 것처럼 보이는 까닭을 지구의 자전으로 설명할 수 있다</b><br><span class="muted" style="font-size:14px">천체의 일주 운동 = 겉보기 운동</span></div></div>
+      <div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:none;width:30px;height:30px;border-radius:9px;background:var(--c2);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:700">2</div>
+        <div><b class="k">우리나라에서 북쪽·남쪽 하늘의 별이 움직이는 방향을 말할 수 있다</b><br><span class="muted" style="font-size:14px">북쪽 = 북극성 중심 시계 반대 · 남쪽 = 동 → 서</span></div></div>
+    </div>
+    <div class="pill-list"><span class="pill">핵심어 · <b>자전</b></span><span class="pill"><b>천구</b></span><span class="pill"><b>일주 운동</b></span><span class="pill"><b>북극성</b></span><span class="pill"><b>겉보기 운동</b></span></div>
+    <div class="note limit"><span class="ic">📏</span><div><b>여기까지만</b> — 관측하는 사람의 <b class="k">위도</b>(적도·극지방)에 따라 별의 길이 어떻게 달라지는지는 다루지 않습니다. 우리나라 하늘만, 그리고 반드시 <b class="k">우주에서 바라보는 관점</b>으로 설명합니다.</div></div>
+  </div>
+  <div class="cta-row"><button class="btn primary" data-go="sim">2단계 · 두 시점 전환기 →</button></div>
+
+</section>
+
+<section class="panel" id="panel-sim">
+
+  <div class="stepline"><span class="sbadge">STEP 2</span><span class="swhat">탐구하기 · 같은 밤을 두 곳에서 보기</span></div>
+  <h2 class="sec">우주에서 본 지구, 지구에서 본 하늘</h2>
+  <p class="lead say">왼쪽은 <b class="k">우주에서 북극 위</b>를 내려다본 그림입니다. 별들은 아주 멀리 고정되어 있고, 지구 위의 관측자(빨간 점)가 함께 돕니다.
+   오른쪽은 그 관측자가 고개를 들어 본 <b class="k">밤하늘</b>입니다. 시각을 옮기면서 두 화면이 어떻게 함께 바뀌는지 보세요.
+   그리고 「자전 방향을 반대로」 스위치를 켜 보세요 — 하늘의 회전 방향이 <b class="k">무엇에 달려 있는지</b> 한 번에 드러납니다.</p>
+  <div class="keyline-s"><span class="kw">왼쪽 = 우주에서</span><span class="kw">오른쪽 = 지구에서</span><span class="arw">→</span><span class="kw hi">자전 방향을 뒤집으면?</span><span class="memo"></span></div>
+
+  <div class="lab one" style="margin-top:6px">
+    <div class="duo">
+      <div class="stage"><span class="ttl">🛰️ 우주에서 (북극 위)</span><div class="cv-wrap"><canvas id="spaceCv" height="330"></canvas></div><div class="hint">별은 고정 · 지구와 관측자만 돈다</div></div>
+      <div class="stage dark"><span class="ttl" id="skyTtl">🌌 지구에서 · 북쪽 하늘</span><div class="cv-wrap"><canvas id="skyCv" height="330"></canvas></div><div class="hint" id="skyHint">북극성 근처는 거의 제자리, 멀수록 큰 원</div></div>
+    </div>
+    <div class="controls" style="margin-top:12px">
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <div class="clock" id="clock">21:00</div>
+        <div class="seg" style="flex:1;min-width:220px"><button data-sky="N" class="on">북쪽 하늘</button><button data-sky="S">남쪽 하늘</button></div>
+        <button class="btn sm" id="playBtn">▶ 밤새 돌리기</button>
+        <label class="tog" id="revTog"><input type="checkbox" id="rev"> 자전 방향을 반대로</label>
+      </div>
+      <div class="ctl"><label>시각 <span class="val" id="tVal">21:00 (일몰 뒤 3시간)</span></label><input type="range" id="tRange" min="18" max="30" step="0.25" value="21"></div>
+      <div class="readout">
+        <div class="r"><div class="lab2">지구가 돈 각도</div><div class="v acc" id="rAng">45°</div></div>
+        <div class="r"><div class="lab2">1시간에</div><div class="v">15°</div></div>
+        <div class="r"><div class="lab2">하루에</div><div class="v">360° = 한 바퀴</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="badge" style="margin-bottom:10px">📋 관찰 기록 — 확인한 것에 체크</div>
+    <label class="checkline"><input type="checkbox" data-check="c1"><span>북쪽 하늘의 별은 <b class="k">북극성을 중심으로 시계 반대 방향</b>으로 돈다.</span></label>
+    <label class="checkline"><input type="checkbox" data-check="c2"><span>남쪽 하늘의 별은 <b class="k">동쪽(왼쪽)에서 떠서 서쪽(오른쪽)으로</b> 진다.</span></label>
+    <label class="checkline"><input type="checkbox" data-check="c3"><span>자전 방향을 반대로 하면 하늘의 회전 방향도 <b class="k">반대</b>가 된다 — 별은 그대로인데.</span></label>
+    <label class="checkline"><input type="checkbox" data-check="c4"><span>왼쪽 그림에서 별들은 <b class="k">한 번도 움직이지 않았다.</b></span></label>
+    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "별이 실제로 동에서 서로 움직인다"? 왼쪽 화면을 다시 보세요. 별은 제자리이고 <b class="k">지구가 서에서 동으로</b> 돌기 때문에, 지구 위 관측자에게 별이 <b class="k">동에서 서로</b> 도는 것처럼 보일 뿐입니다. 회전의자의 교실과 같아요.</div></div>
+  </div>
+  <div class="think">
+    <div class="th">📝 회전의자와 지구 — 같은 점을 내 말로 <span class="req">10자 이상</span></div>
+    <textarea data-essay="obs" data-min="10" placeholder="예) 의자에서 교실이 반대로 도는 것처럼, 지구가 서→동으로 돌아서 별이 동→서로 도는 것처럼 보인다."></textarea>
+    <div class="cnt"></div><span class="savemark">✔ 저장됨</span>
+  </div>
+  <div class="cta-row"><button class="btn primary" data-go="concept">3단계 · 용어로 정리하기 →</button></div>
+
+</section>
+
+<section class="panel" id="panel-concept">
+
+  <div class="stepline"><span class="sbadge">STEP 3</span><span class="swhat">개념 잡기 · 천구 · 자전 · 일주 운동</span></div>
+  <h2 class="sec">하늘을 설명하는 낱말 세 개</h2>
+  <p class="lead say">지구에서 밤하늘을 보면 별들이 거대한 <b class="k">구의 안쪽</b>에 붙어 있는 것처럼 보입니다. 이 가상의 구를 <b class="k">천구</b>라 하고, 그 중심에 지구가 있다고 생각하면 하늘의 움직임을 쉽게 설명할 수 있어요.
+   지구는 자전축을 중심으로 <b class="k">서쪽에서 동쪽으로</b> 하루에 한 바퀴 돕니다(자전). 그래서 천체는 북극성을 중심으로 하루에 한 바퀴 <b class="k">동쪽에서 서쪽으로</b> 원을 그리며 도는 것처럼 보이는데, 이것이 <b class="k">천체의 일주 운동</b>입니다.</p>
+  <div class="keyline-s"><span class="kw">천구 = 가상의 구</span><span class="kw">자전 = 서 → 동, 하루 한 바퀴</span><span class="arw">→</span><span class="kw hi">일주 운동 = 동 → 서 겉보기</span><span class="memo"></span></div>
+
+  <div class="card">
+    <h3 class="card-t" style="margin-bottom:12px">용어 지도</h3>
+    <div class="terms" style="--tn:3">
+      <div class="term" style="--c:var(--c6)"><div class="nm">천구</div><div class="de">별이 붙어 있는 것처럼 보이는 <b class="k">가상의</b> 구. 실제로 있는 게 아니다. 반지름이 무한대.</div></div>
+      <div class="term" style="--c:var(--c5)"><div class="nm">자전</div><div class="de">지구가 자전축을 중심으로 서 → 동으로 하루 한 바퀴 도는 <b class="k">실제</b> 운동.</div></div>
+      <div class="term" style="--c:var(--c2)"><div class="nm">일주 운동</div><div class="de">자전 때문에 천체가 하루에 한 바퀴 동 → 서로 도는 것처럼 보이는 <b class="k">겉보기</b> 운동.</div></div>
+    </div>
+    <div class="svgfig">
+      <svg viewBox="0 0 720 300" role="img" aria-label="천구 안의 지구. 지구는 서에서 동으로 자전하고, 천구의 별들은 동에서 서로 도는 것처럼 보인다는 모식도">
+        <ellipse cx="360" cy="150" rx="330" ry="130" fill="none" stroke="#ced0d4" stroke-dasharray="6 6"/>
+        <text x="360" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#4b4f5c">천구 (가상의 구)</text>
+        <g fill="#8595a4"><circle cx="80" cy="120" r="3"/><circle cx="130" cy="70" r="2.5"/><circle cx="600" cy="80" r="3"/><circle cx="660" cy="140" r="2.5"/><circle cx="250" cy="260" r="2.5"/><circle cx="500" cy="265" r="3"/><circle cx="40" cy="170" r="2.5"/></g>
+        <circle cx="360" cy="150" r="52" fill="#2a6fdb"/><path d="M330 135 q20 -12 40 -4 q12 8 24 2" stroke="#8fd3a5" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <line x1="360" y1="80" x2="360" y2="220" stroke="#0a1317" stroke-width="2" stroke-dasharray="4 3"/><text x="368" y="78" font-size="12" fill="#0a1317" font-weight="700">자전축</text>
+        <circle cx="360" cy="60" r="6" fill="#ffd166" stroke="#d9822b"/><text x="372" y="58" font-size="12" font-weight="700" fill="#b8661a">북극성 (천구의 북극 근처)</text>
+        <path d="M300 205 a70 30 0 0 0 120 0" fill="none" stroke="#c23b6e" stroke-width="3" marker-end="url(#ar)"/><text x="360" y="245" text-anchor="middle" font-size="13" font-weight="800" fill="#c23b6e">지구 자전 · 서 → 동</text>
+        <path d="M560 110 a200 60 0 0 1 -400 0" fill="none" stroke="#2a6fdb" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ar2)"/><text x="360" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#2a6fdb">별의 일주 운동 · 동 → 서 (겉보기)</text>
+        <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#c23b6e"/></marker><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2a6fdb"/></marker></defs>
+      </svg>
+      <div class="cap">지구가 서 → 동으로 돌면, 지구 위에서는 천구가 동 → 서로 도는 것처럼 보인다.</div>
+    </div>
+  </div>
+
+  <div class="card cloze-set">
+    <div class="badge" style="margin-bottom:10px">✍️ 빈칸을 눌러 확인</div>
+    <p class="cloze-line">지구는 자전축을 중심으로 <span class="cloze" data-ans="서쪽" data-c="c5">　</span>에서 <span class="cloze" data-ans="동쪽" data-c="c5">　</span>으로 하루에 한 바퀴 자전한다.</p>
+    <p class="cloze-line">그래서 천체는 <span class="cloze" data-ans="북극성" data-c="c1">　</span>을 중심으로 하루에 한 바퀴 <span class="cloze" data-ans="동쪽" data-c="c2">　</span>에서 <span class="cloze" data-ans="서쪽" data-c="c2">　</span>으로 도는 것처럼 보인다.</p>
+    <p class="cloze-line">이렇게 지구의 자전으로 하루 동안 나타나는 천체의 겉보기 운동을 천체의 <span class="cloze" data-ans="일주 운동" data-c="c2">　</span>이라고 한다.</p>
+    <p class="cloze-line">우리나라에서 북쪽 하늘을 보면 천체가 북극성을 중심으로 <span class="cloze" data-ans="시계 반대" data-c="c5">　</span> 방향으로 돌고, 남쪽 하늘을 보면 <span class="cloze" data-ans="동쪽" data-c="c2">　</span>에서 서쪽으로 이동하는 것처럼 보인다. 지구는 24시간에 360° 돌므로 별은 1시간에 <span class="cloze" data-ans="15°" data-c="c5">　</span>씩 움직여 보인다.</p>
+    <div class="cloze-done">✅ 이 문단은 다 채웠어요!</div>
+    <p class="cloze-hint">먼저 머릿속으로 답한 뒤에 눌러야 효과가 있어요.</p>
+    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "천구가 진짜로 있는 거대한 구"? 아닙니다. 별들은 저마다 거리가 다른데, 너무 멀어서 한 구면에 붙은 것처럼 보일 뿐이에요. 천구는 설명을 쉽게 하려고 <b class="k">사람이 만든 도구</b>입니다.</div></div>
+    <div class="note class"><span class="ic">💬</span><div><b>교실 연결</b> — 방위 헷갈림 방지: 북쪽을 보고 섰을 때 오른손이 동, 왼손이 서. 남쪽을 보면 반대(왼손이 동). 교과서 239쪽 「북쪽 하늘에 북극성 위치 표시」는 동심원의 중심에 찍는 것이 답입니다.</div></div>
+  </div>
+  <div class="miniquiz" data-quiz="concept"></div>
+  <div class="cta-row"><button class="btn primary" data-go="apply">4단계 · 하늘 사진 방위 판별 →</button></div>
+
+</section>
+
+<section class="panel" id="panel-apply">
+
+  <div class="stepline"><span class="sbadge">STEP 4</span><span class="swhat">적용하기 · 별의 길만 보고 어느 쪽 하늘인지</span></div>
+  <h2 class="sec">별의 길만 보고 방위를 맞힌다</h2>
+  <p class="lead say">카메라를 몇 시간 열어 두고 찍으면 별이 <b class="k">선</b>으로 남습니다. 이 선의 모양은 어느 쪽 하늘을 찍었는지에 따라 다르죠.
+   북쪽은 동심원, 남쪽은 동에서 서로 가는 완만한 활, 동쪽은 오른쪽 위로 비스듬히 떠오르는 선, 서쪽은 오른쪽 아래로 비스듬히 지는 선.
+   왜 그런지는 2단계 시뮬레이터로 돌아가 남쪽 하늘을 켜 보면 압니다.</p>
+  <div class="keyline-s"><span class="kw">북 = 동심원</span><span class="kw">남 = 동 → 서 활</span><span class="kw">동 = 비스듬히 떠오름</span><span class="kw">서 = 비스듬히 짐</span><span class="memo"></span></div>
+
+  <div class="card">
+    <h3 class="card-t">📷 이 사진은 어느 쪽 하늘일까? <span class="badge out" style="margin-left:6px">화살표는 별이 움직인 방향</span></h3>
+    <div class="dirgrid" id="dirGrid"></div>
+    <div class="note class"><span class="ic">💬</span><div><b>교실 연결</b> — 동쪽 하늘과 서쪽 하늘의 구분이 가장 어렵습니다. "동쪽에서는 별이 <b class="k">떠오르니까</b> 선이 위로 올라가고, 서쪽에서는 <b class="k">지니까</b> 아래로 내려간다"로 잡아 주세요. 기울어진 방향(오른쪽 위/오른쪽 아래)은 우리나라 기준이며 위도별 차이는 다루지 않습니다. 이 유형은 시험에 자주 나옵니다(출제 이미지 「별의 일주 운동」 15장).</div></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3 class="card-t">🤔 생각해 보기 — 해시계(앙부일구)</h3>
+    <p class="lead" style="font-size:15.5px;margin-top:8px">조선 시대 앙부일구는 바늘 그림자의 위치로 시각을 읽습니다. 태양도 별처럼 <b class="k">동에서 서로 일주 운동</b>하니 그림자는 일정하게 움직이죠. 그림자가 이렇게 규칙적으로 도는 것이 결국 <b class="k">지구의 자전</b> 때문이라고 말할 수 있을까요? 모둠에서 한 문장으로 정리해 보세요.</p>
+    <div class="think"><div class="th">📝 앙부일구의 원리를 자전과 관련지어 <span class="req">10자 이상</span></div>
+      <textarea data-essay="sundial" data-min="10" placeholder="예) 지구가 자전해서 태양이 동에서 서로 움직여 보이니, 바늘 그림자도 일정하게 돌아 시각을 알 수 있다."></textarea><div class="cnt"></div><span class="savemark">✔ 저장됨</span></div>
+  </div>
+  <div class="cta-row"><button class="btn primary" data-go="check">5단계 · 확인 문제 →</button></div>
+
+</section>
+
+<section class="panel" id="panel-check">
+
+  <div class="stepline"><span class="sbadge">STEP 5</span><span class="swhat">확인하기 · 형성평가</span></div>
+  <h2 class="sec">배운 것을 확인해 봅시다</h2>
+  <p class="lead">객관식 5문항 + 서술형 1문항.</p>
+  <div class="card" style="margin-top:18px">
+    <div id="gameBody"></div>
+    <div class="earned" id="medals">
+      <div class="medal" data-medal="first"><span class="e">🥉</span>첫 정답</div>
+      <div class="medal" data-medal="half"><span class="e">🥈</span>절반 돌파</div>
+      <div class="medal" data-medal="perfect"><span class="e">🥇</span>전부 정답</div>
+    </div>
+  </div>
+  <div class="cta-row"><button class="btn ghost" data-go="more">🌙 더 알아보기 (선택)</button><a class="btn ghost" href="index.html">🏠 허브로</a></div>
+
+</section>
+
+<section class="panel" id="panel-more">
+
+  <div class="stepline opt"><span class="sbadge">선택</span><span class="swhat">더 알아보기 · 시험에 나오지 않습니다</span></div>
+  <h2 class="sec">북극성은 왜 거의 안 움직일까?</h2>
+  <p class="lead">지구 자전축을 북쪽으로 쭉 늘이면 천구와 만나는 점이 있습니다. 그 점(천구의 북극) 바로 곁에 마침 밝은 별 하나가 있어요 — 북극성입니다. 회전의 중심 근처라 거의 제자리처럼 보이죠. 정확히 중심은 아니라서 아주 작은 원을 그리긴 합니다.</p>
+  <div class="grid c2" style="margin-top:18px">
+    <div class="card"><h3 class="card-t">🧭 옛날 뱃사람의 나침반</h3><p class="lead" style="font-size:15.5px;margin-top:8px">북극성은 늘 북쪽에 있으니 밤바다에서 방향을 알려 주는 별이었습니다. 북두칠성 국자 끝 두 별을 이어 다섯 배 늘이면 북극성이 나옵니다. 오늘 밤 직접 찾아보세요.</p></div>
+    <div class="card"><h3 class="card-t">🌀 자전축도 아주 천천히 돈다</h3><p class="lead" style="font-size:15.5px;margin-top:8px">팽이가 비틀거리듯 지구 자전축도 약 2만 6천 년에 한 바퀴 돕니다. 그래서 1만 년쯤 뒤에는 다른 별(직녀성)이 북극성 노릇을 하게 돼요. 지금의 북극성도 영원한 북극성은 아닙니다.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3 class="card-t">🎬 다시, 처음 그 문장</h3>
+    <p class="lead" style="font-size:16.5px;margin-top:10px">「별은 돌지 않았다, 내가 돌았다.」 — 하늘이 움직인 걸까, 내가 움직인 걸까? 이 차시의 답은 분명히 <b class="k">「내가」</b>입니다. 다음 차시에서는 일 년짜리 움직임을, 그다음에는 달의 모양 변화를 같은 질문으로 물어봅니다. 답이 늘 「내가」일까요?</p>
+    <div class="cta-row" style="justify-content:center"><button class="btn ghost" data-go="open">1단계로 돌아가기 ↑</button></div>
+  </div>
+
+</section>
+
+</main>
+
+<div id="toast"></div>
+
+<footer id="app-credit" style="width:100%;box-sizing:border-box;margin:2.5rem 0 0;padding:24px 12px 14px;text-align:center;font-size:12.5px;line-height:1.6;color:#5d6c7b;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid #dee3e9;">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-09-10</span></footer>
+
+<script>
+"use strict";
+/* ═══════════════════════ 설정(페이지별) ═══════════════════════ */
+
+const SAVE='solar_rotation_v1';
+const FIGS={};
+const POE={north:{ans:'c',
+  right:'맞아요. 북쪽 하늘의 별은 북극성을 중심으로 <b>시계 반대 방향</b>으로 원을 그립니다. 왜 그런지 시뮬레이터에서 지구 쪽 화면과 견주어 보세요.',
+  wrong:'직접 보면 다릅니다. 시뮬레이터에서 「밤새 돌리기」를 누르고 북쪽 하늘을 보세요 — 별이 <b>북극성을 중심으로</b> 어느 방향으로 도는지 확인한 뒤, 왼쪽 우주 화면과 무엇이 연결되는지 찾아봅시다.'}};
+const QUIZ_SETS={
+ concept:{title:'낱말 확인',qs:[
+  {q:'천체의 일주 운동이 나타나는 <b>원인</b>은?',ch:[{t:'지구의 자전',ok:1},{t:'별들의 실제 운동',ok:0,why:'별은 제자리입니다. 지구가 돌아서 그렇게 보일 뿐이에요.'},{t:'천구의 회전',ok:0,why:'천구는 가상의 구라 돌 수 없습니다.'},{t:'지구의 공전',ok:0,why:'공전은 일 년짜리 움직임을 만듭니다(다음 차시).'}],why:'하루 한 바퀴의 겉보기 운동은 지구의 <b>자전</b> 때문입니다.'},
+  {q:'우리나라에서 <b>남쪽 하늘</b>을 볼 때 별이 움직이는 방향은?',ch:[{t:'동쪽에서 서쪽으로',ok:1},{t:'서쪽에서 동쪽으로',ok:0,why:'그건 지구가 도는 방향이에요. 별은 반대로 보입니다.'},{t:'북극성을 중심으로 시계 반대',ok:0,why:'그건 북쪽 하늘입니다.'},{t:'움직이지 않는다',ok:0}],why:'남쪽 하늘에서는 별이 동(왼쪽)에서 떠서 서(오른쪽)로 집니다.'}
+ ]}
+};
+const GAME_QS=[
+ {id:'r1',difficulty:'하',intent:'자전의 방향과 주기를 안다.',
+  stem:'지구의 자전에 대한 설명으로 옳은 것은?',
+  ch:[{t:'동쪽에서 서쪽으로 하루에 한 바퀴 돈다',ok:0,why:'방향이 반대입니다. 동→서는 별이 움직여 보이는 방향이에요.'},{t:'서쪽에서 동쪽으로 하루에 한 바퀴 돈다',ok:1},{t:'서쪽에서 동쪽으로 일 년에 한 바퀴 돈다',ok:0,why:'일 년에 한 바퀴는 공전입니다.'},{t:'북극성을 중심으로 돈다',ok:0,why:'지구는 자전축을 중심으로 돕니다. 북극성은 그 축을 늘인 방향에 있을 뿐이에요.'},{t:'태양을 중심으로 하루에 한 바퀴 돈다',ok:0}],
+  why:'지구는 자전축을 중심으로 <b>서 → 동</b>으로 <b>하루</b>에 한 바퀴 자전합니다.'},
+ {id:'r2',difficulty:'중',intent:'북쪽 하늘 일주 운동 사진에서 회전 방향과 중심을 읽는다(출제 이미지 「별의 일주 운동」 유형).',
+  stem:'그림은 우리나라에서 북쪽 하늘을 여러 시간 동안 촬영한 것이다. 이에 대한 설명으로 옳은 것은?',
+  svg:'<svg viewBox="0 0 520 280" width="520" height="280" role="img" aria-label="북쪽 하늘. 점 P를 중심으로 동심원 호들이 그려져 있고, 호마다 시계 반대 방향 화살표가 있다."><rect width="520" height="280" fill="#0b1226"/><g fill="none" stroke="#dfe6f5" stroke-width="2"><path d="M300 90 A60 60 0 0 1 220 100"/><path d="M340 160 A100 100 0 0 1 200 60"/><path d="M370 200 A140 140 0 0 1 130 40"/></g><g fill="#ffd166"><path d="M220 100 l-10 -10 l2 13 z"/><path d="M200 60 l-12 -8 l4 14 z"/><path d="M130 40 l-13 -6 l6 13 z"/></g><circle cx="260" cy="140" r="5" fill="#ffd166"/><text x="272" y="146" font-size="14" font-weight="700" fill="#fff">P</text><text x="260" y="262" text-anchor="middle" font-size="13" fill="#dfe6f5" font-weight="700">북쪽 하늘</text></svg>',
+  ch:[{t:'별들이 P를 중심으로 실제로 회전하고 있다',ok:0,why:'별은 제자리입니다. 지구의 자전 때문에 그렇게 보일 뿐이에요.'},{t:'P는 북극성이며, 별은 시계 반대 방향으로 도는 것처럼 보인다',ok:1},{t:'P는 북극성이며, 별은 시계 방향으로 도는 것처럼 보인다',ok:0,why:'화살표를 보세요. 우리나라 북쪽 하늘에서는 시계 반대 방향입니다.'},{t:'P는 태양이 지는 자리이다',ok:0},{t:'별이 P에서 멀수록 더 천천히 움직여 보인다',ok:0,why:'각도로는 같은 15°/시간이지만 멀수록 원이 커서 더 긴 선을 남깁니다.'}],
+  why:'동심원의 중심 P가 북극성이고, 우리나라 북쪽 하늘에서 별은 <b>시계 반대 방향</b>으로 도는 것처럼 보입니다. 지구가 서→동으로 자전하기 때문입니다.'},
+ {id:'r3',difficulty:'중',intent:'1시간 15°의 일주 운동 각도를 계산한다.',
+  stem:'북쪽 하늘의 어떤 별이 북극성을 중심으로 60°만큼 움직여 보였다면, 걸린 시간은?',
+  ch:[{t:'1시간',ok:0},{t:'2시간',ok:0},{t:'4시간',ok:1},{t:'6시간',ok:0},{t:'12시간',ok:0}],
+  why:'지구는 24시간에 360°, 즉 <b>1시간에 15°</b> 자전합니다. 60° ÷ 15° = 4시간.'},
+ {id:'r4',difficulty:'중',intent:'네 방위 하늘의 별 궤적을 자전 방향과 관련지어 판단한다(합답형).',
+  stem:'우리나라에서 관측한 별의 일주 운동에 대한 설명으로 옳은 것만을 <b>보기</b>에서 있는 대로 고른 것은?',
+  bogi:['동쪽 하늘에서는 별이 비스듬히 떠오르는 것처럼 보인다.','남쪽 하늘에서는 별이 동쪽에서 서쪽으로 이동하는 것처럼 보인다.','별의 일주 운동은 별들이 실제로 지구 둘레를 돌기 때문에 나타난다.'],
+  ch:[{t:'ㄱ',ok:0},{t:'ㄷ',ok:0,why:'ㄷ은 틀렸습니다. 별은 실제로 돌지 않아요.'},{t:'ㄱ, ㄴ',ok:1},{t:'ㄴ, ㄷ',ok:0,why:'ㄷ은 틀렸습니다.'},{t:'ㄱ, ㄴ, ㄷ',ok:0,why:'ㄷ은 틀렸습니다. 일주 운동은 지구 자전에 의한 겉보기 운동입니다.'}],
+  why:'동쪽 하늘에서는 떠오르고(ㄱ), 남쪽 하늘에서는 동→서로 이동합니다(ㄴ). 그러나 이것은 별이 실제로 도는 것이 아니라 <b>지구 자전에 의한 겉보기 운동</b>이므로 ㄷ은 틀렸습니다.'},
+ {id:'r5',difficulty:'상',intent:'우주 관점에서 자전 방향과 겉보기 방향의 관계를 추론한다.',
+  stem:'만약 지구가 지금과 반대로 <b>동쪽에서 서쪽으로</b> 자전한다면, 우리나라에서 관측되는 현상으로 옳은 것은?',
+  ch:[{t:'별의 일주 운동이 사라진다',ok:0,why:'자전이 있는 한 겉보기 운동은 나타납니다. 방향만 바뀌어요.'},{t:'남쪽 하늘의 별이 서쪽에서 떠서 동쪽으로 진다',ok:1},{t:'북쪽 하늘의 별이 여전히 시계 반대 방향으로 돈다',ok:0,why:'자전 방향이 바뀌면 겉보기 회전 방향도 바뀝니다.'},{t:'별들이 실제로 반대 방향으로 움직이기 시작한다',ok:0,why:'별은 지구가 어느 쪽으로 돌든 제자리입니다.'},{t:'하루가 두 배로 길어진다',ok:0}],
+  why:'일주 운동의 방향은 자전 방향의 <b>반대</b>입니다. 자전이 동→서가 되면 별은 서→동으로 움직여 보이므로, 남쪽 하늘에서 별이 서쪽에서 떠서 동쪽으로 집니다. 시뮬레이터의 「자전 방향을 반대로」가 바로 이 상황입니다.'},
+ {id:'r6',type:'essay',difficulty:'중',intent:'회전의자(상대 운동) 비유로 일주 운동이 겉보기 운동임을 설명한다.',
+  stem:'회전의자에 앉아 돌면 교실이 반대 방향으로 도는 것처럼 보인다. 이 경험을 이용하여, 별이 동쪽에서 서쪽으로 도는 것처럼 보이는 까닭을 「자전」과 「겉보기」라는 낱말을 넣어 두 문장으로 쓰시오.',
+  keys:['자전','서쪽에서 동쪽','겉보기'],lines:4,
+  model:'회전의자에서 내가 돌면 멈춰 있는 교실이 반대로 도는 것처럼 보인다. 마찬가지로 지구가 서쪽에서 동쪽으로 자전하기 때문에 제자리에 있는 별이 동쪽에서 서쪽으로 도는 것처럼 보이는 겉보기 운동이 나타난다.',
+  rubric:[{t:'지구가 서쪽에서 동쪽으로 자전한다고 썼다',p:2},{t:'별은 실제로 움직이지 않고 겉보기 운동이라고 썼다',p:2},{t:'회전의자(관측자가 돌면 주위가 반대로 보임)와 연결했다',p:2}],
+  reject:['"별이 실제로 돈다"','자전 방향을 동→서로 쓴 답']}
+];
+function progChecks(){
+  return [
+    {tab:'open',label:'1단계 · 북쪽 하늘 예측',ok:!!S.poe.north},
+    {tab:'sim',label:'2단계 · 관찰 기록 4개 체크',ok:['c1','c2','c3','c4'].every(k=>S.checks[k])},
+    {tab:'sim',label:'2단계 · 회전의자와 지구 비교 쓰기',ok:essayLen('obs')>=10},
+    {tab:'concept',label:'3단계 · 빈칸 모두 채우기',ok:clozeDone()},
+    {tab:'concept',label:'3단계 · 개념 확인',ok:!!S.mini.concept},
+    {tab:'apply',label:'4단계 · 하늘 사진 4장 판별',ok:Object.keys(S.x.dir||{}).length>=4},
+    {tab:'apply',label:'4단계 · 앙부일구 생각 쓰기',ok:essayLen('sundial')>=10},
+    {tab:'check',label:'5단계 · 확인 문제 완주',ok:(S.played||0)>0}
+  ];
+}
+
+
+/* ═══════════════════════ 공통 엔진 ═══════════════════════ */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const TAU=Math.PI*2;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CS=getComputedStyle(document.documentElement);
+const C=['primary','accent','c1','c2','c3','c4','c5','c6','ink','steel','stone','hair','ok','crit','soft']
+  .reduce((o,k)=>(o[k]=CS.getPropertyValue('--'+k).trim(),o),{});
+const TABS=$$('#tabNav button').map(b=>b.dataset.tab);
+
+function fit(cv,hAttr){
+  const dpr=Math.min(devicePixelRatio||1,2.5);
+  const w=cv.clientWidth||cv.parentElement.clientWidth||320;
+  const h=hAttr||parseInt(cv.getAttribute('height'))||240;
+  cv.style.height=h+'px';
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w,h};
+}
+const A={ctx:null,
+  ensure(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+    if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();return this.ctx;},
+  blip(f=600,d=.08,type='sine',vol=.14){const c=this.ensure();if(!c)return;
+    const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(c.destination);
+    const t=c.currentTime;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.03);},
+  correct(){this.blip(660,.11);setTimeout(()=>this.blip(880,.13),85);setTimeout(()=>this.blip(1170,.18),190);},
+  wrong(){this.blip(200,.2,'sawtooth',.09);setTimeout(()=>this.blip(150,.24,'sawtooth',.07),130);},
+  pop(){this.blip(440,.05,'triangle',.12);},
+  win(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>this.blip(f,.22,'sine',.14),i*110));}
+};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>A.ensure(),{once:true}));
+
+/* ── 상태 ── */
+let S=load()||{};
+S.tab=S.tab||TABS[0];S.visited=S.visited||{};S.cloze=S.cloze||{};S.mini=S.mini||{};S.medals=S.medals||{};
+S.essays=S.essays||{};S.checks=S.checks||{};S.poe=S.poe||{};S.best=S.best||0;S.eq=S.eq||{};S.x=S.x||{};
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(S));}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(SAVE));}catch(e){return null;}}
+let CLOZE_TOTAL=0;
+const essayLen=k=>((S.essays[k]||'').trim().length);
+const clozeDone=()=>CLOZE_TOTAL>0&&Object.keys(S.cloze).length>=CLOZE_TOTAL;
+const miniDone=()=>Object.keys(QUIZ_SETS||{}).every(k=>S.mini[k]);
+
+function updateProgress(){
+  const c=progChecks();
+  const pct=c.length?Math.round(c.filter(x=>x.ok).length/c.length*100):0;
+  $('#progBar').style.width=pct+'%';$('#progPct').textContent=pct+'%';
+  const ul=$('#progItems');
+  if(ul)ul.innerHTML=c.map(x=>`<li class="${x.ok?'on':''}"><span class="mk">${x.ok?'✔':'○'}</span>${x.label}</li>`).join('');
+  const byTab={};
+  c.forEach(x=>{if(!x.tab)return;byTab[x.tab]=byTab[x.tab]||[];byTab[x.tab].push(x.ok);});
+  $$('#tabNav button').forEach(b=>{const arr=byTab[b.dataset.tab];b.classList.toggle('done',!!arr&&arr.every(Boolean));});
+  if(pct===100&&!S.done100){S.done100=1;save();setTimeout(()=>{toast('오늘 활동을 전부 마쳤어요! 🎉','good');A.win();},300);}
+}
+let toastT;
+function toast(msg,kind=''){const el=$('#toast');el.innerHTML=msg;el.className='show '+kind;clearTimeout(toastT);toastT=setTimeout(()=>el.className='',2400);}
+
+/* ── 탭 ── */
+const tabSims={};TABS.forEach(t=>tabSims[t]=[]);
+const SIM={add(tab,obj){(tabSims[tab]=tabSims[tab]||[]).push(obj);}};
+function stopAll(){for(const k in tabSims)tabSims[k].forEach(s=>s.stop&&s.stop());}
+function showTab(id,noScroll){
+  if(!TABS.includes(id))return;
+  $$('.panel').forEach(p=>p.classList.remove('show'));
+  $('#panel-'+id).classList.add('show');
+  $$('#tabNav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  S.tab=id;S.visited[id]=true;save();updateProgress();
+  stopAll();
+  /* rAF 는 숨은 탭에서 잠들 수 있어 setTimeout 으로 깨운다 */
+  setTimeout(()=>(tabSims[id]||[]).forEach(s=>{s.resize&&s.resize();s.start&&s.start();}),0);
+  if(!noScroll)scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+}
+$('#tabNav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.tab);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){A.ensure();showTab(b.dataset.go);}});
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{(tabSims[S.tab]||[]).forEach(s=>s.resize&&s.resize());},180);});
+
+/* ── 표지 ── */
+function refreshCover(){
+  const any=progChecks().some(x=>x.ok);
+  $('#coverSaved').style.display=any?'inline-flex':'none';
+  $('#coverGo').textContent=any?`이어서 하기 (${$('#progPct').textContent}) 🔭`:'관측소 입장 🔭';
+}
+function openCover(){refreshCover();$('#cover').classList.remove('hide');document.body.classList.add('cover-on');stopAll();}
+function closeCover(){$('#cover').classList.add('hide');document.body.classList.remove('cover-on');S.entered=true;save();A.ensure();A.pop();showTab(S.tab||TABS[0],true);}
+$('#coverGo').addEventListener('click',closeCover);
+$('#brandBtn').addEventListener('click',openCover);
+
+/* ── 교사 모드 · 판서 모드 (기기 단위 설정) ── */
+(function(){
+  const on=localStorage.getItem('teacherMode')==='1';document.body.classList.toggle('teacher',on);
+  $('#tmodeBtn').addEventListener('click',()=>{const now=!document.body.classList.contains('teacher');
+    document.body.classList.toggle('teacher',now);localStorage.setItem('teacherMode',now?'1':'0');
+    toast(now?'교사 모드 ON — 교실 연결 노트가 보입니다 🧑‍🏫':'교사 모드 OFF — 학생 화면입니다 🎒');});
+  const lec=localStorage.getItem('lectureMode')==='1';document.body.classList.toggle('lecture',lec);
+  $('#lectBtn').addEventListener('click',()=>{const now=!document.body.classList.contains('lecture');
+    document.body.classList.toggle('lecture',now);localStorage.setItem('lectureMode',now?'1':'0');
+    toast(now?'판서 모드 ON — 키워드만 남기고 문장을 접었어요 🖍️':'판서 모드 OFF — 문장 설명이 보입니다');
+    (tabSims[S.tab]||[]).forEach(s=>s.resize&&s.resize());});
+})();
+(function(){const wrap=$('#progWrap'),list=$('#progList');wrap.addEventListener('click',()=>list.classList.toggle('show'));
+  document.addEventListener('click',e=>{if(!list.contains(e.target)&&!wrap.contains(e.target))list.classList.remove('show');});})();
+
+/* ── 그림 슬롯 ── */
+(function(){
+  $$('[data-fig]').forEach(el=>{
+    const key=el.dataset.fig,src=(typeof FIGS!=='undefined'&&FIGS[key])||'',alt=el.dataset.alt||'',cap=el.dataset.cap||'';
+    const keep=el.innerHTML;
+    const slot=()=>{el.classList.add('slot');el.innerHTML=`<div class="fe">🖼️</div><div class="fn">${src||'img/'+key+'.jpg'}</div><div class="fd">${alt}</div>`;};
+    if(!src){slot();return;}
+    const im=new Image();
+    im.onload=()=>{el.classList.remove('slot');el.innerHTML=`<img src="${src}" alt="${alt.replace(/"/g,'&quot;')}" loading="lazy">`+keep+(cap?`<figcaption>${cap}</figcaption>`:'');};
+    im.onerror=slot;im.src=src;
+  });
+})();
+
+/* ── 예측(POE) — <div class="poe" data-poe="키"> 안의 .choice[data-v] ── */
+(function(){
+  $$('.poe').forEach(box=>{
+    const key=box.dataset.poe,cfg=(typeof POE!=='undefined'&&POE[key])||null,exp=$('.explain',box);
+    function lock(pick){
+      $$('.choice',box).forEach(b=>{b.classList.add('done');
+        if(cfg&&cfg.ans){if(b.dataset.v===cfg.ans)b.classList.add('correct');else if(b.dataset.v===pick)b.classList.add('wrong');else b.classList.add('dim');}
+        else{b.classList.toggle('sel',b.dataset.v===pick);}});
+      if(exp&&cfg){const ok=!cfg.ans||pick===cfg.ans;exp.className='explain show '+(cfg.ans?(ok?'ok':'no'):'');
+        exp.innerHTML=`<div class="why">${cfg.ans?(ok?'✅ 예측 적중':'🔍 다시 생각해 보기'):'💭 내 예상을 기억해 두세요'}</div>${(cfg.why&&cfg.why[pick])||(ok?cfg.right:cfg.wrong)||''}`;}
+    }
+    box.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b||S.poe[key])return;
+      S.poe[key]=b.dataset.v;save();updateProgress();
+      if(cfg&&cfg.ans)(S.poe[key]===cfg.ans?A.correct:A.wrong).call(A);else A.pop();
+      lock(S.poe[key]);});
+    if(S.poe[key])lock(S.poe[key]);
+  });
+})();
+
+/* ── 빈칸(cloze) ── */
+(function(){
+  const all=$$('.cloze');CLOZE_TOTAL=all.length;
+  all.forEach((cz,i)=>{
+    const reveal=silent=>{if(cz.classList.contains('revealed'))return;
+      cz.textContent=cz.dataset.ans;
+      const col=CS.getPropertyValue('--'+(cz.dataset.c||'primary')).trim()||C.primary;
+      cz.style.color=col;cz.style.borderColor=col;cz.classList.add('revealed');
+      if(!silent)A.blip(720,.08);S.cloze[i]=1;save();
+      const set=cz.closest('.cloze-set');
+      if(set&&$$('.cloze',set).every(x=>x.classList.contains('revealed'))){set.classList.add('complete');if(!silent)A.pop();}
+      updateProgress();};
+    cz.addEventListener('click',()=>reveal(false));
+    if(S.cloze[i])reveal(true);
+  });
+})();
+
+/* ── 미니 퀴즈 ── */
+(function(){
+  function build(host,key){
+    const set=(typeof QUIZ_SETS!=='undefined')&&QUIZ_SETS[key];if(!set)return;
+    let done=0;const total=set.qs.length;
+    host.innerHTML=`<div class="mq-head"><span class="mq-badge">✅ 개념 확인</span><span style="font-weight:700">${set.title}</span><span class="mq-prog" data-prog>0/${total}</span></div>`;
+    set.qs.forEach((q,qi)=>{
+      const qEl=document.createElement('div');qEl.className='mq-q';
+      qEl.innerHTML=`<div class="mq-text"><span class="qn">Q${qi+1}.</span>${q.q}</div><div class="mq-choices"></div><div class="mq-fb"></div>`;
+      const cw=$('.mq-choices',qEl),fb=$('.mq-fb',qEl);let answered=false,solved=false;
+      const idxs=q.ch.map((c,i)=>i);if(!q.fixed)idxs.sort(()=>Math.random()-.5);
+      idxs.forEach((idx,n)=>{const c=q.ch[idx];const b=document.createElement('button');b.className='mq-opt';
+        b.innerHTML=`<span class="k">${'①②③④⑤'[n]}</span>${c.t}`;
+        b.addEventListener('click',()=>{if(answered||solved)return;answered=true;
+          if(c.ok){solved=true;b.classList.add('correct');$$('.mq-opt',cw).forEach(x=>x.classList.add('locked'));A.correct();
+            fb.className='mq-fb show ok';fb.innerHTML=`<b>정답!</b> ${q.why}`;done++;upd();}
+          else{b.classList.add('wrong');A.wrong();fb.className='mq-fb show no';fb.innerHTML=`<b>다시 생각해 볼까요.</b> ${c.why||q.why}`;
+            setTimeout(()=>{answered=false;b.classList.remove('wrong');},1500);}});
+        cw.appendChild(b);});
+      host.appendChild(qEl);});
+    const d=document.createElement('div');d.className='mq-done';d.innerHTML='🏅 개념 확인 완료!';host.appendChild(d);
+    function upd(){const p=host.querySelector('[data-prog]');if(p)p.textContent=done+'/'+total;
+      if(done>=total){host.classList.add('alldone');if(!S.mini[key]){S.mini[key]=1;save();updateProgress();toast('개념 확인 완료! ✅','good');}}}
+  }
+  $$('.miniquiz').forEach(h=>build(h,h.dataset.quiz));
+})();
+
+/* ── 서술 답란 자동 저장 · 체크 목록 ── */
+$$('textarea[data-essay]').forEach(t=>{const k=t.dataset.essay;t.value=S.essays[k]||'';let tm;
+  const cnt=t.parentElement.querySelector('.cnt'),need=+(t.dataset.min||10);
+  const paint=()=>{if(cnt){const n=t.value.trim().length;cnt.textContent=n>=need?'✔ 충분히 썼어요 ('+n+'자)':n+'자 / '+need+'자 이상';cnt.classList.toggle('ok',n>=need);}};
+  t.addEventListener('input',()=>{S.essays[k]=t.value;save();updateProgress();paint();
+    const m=t.parentElement.querySelector('.savemark');if(m){m.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>m.classList.remove('on'),1200);}});
+  paint();});
+$$('.checkline').forEach(l=>{const inp=$('input',l),k=inp.dataset.check;if(!k)return;
+  inp.checked=!!S.checks[k];l.classList.toggle('on',inp.checked);
+  inp.addEventListener('change',()=>{S.checks[k]=inp.checked?1:0;l.classList.toggle('on',inp.checked);save();updateProgress();if(inp.checked)A.pop();});});
+
+/* ── 확인 문제(형성평가): 객관식 5지 · 합답형 · 서술형 자기 채점 ── */
+(function(){
+  const host=$('#gameBody');if(!host||typeof GAME_QS==='undefined')return;
+  let idx=0,scoreNow=0,hits=0;
+  const maxScore=()=>GAME_QS.reduce((a,q)=>a+(q.type==='essay'?20:10),0);
+  function medal(k){if(S.medals[k])return;S.medals[k]=1;save();const el=$(`.medal[data-medal="${k}"]`);if(el)el.classList.add('got');}
+  function paintMedals(){Object.keys(S.medals).forEach(k=>{const el=$(`.medal[data-medal="${k}"]`);if(el)el.classList.add('got');});}
+  function hud(q){return `<div class="game-hud"><span class="badge">문제 ${idx+1} / ${GAME_QS.length}</span>
+    <span class="mq-lv" data-lv="${q.difficulty||'중'}">난이도 ${q.difficulty||'중'}</span>${q.type==='essay'?'<span class="mq-lv" style="color:var(--primary-deep)">서술형 · 자기 채점</span>':''}
+    <span class="score-box" style="margin-left:auto"><span class="lab2">점수</span><span class="num">${scoreNow}</span></span></div>`;}
+  function paintIntro(){
+    host.innerHTML=`<div style="text-align:center;padding:26px 10px">
+      <p class="lead" style="margin:0 auto 6px;max-width:none">문항 ${GAME_QS.length}개 · 객관식은 10점, 서술형은 자기 채점 20점</p>
+      <p class="help" style="margin-bottom:18px">틀려도 점수에 안 들어갑니다. 어디가 헷갈리는지 찾는 게 목적이에요. 최고 기록 <b class="k">${S.best||0}</b> / ${maxScore()}</p>
+      <button class="btn" id="gameStart">확인 문제 시작</button></div>`;
+    $('#gameStart').addEventListener('click',()=>{idx=0;scoreNow=0;hits=0;paint();});
+  }
+  function advance(){idx++;if(idx>=GAME_QS.length)end();else paint();}
+  function paint(){const q=GAME_QS[idx];if(q.type==='essay')paintEssay();else paintMC();host.scrollIntoView({block:'start',behavior:reduceMotion?'auto':'smooth'});}
+  function paintMC(){
+    const q=GAME_QS[idx];
+    host.innerHTML=`${hud(q)}<div class="mq-q" style="margin-top:6px"><div class="mq-text" style="font-size:16.5px;font-weight:700;line-height:1.7">${q.stem}</div>
+      ${q.svg?`<div class="qfig">${q.svg}</div>`:''}${q.bogi?`<div class="bogi"><span class="bogi-t">보기</span><ul>${q.bogi.map((b,i)=>`<li><span class="bk">${'ㄱㄴㄷㄹ'[i]}.</span><span>${b}</span></li>`).join('')}</ul></div>`:''}
+      <div class="mq-choices"></div><div class="mq-fb"></div></div><div class="cta-row" id="nextRow" style="display:none"><button class="btn primary" id="nextBtn">다음 문제 →</button></div>`;
+    const cw=$('.mq-choices',host),fb=$('.mq-fb',host);let locked=false;
+    q.ch.forEach((c,n)=>{const b=document.createElement('button');b.className='mq-opt';b.dataset.ok=c.ok?'1':'0';
+      b.innerHTML=`<span class="k">${'①②③④⑤'[n]}</span>${c.t}`;
+      b.addEventListener('click',()=>{if(locked)return;locked=true;$$('.mq-opt',cw).forEach(x=>x.classList.add('locked'));
+        if(c.ok){b.classList.add('correct');A.correct();scoreNow+=10;hits++;if(hits===1)medal('first');
+          fb.className='mq-fb show ok';fb.innerHTML=`<b>정답!</b> ${q.why}`;}
+        else{b.classList.add('wrong');A.wrong();$$('.mq-opt',cw).forEach(x=>{if(x.dataset.ok==='1')x.classList.add('correct');});
+          fb.className='mq-fb show no';fb.innerHTML=`<b>아쉬워요.</b> ${c.why?c.why+' ':''}${q.why}`;}
+        $('#nextRow').style.display='flex';$('.score-box .num',host).textContent=scoreNow;});
+      cw.appendChild(b);});
+    $('#nextBtn').addEventListener('click',advance);
+  }
+  function paintEssay(){
+    const q=GAME_QS[idx];const saved=S.eq[q.id]||'',total=q.rubric.reduce((a,r)=>a+r.p,0);
+    host.innerHTML=`${hud(q)}<p class="mq-text" style="margin-top:8px;font-size:16.5px;font-weight:700;line-height:1.7">${q.stem}</p>
+      ${q.svg?`<div class="qfig">${q.svg}</div>`:''}
+      <textarea class="eq-ta" id="eqTa" rows="${q.lines||4}" placeholder="내 문장으로 써 보세요 — 꼭 들어갈 낱말: ${q.keys.join(', ')}"></textarea>
+      <div class="eq-keys" id="eqKeys"></div>
+      <div class="cta-row" id="eqOpenRow"><button class="btn primary" id="eqOpen">✍️ 다 썼어요 — 채점 기준 열기</button></div>
+      <div class="eq-rub" id="eqRub" hidden>
+        <div class="eq-h">✍️ 모범 답안</div><div class="eq-model">${q.model}</div>
+        <div class="eq-h">✅ 채점 기준 — 내 답에 들어 있으면 체크</div>
+        ${q.rubric.map(r=>`<label class="eq-item"><input type="checkbox" data-p="${r.p}"><span>${r.t}</span><span class="p">${r.p}점</span></label>`).join('')}
+        ${q.reject&&q.reject.length?`<div class="eq-rej">🧑‍🏫 불인정·감점 예 — ${q.reject.join(' · ')}</div>`:''}
+        <div class="eq-sum" id="eqSum">0점 / ${total}점</div>
+        <div class="cta-row"><button class="btn primary" id="eqDone">채점 완료 → 다음</button></div>
+      </div>`;
+    const ta=$('#eqTa'),keys=$('#eqKeys');ta.value=saved;
+    const paintKeys=()=>{keys.innerHTML=q.keys.map(k=>'<span class="eq-key'+(ta.value.indexOf(k)>=0?' on':'')+'">'+(ta.value.indexOf(k)>=0?'✓ ':'')+k+'</span>').join('');};
+    ta.addEventListener('input',()=>{S.eq[q.id]=ta.value;save();paintKeys();});paintKeys();
+    const pts=()=>{let p=0;$$('.eq-item input',host).forEach(c=>{if(c.checked)p+=+c.dataset.p;});return p;};
+    $$('.eq-item input',host).forEach(c=>c.addEventListener('change',()=>{$('#eqSum').textContent=pts()+'점 / '+total+'점';}));
+    $('#eqOpen').addEventListener('click',()=>{if(ta.value.trim().length<10){toast('먼저 <b>한두 문장</b>이라도 써 본 뒤 열어요 ✍️');return;}
+      $('#eqRub').hidden=false;$('#eqOpenRow').style.display='none';A.pop();});
+    let done=false;
+    $('#eqDone').addEventListener('click',()=>{if(done)return;done=true;const p=pts(),pass=p/total>=0.6;
+      if(pass){scoreNow+=20;hits++;A.correct();}else A.wrong();
+      toast(pass?'서술형 <b>'+p+'점 / '+total+'점</b> — 통과! ✅':'서술형 <b>'+p+'점 / '+total+'점</b> — 모범 답안과 견주어 보완해 보세요 ✍️',pass?'good':'');
+      advance();});
+  }
+  function end(){
+    const perfect=scoreNow===maxScore();if(perfect)medal('perfect');if(hits>=Math.ceil(GAME_QS.length/2))medal('half');
+    if(scoreNow>(S.best||0)){S.best=scoreNow;}S.played=(S.played||0)+1;save();updateProgress();perfect?A.win():A.pop();
+    host.innerHTML=`<div style="text-align:center;padding:26px 10px"><div style="font-size:44px">${perfect?'🏆':(hits>=GAME_QS.length/2?'🎉':'💪')}</div>
+      <h3 class="card-t" style="margin:10px 0 6px">${perfect?'전부 정답! 완벽해요':(hits>=GAME_QS.length/2?'절반 넘게 맞혔어요':'틀린 문제를 다시 봐요')}</h3>
+      <p class="lead" style="margin:0 auto 16px;max-width:none">점수 <b class="k">${scoreNow}</b> / ${maxScore()} · 최고 기록 <b class="k">${S.best||0}</b></p>
+      <button class="btn" id="gameAgain">다시 풀기 ↺</button></div>`;
+    $('#gameAgain').addEventListener('click',()=>{idx=0;scoreNow=0;hits=0;paint();});
+  }
+  paintIntro();paintMedals();
+})();
+
+/* ── 드래그 칩 → 영역(.dz) 공통 (포인터 이벤트 = 터치 OK) ── */
+window.makeDnD=function(root,onDrop){
+  let drag=null,ghost=null;
+  root.addEventListener('pointerdown',e=>{const ch=e.target.closest('.chip');if(!ch||ch.classList.contains('lock'))return;
+    drag=ch;ch.setPointerCapture&&ch.setPointerCapture(e.pointerId);
+    ghost=ch.cloneNode(true);ghost.style.cssText='position:fixed;pointer-events:none;z-index:300;opacity:.9;transform:translate(-50%,-50%)';
+    document.body.appendChild(ghost);ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';ch.classList.add('sel');e.preventDefault();});
+  root.addEventListener('pointermove',e=>{if(!drag)return;ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+    $$('.dz',root).forEach(z=>{const r=z.getBoundingClientRect();z.classList.toggle('over',e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom);});});
+  const up=e=>{if(!drag)return;const z=$$('.dz',root).find(z=>z.classList.contains('over'));
+    $$('.dz',root).forEach(x=>x.classList.remove('over'));ghost.remove();ghost=null;drag.classList.remove('sel');
+    if(z)onDrop(drag,z);drag=null;};
+  root.addEventListener('pointerup',up);root.addEventListener('pointercancel',up);
+};
+
+/* ═══════════════════════ 페이지 스크립트 ═══════════════════════ */
+
+/* ── 2단계 · 두 시점 전환기 ── */
+(function(){
+  const sCv=$('#spaceCv'),kCv=$('#skyCv');if(!sCv)return;
+  let sc,kc,raf=null,playing=false,t=21,sky='N',rev=false;
+  const STARS=[];{let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+    for(let i=0;i<70;i++)STARS.push({a:rnd()*TAU,d:0.12+rnd()*0.88,s:1+rnd()*1.8});}
+  const range=$('#tRange');
+  function hh(x){const h=Math.floor(x)%24,m=Math.round((x%1)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  function label(){$('#clock').textContent=hh(t);$('#tVal').textContent=hh(t)+(t<24?' (일몰 뒤 '+Math.round(t-18)+'시간)':' (자정 넘어)');
+    const ang=(t-18)*15;$('#rAng').textContent=ang.toFixed(0)+'°';range.value=t;range.style.setProperty('--p',((t-18)/12*100)+'%');}
+  function resize(){sc=fit(sCv);kc=fit(kCv);draw();}
+  function draw(){
+    if(!sc||!kc){sc=fit(sCv);kc=fit(kCv);}
+    const ang=(t-18)*15*Math.PI/180*(rev?-1:1);
+    /* 우주 시점 */
+    {const {ctx,w,h}=sc;ctx.clearRect(0,0,w,h);const cx=w/2,cy=h/2,R=Math.min(w,h)*0.44;
+     ctx.fillStyle='#f1f4f7';ctx.fillRect(0,0,w,h);
+     /* 먼 별 (고정) */
+     STARS.forEach(s=>{const r=R*1.02+s.d*(Math.min(w,h)*0.06)+18;const x=cx+Math.cos(s.a)*r*1.18,y=cy+Math.sin(s.a)*r;if(x<4||x>w-4||y<4||y>h-4)return;ctx.fillStyle='#8595a4';ctx.beginPath();ctx.arc(x,y,s.s*.7,0,TAU);ctx.fill();});
+     /* 태양 방향 & 밤 */
+     const er=R*0.42;ctx.save();ctx.translate(cx,cy);
+     ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(-R*1.9,0,R*.7,0,TAU);ctx.fill();
+     ctx.fillStyle='#b8661a';ctx.font='700 12px Pretendard';ctx.textAlign='left';ctx.fillText('← 태양 쪽',-R-2,-er-10);
+     /* 지구 */
+     ctx.rotate(ang);
+     ctx.fillStyle='#2a6fdb';ctx.beginPath();ctx.arc(0,0,er,0,TAU);ctx.fill();
+     ctx.fillStyle='#8fd3a5';ctx.beginPath();ctx.ellipse(-er*.3,-er*.2,er*.28,er*.18,0.4,0,TAU);ctx.fill();ctx.beginPath();ctx.ellipse(er*.35,er*.3,er*.2,er*.14,-0.5,0,TAU);ctx.fill();
+     /* 관측자 */
+     const ox=er*Math.cos(Math.PI/2),oy=er*Math.sin(Math.PI/2);
+     ctx.fillStyle='#e41e3f';ctx.beginPath();ctx.arc(0,-er,6,0,TAU);ctx.fill();
+     /* 관측자의 '위' 방향(천정) 화살 */
+     ctx.strokeStyle='#e41e3f';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(0,-er);ctx.lineTo(0,-R*1.05);ctx.stroke();ctx.setLineDash([]);
+     ctx.restore();
+     /* 밤 그림자 (태양 반대쪽 = 오른쪽 반) */
+     ctx.save();ctx.translate(cx,cy);ctx.fillStyle='rgba(10,19,23,.55)';ctx.beginPath();ctx.arc(0,0,er,-Math.PI/2,Math.PI/2);ctx.closePath();ctx.fill();ctx.restore();
+     /* 자전 화살표 */
+     ctx.save();ctx.translate(cx,cy);ctx.strokeStyle='#c23b6e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,er+22,-0.2,1.1,rev);ctx.stroke();
+     const ea=rev?-0.2:1.1;const ex=(er+22)*Math.cos(ea),ey=(er+22)*Math.sin(ea);const dir=rev?-1:1;
+     ctx.fillStyle='#c23b6e';ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-dir*10*Math.sin(ea)*1+dir*0, ey+dir*10*Math.cos(ea));ctx.lineTo(ex+8*Math.cos(ea),ey+8*Math.sin(ea));ctx.closePath();ctx.fill();
+     ctx.font='700 12px Pretendard';ctx.textAlign='center';ctx.fillText(rev?'자전 (반대로!)':'자전 · 서 → 동',0,er+48);ctx.restore();
+     ctx.fillStyle='#5d6c7b';ctx.font='600 11.5px Pretendard';ctx.textAlign='left';ctx.fillText('빨간 점 = 관측자 · 점선 = 관측자의 머리 위',10,h-10);}
+    /* 하늘 시점 */
+    {const {ctx,w,h}=kc;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0b1226';ctx.fillRect(0,0,w,h);
+     if(sky==='N'){const cx=w/2,cy=h*0.5,R=Math.min(w,h)*0.46;
+       /* 지평선·방위 */
+       ctx.fillStyle='#1c2b4a';ctx.fillRect(0,cy+R*0.98,w,h);
+       ctx.fillStyle='#9fb3d9';ctx.font='700 12px Pretendard';ctx.textAlign='center';ctx.fillText('북',cx,h-8);ctx.textAlign='left';ctx.fillText('서',10,h-8);ctx.textAlign='right';ctx.fillText('동',w-10,h-8);
+       /* 별 */
+       STARS.forEach(s=>{const a=s.a-ang;const r=s.d*R;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;if(y>cy+R*0.98)return;
+         ctx.fillStyle='#dfe6f5';ctx.beginPath();ctx.arc(x,y,s.s,0,TAU);ctx.fill();
+         /* 궤적 */
+         ctx.strokeStyle='rgba(223,230,245,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,a-(rev?-0.6:0.6),a,rev);ctx.stroke();});
+       ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(cx,cy,4,0,TAU);ctx.fill();ctx.fillStyle='#ffd166';ctx.font='700 12px Pretendard';ctx.textAlign='left';ctx.fillText('북극성',cx+8,cy-6);
+       ctx.strokeStyle='#c23b6e';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,R*0.62,-1.2,-0.4,rev);ctx.stroke();
+       ctx.fillStyle='#c23b6e';ctx.font='700 12px Pretendard';ctx.textAlign='center';ctx.fillText(rev?'시계 방향?!':'시계 반대 방향',cx,cy-R*0.62-12);
+       $('#skyTtl').textContent='🌌 지구에서 · 북쪽 하늘';$('#skyHint').textContent='북극성 근처는 거의 제자리, 멀수록 큰 원';}
+     else{const cx=w/2,cy=h*1.15,R=Math.min(w*0.62,h*1.05);
+       ctx.fillStyle='#1c2b4a';ctx.fillRect(0,h*0.86,w,h);
+       ctx.fillStyle='#9fb3d9';ctx.font='700 12px Pretendard';ctx.textAlign='center';ctx.fillText('남',cx,h-8);ctx.textAlign='left';ctx.fillText('동',10,h-8);ctx.textAlign='right';ctx.fillText('서',w-10,h-8);
+       STARS.forEach((s,i)=>{if(i%2)return;const base=Math.PI+s.a*0.5;const a=base+(rev?-1:1)*(ang*0.9);const r=R*(0.55+s.d*0.5);const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*0.75;if(y>h*0.86||y<0||x<0||x>w)return;
+         ctx.fillStyle='#dfe6f5';ctx.beginPath();ctx.arc(x,y,s.s,0,TAU);ctx.fill();
+         ctx.strokeStyle='rgba(223,230,245,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,r,r*0.75,0,a-(rev?-0.35:0.35),a,rev);ctx.stroke();});
+       ctx.strokeStyle='#c23b6e';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(cx,cy,R*0.9,R*0.68,0,Math.PI*1.25,Math.PI*1.75,rev);ctx.stroke();
+       ctx.fillStyle='#c23b6e';ctx.font='700 12px Pretendard';ctx.textAlign='center';ctx.fillText(rev?'서 → 동?!':'동 → 서',cx,h*0.2);
+       $('#skyTtl').textContent='🌌 지구에서 · 남쪽 하늘';$('#skyHint').textContent='동(왼쪽)에서 떠서 서(오른쪽)로 진다';}
+     ctx.fillStyle='#9fb3d9';ctx.font='600 11.5px Pretendard';ctx.textAlign='left';ctx.fillText(hh(t),10,18);}
+  }
+  function loop(){if(!playing)return;t+=0.02;if(t>30){t=18;}label();draw();raf=requestAnimationFrame(loop);}
+  range.addEventListener('input',()=>{t=+range.value;label();draw();});
+  $('#playBtn').addEventListener('click',()=>{playing=!playing;$('#playBtn').textContent=playing?'⏸ 멈추기':'▶ 밤새 돌리기';if(playing){A.pop();loop();}else cancelAnimationFrame(raf);});
+  $('#rev').addEventListener('change',e=>{rev=e.target.checked;$('#revTog').classList.toggle('on',rev);draw();if(rev)toast('별은 그대로인데 하늘의 회전 방향이 뒤집혔어요 — 방향은 자전이 정합니다');});
+  $$('[data-sky]').forEach(b=>b.addEventListener('click',()=>{sky=b.dataset.sky;$$('[data-sky]').forEach(x=>x.classList.toggle('on',x===b));draw();A.pop();}));
+  label();
+  SIM.add('sim',{start(){resize();},stop(){playing=false;$('#playBtn').textContent='▶ 밤새 돌리기';cancelAnimationFrame(raf);},resize});
+})();
+
+/* ── 4단계 · 하늘 사진 방위 판별 ── */
+(function(){
+  const host=$('#dirGrid');if(!host)return;
+  const sky=(inner)=>`<svg viewBox="0 0 240 160" role="img"><rect width="240" height="160" fill="#0b1226"/>${inner}<rect x="0" y="136" width="240" height="24" fill="#1c2b4a"/></svg>`;
+  const CARDS=[
+    {id:'d1',ans:'북',svg:sky('<g fill="none" stroke="#dfe6f5" stroke-width="1.6"><path d="M150 60 A30 30 0 0 1 100 70"/><path d="M175 95 A60 60 0 0 1 75 45"/><path d="M190 125 A85 85 0 0 1 50 40"/></g><g fill="#ffd166"><path d="M100 70 l-8 -7 l2 10z"/><path d="M75 45 l-9 -6 l3 10z"/><path d="M50 40 l-9 -5 l4 10z"/></g><circle cx="120" cy="80" r="3" fill="#ffd166"/>'),fb:'동심원 — 중심(북극성)을 두고 시계 반대로 도는 북쪽 하늘.'},
+    {id:'d2',ans:'남',svg:sky('<g fill="none" stroke="#dfe6f5" stroke-width="1.6"><path d="M30 120 Q120 20 210 120"/><path d="M60 128 Q120 60 180 128"/><path d="M10 100 Q120 -10 230 100"/></g><g fill="#ffd166"><path d="M210 120 l-4 -11 l10 4z"/><path d="M180 128 l-3 -10 l9 3z"/><path d="M230 100 l-3 -11 l10 4z"/></g>'),fb:'왼쪽(동)에서 떠서 오른쪽(서)으로 지는 완만한 활 — 남쪽 하늘.'},
+    {id:'d3',ans:'동',svg:sky('<g fill="none" stroke="#dfe6f5" stroke-width="1.6"><path d="M40 130 L140 30"/><path d="M80 134 L190 40"/><path d="M10 110 L100 20"/></g><g fill="#ffd166"><path d="M140 30 l-11 2 l8 7z"/><path d="M190 40 l-11 2 l8 7z"/><path d="M100 20 l-11 2 l8 7z"/></g>'),fb:'오른쪽 위로 비스듬히 떠오르는 선 — 동쪽 하늘. 별이 떠오르는 곳이니 선이 위로 향합니다.'},
+    {id:'d4',ans:'서',svg:sky('<g fill="none" stroke="#dfe6f5" stroke-width="1.6"><path d="M40 30 L150 130"/><path d="M90 20 L200 120"/><path d="M10 60 L110 134"/></g><g fill="#ffd166"><path d="M150 130 l-10 -4 l3 -9z"/><path d="M200 120 l-10 -4 l3 -9z"/><path d="M110 134 l-10 -4 l3 -9z"/></g>'),fb:'오른쪽 아래로 비스듬히 지는 선 — 서쪽 하늘. 별이 지는 곳이니 선이 아래로 향합니다.'}
+  ];
+  S.x.dir=S.x.dir||{};
+  const order=[...CARDS].sort(()=>0.5-Math.random());
+  host.innerHTML=order.map(c=>`<div class="dcard" data-id="${c.id}">${c.svg}<div class="dsel">${['동','서','남','북'].map(d=>`<button data-d="${d}">${d}</button>`).join('')}</div><div class="dfb"></div></div>`).join('');
+  $$('.dcard',host).forEach(card=>{const c=CARDS.find(x=>x.id===card.dataset.id);const fb=$('.dfb',card);
+    const lock=pick=>{$$('.dsel button',card).forEach(b=>{b.disabled=true;if(b.dataset.d===c.ans)b.classList.add('ok');else if(b.dataset.d===pick)b.classList.add('no');});fb.textContent=(pick===c.ans?'✅ ':'🔍 ')+c.fb;};
+    card.addEventListener('click',e=>{const b=e.target.closest('.dsel button');if(!b||S.x.dir[c.id])return;S.x.dir[c.id]=b.dataset.d;save();updateProgress();(b.dataset.d===c.ans?A.correct:A.wrong).call(A);lock(b.dataset.d);});
+    if(S.x.dir[c.id])lock(S.x.dir[c.id]);});
+})();
+
+
+/* ── 시작 ── */
+(function init(){
+  updateProgress();
+  const start=TABS.includes(S.tab)?S.tab:TABS[0];
+  $$('.panel').forEach(p=>p.classList.remove('show'));$('#panel-'+start).classList.add('show');
+  $$('#tabNav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===start));S.tab=start;
+  document.body.classList.add('cover-on');refreshCover();
+  setTimeout(()=>(tabSims[start]||[]).forEach(s=>{s.resize&&s.resize();s.start&&s.start();}),0);
+})();
+</script>
+<script id="sim-deeplink">
+/* 🔗 ?tab=탭id(&to=요소id) 로 열면 표지를 건너뛰고 그 탭을 바로 보여 준다 — 시뮬레이터 모음에서 씀 */
+(function(){
+ try{
+  var q=new URLSearchParams(location.search), tab=q.get('tab'), to=q.get('to');
+  if(!tab) return;
+  function go(){
+   try{
+    var c=document.getElementById('cover'); if(c) c.classList.add('hide');
+    document.body.classList.remove('cover-on');
+    if(typeof S!=='undefined'&&S){ S.entered=true; }
+    if(typeof showTab==='function') showTab(tab,true,true);
+    else{
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('show',p.id==='panel-'+tab);});
+      document.querySelectorAll('#tabNav button').forEach(function(b){b.classList.toggle('active',b.dataset.tab===tab);});
+    }
+    if(to){ var e=document.getElementById(to); if(e) setTimeout(function(){e.scrollIntoView({block:'center'});},150); }
+    if(typeof showTab==='function') done=true;
+   }catch(e){}
+  }
+  var done=false;
+  /* 스크립트가 본문에 인라인이라 DOM 준비 즉시 실행 — 폰트·CDN 기다리느라 표지가 잠깐 보이는 것을 막는다. load 는 예비. */
+  if(document.readyState!=='loading') setTimeout(go,30); else document.addEventListener('DOMContentLoaded',function(){setTimeout(go,30);});
+  window.addEventListener('load',function(){ if(!done) setTimeout(go,60); });
+ }catch(e){}
+})();
+</script>
+</body>
+</html>

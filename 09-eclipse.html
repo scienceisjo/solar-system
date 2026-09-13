@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* 전자칠판 보정 — 화면이 왼쪽에 몰리는 현상 방지 */
+(function(){try{var sw=screen.width,iw=innerWidth;
+ if(sw>=1600&&iw>0&&sw/iw>1.15)document.querySelector('meta[name=viewport]')
+  .setAttribute('content','width='+sw+', user-scalable=no, viewport-fit=cover');}catch(e){}})();
+</script>
+<meta name="theme-color" content="#ffffff">
+<title>9. 2035년 9월 2일, 태양이 사라진다 · VII. 태양계 · 중1 과학</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ── 발표 크기(2026-09-03) ── 전자칠판·빔에서 글자가 작다는 피드백. 큰 화면에서만 전체를 키운다. */
+@media (min-width:1000px){html{zoom:1.35}}
+
+/* ═══════════════════════════════════════════════════════════════
+   해누리 관측소 일지 — VII. 태양계 공통 프레임 (Meta 흰 캔버스 계열)
+   흰 캔버스 · 헤어라인 · 알약 버튼 · 코발트는 기록·시작 흐름 · 강조는 태양 주황
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+ --bg:#fff; --soft:#f1f4f7; --soft2:#e9eef3; --hair:#ced0d4; --hair-soft:#dee3e9;
+ --ink:#0a1317; --ink2:#1c1e21; --steel:#5d6c7b; --stone:#8595a4; --disabled:#bcc0c4;
+ --primary:#0064e0; --primary-deep:#0457cb; --fb:#1876f2;
+ --accent:#d9822b; --accent-deep:#b8661a; --accent-soft:#fdf1e4;
+ --ok:#31a24c; --warn:#f7b928; --crit:#e41e3f;
+ /* 단원 색 약속 — 개념마다 하나, 단원 내내 고정 */
+ --c1:#d9822b;  /* 태양·햇빛 */
+ --c2:#2a6fdb;  /* 지구 */
+ --c3:#7c6bb5;  /* 달 */
+ --c4:#2f8f6b;  /* 행성·천체 */
+ --c5:#c23b6e;  /* 운동(자전·공전·방향) */
+ --c6:#4b4f5c;  /* 그림자·가려짐 */
+ --disp:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ --mono:"JetBrains Mono",ui-monospace,"Pretendard",monospace;
+ --r:24px; --r-md:16px; --r-sm:8px; --header-h:64px;
+ --shadow-2:rgba(20,22,26,.3) 0px 1px 4px 0px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{background:var(--bg)}
+body{font-family:var(--disp);color:var(--ink2);line-height:1.62;letter-spacing:-.16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(0,100,224,.22)}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
+button{font-family:var(--disp)}
+
+/* ═════════ 표지 ═════════ */
+#cover{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:26px 18px;overflow-y:auto;background:#fff}
+#cover.hide{display:none}
+body.cover-on header.top,body.cover-on main,body.cover-on #app-credit,body.cover-on .prog-list,body.cover-on #toast{display:none!important}
+.cover-in{width:100%;max-width:760px;text-align:center;animation:coverUp .6s cubic-bezier(.22,1,.36,1)}
+@keyframes coverUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.cover-emoji{font-size:clamp(30px,7vw,44px);letter-spacing:.18em;line-height:1}
+.cover-unit{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--accent-deep);
+ background:var(--accent-soft);border-radius:100px;padding:6px 14px}
+.cover-title{font-weight:700;font-size:clamp(28px,6.4vw,52px);line-height:1.14;margin:14px 0 10px;letter-spacing:-1.2px;color:var(--ink)}
+.cover-sub{color:var(--steel);font-size:clamp(14px,2.6vw,17px)}
+.cover-meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps-card{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r);padding:22px 24px;margin:26px auto 0;max-width:560px;text-align:left}
+.steps-card h3{font-size:17px;font-weight:700;text-align:center;color:var(--ink);margin-bottom:14px;letter-spacing:-.3px}
+.steps-card ol{list-style:none;display:grid;gap:11px}
+.steps-card li{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:var(--ink2);line-height:1.5}
+.steps-card li .sn{flex:none;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--ink);color:#fff;margin-top:2px}
+.steps-card li.opt .sn{background:var(--soft);color:var(--steel)}
+.steps-card li b{color:var(--ink)}
+.cover-cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:26px}
+.cover-hint{font-size:12.5px;color:var(--steel)}
+
+/* ═════════ 헤더 · 탭 ═════════ */
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hair-soft)}
+.top-bar{max-width:1180px;margin:0 auto;height:var(--header-h);display:flex;align-items:center;gap:12px;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;background:none;border:0;cursor:pointer;color:inherit;text-align:left;padding:0}
+.brand .logo{width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:19px;background:var(--ink);color:#fff}
+.brand b{font-weight:700;font-size:17px;letter-spacing:-.4px;white-space:nowrap;color:var(--ink)}
+.brand b span{color:var(--accent)}
+.brand .sub{font-size:11px;color:var(--steel);white-space:nowrap}
+@media(max-width:560px){.brand .sub{display:none}.brand b{display:none}.hbtn{width:36px;height:36px;font-size:15px}.head-right{gap:5px}}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.hb-wrap{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hbtn{width:40px;height:40px;border-radius:9999px;display:grid;place-items:center;font-size:17px;background:#fff;border:1px solid var(--hair);color:var(--ink);cursor:pointer;text-decoration:none;transition:.15s}
+.hbtn:hover{background:var(--soft)}
+.hb-lab{font-size:10px;line-height:1.15;white-space:nowrap;font-weight:700;color:var(--steel)}
+@media(max-width:520px){.hb-lab{display:none}}
+body.teacher #tmodeBtn{background:var(--ink);border-color:var(--ink);color:#fff}
+body.lecture #lectBtn{background:var(--accent);border-color:var(--accent);color:#fff}
+.progress-mini{display:flex;align-items:center;gap:9px;cursor:pointer}
+.progress-mini .bar{width:96px;height:8px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.progress-mini .bar>i{display:block;height:100%;width:0;background:var(--primary);transition:width .5s cubic-bezier(.22,1,.36,1)}
+.progress-mini .pct{font-family:var(--mono);font-size:12px;color:var(--ink);font-weight:700;min-width:36px;text-align:right}
+@media(max-width:480px){.progress-mini .bar{width:52px}}
+nav.tabs{max-width:1180px;margin:0 auto;padding:4px 12px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--hair);padding:8px 16px;border-radius:100px;cursor:pointer;white-space:nowrap;transition:.15s}
+nav.tabs button .sn{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;background:var(--soft);color:var(--steel)}
+nav.tabs button:hover{background:var(--soft)}
+nav.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav.tabs button.active .sn{background:#fff;color:var(--ink)}
+nav.tabs button.done .sn{background:var(--ok);color:#fff}
+nav.tabs button.done .sn::after{content:"✓"}
+nav.tabs button.done .sn i{display:none}
+nav.tabs .tab-sep{flex:none;width:1px;height:20px;background:var(--hair);margin:0 4px}
+nav.tabs button.optional{color:var(--steel);border-color:var(--hair-soft)}
+nav.tabs button.optional.active{color:#fff}
+
+/* ═════════ 레이아웃 · 글자 ═════════ */
+main{max-width:1180px;margin:0 auto;padding:22px 16px 90px}
+.panel{display:none;animation:fade .4s ease}
+.panel.show{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.stepline{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.stepline .sbadge{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.3px;color:#fff;background:var(--ink);padding:5px 13px;border-radius:100px;font-weight:700}
+.stepline .swhat{font-size:13px;color:var(--steel)}
+.stepline.opt .sbadge{background:var(--soft);color:var(--ink)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.3px;color:var(--steel);font-weight:700;margin-bottom:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+h1.big{font-weight:700;font-size:clamp(30px,6.4vw,58px);line-height:1.14;letter-spacing:-1.2px;color:var(--ink)}
+h2.sec{font-weight:700;font-size:clamp(22px,4vw,34px);letter-spacing:-.6px;line-height:1.18;margin:0 0 6px;color:var(--ink)}
+h3.card-t{font-size:19px;font-weight:700;letter-spacing:-.3px;color:var(--ink)}
+.lead{font-size:clamp(15px,2.3vw,17.5px);color:var(--ink2);max-width:66ch}
+.lead.wide{max-width:none}
+.muted,.help,.honest{color:var(--steel)}
+.help{font-size:13.5px;margin-top:8px;line-height:1.55}
+.honest{font-size:12.5px;margin-top:8px;display:flex;gap:6px;align-items:flex-start}
+b.k,.k{color:var(--ink);font-weight:800}
+p b.k,li b.k,.lead b.k,.help b.k,.note b.k,td b.k{background:linear-gradient(transparent 60%,rgba(0,100,224,.16) 60%)}
+.t1{color:var(--c1)}.t2{color:var(--c2)}.t3{color:var(--c3)}.t4{color:var(--c4)}.t5{color:var(--c5)}.t6{color:var(--c6)}
+.divider{height:1px;background:var(--hair-soft);margin:22px 0}
+.card{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r);padding:28px}
+@media(max-width:640px){.card{padding:20px;border-radius:20px}}
+.card+.card{margin-top:18px}
+.card.soft{background:var(--soft)}
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:100px;background:var(--soft);color:var(--ink)}
+.badge.warn{background:var(--warn);color:var(--ink)}
+.badge.acc{background:var(--accent-soft);color:var(--accent-deep)}
+.badge.out{background:#fff;border:1px dashed var(--hair);color:var(--steel)}
+.pill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{font-size:13px;padding:6px 13px;border-radius:100px;background:var(--soft);color:var(--ink2)}
+.pill b{color:var(--ink)}
+
+/* 노트 */
+.note{display:flex;gap:12px;align-items:flex-start;border-left:3px solid var(--primary);background:var(--soft);padding:13px 15px;border-radius:0 16px 16px 0;margin-top:14px;font-size:14.5px;color:var(--ink2);position:relative}
+.note .ic{flex:none;font-size:17px;line-height:1.4}
+.note.myth{border-left-color:var(--crit);background:rgba(228,30,63,.06)}
+.note.myth b{color:var(--crit)}
+.note.class{display:none;background:rgba(0,100,224,.05);border:1px dashed var(--primary);border-left:3px solid var(--primary)}
+.note.class b{color:var(--primary-deep)}
+body.teacher .note.class{display:flex}
+body.teacher .note.class::after{content:"교사용";position:absolute;right:12px;top:8px;font-size:10px;color:var(--primary-deep);opacity:.8}
+.note.limit{border-left-color:var(--warn);background:#fff8dc}
+.note.limit b{color:#8a5f0a}
+
+/* 판서 모드 — 🖍️ 를 켜면 문장(.say)이 접히고 키워드 줄(.keyline-s)만 남는다 */
+.keyline-s{display:none;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 20px}
+body.lecture .keyline-s{display:flex}
+body.lecture .say{display:none}
+.keyline-s .kw{font-size:clamp(18px,2.5vw,24px);font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:100px;padding:8px 18px;line-height:1.35}
+.keyline-s .kw.hi{background:var(--ink);border-color:var(--ink);color:#fff}
+.keyline-s .kw.q{border-style:dashed;color:var(--steel)}
+.keyline-s .arw{font-size:22px;color:var(--stone);font-weight:800}
+.keyline-s .memo{flex:1 1 100%;min-height:34px}
+@media print{.say{display:revert!important}.keyline-s{display:flex!important}}
+
+/* 버튼 */
+.btn{font-weight:700;font-size:14px;letter-spacing:-.14px;cursor:pointer;padding:12px 26px;border-radius:100px;border:2px solid var(--ink);background:transparent;color:var(--ink);display:inline-flex;align-items:center;gap:9px;transition:.15s;user-select:none;line-height:1.3}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:#000;color:#fff;border-color:#000}
+.btn.primary:hover{background:#444950;border-color:#444950}
+.btn.blue,#coverGo,#gameStart{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.blue:hover,#coverGo:hover,#gameStart:hover{background:var(--primary-deep);border-color:var(--primary-deep)}
+.btn.ghost{border:2px solid rgba(10,19,23,.14)}
+.btn.ghost:hover{border-color:rgba(10,19,23,.3);background:var(--soft)}
+.btn.sm{padding:8px 16px;font-size:13.5px}
+.btn.xl{font-size:16px;padding:16px 34px}
+.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled,.btn[disabled]{background:var(--disabled);border-color:var(--disabled);color:#fff;cursor:not-allowed;transform:none}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+
+/* 선택지(예측·판별) */
+.choices{display:grid;gap:10px;margin-top:14px}
+.choice{text-align:left;font-size:15.5px;color:var(--ink2);background:#fff;border:1px solid rgba(10,19,23,.14);border-radius:var(--r-sm);padding:14px 16px;cursor:pointer;transition:.15s;display:flex;gap:12px;align-items:center;line-height:1.45}
+.choice .key{flex:none;width:27px;height:27px;border-radius:9999px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;background:var(--soft);color:var(--steel)}
+.choice:hover:not(.done){background:var(--soft);border-color:rgba(10,19,23,.35)}
+.choice.correct{background:rgba(49,162,76,.08);border:2px solid var(--ok)}
+.choice.correct .key{background:var(--ok);color:#fff}
+.choice.wrong{background:rgba(228,30,63,.06);border:2px solid var(--crit)}
+.choice.wrong .key{background:var(--crit);color:#fff}
+.choice.sel{border:2px solid var(--primary);background:rgba(0,100,224,.06)}
+.choice.dim{opacity:.55}
+.choice.done{cursor:default}
+.explain{margin-top:14px;border-radius:var(--r-md);padding:15px 17px;font-size:14.5px;line-height:1.6;border:1px solid var(--hair-soft);background:var(--soft);color:var(--ink2);display:none}
+.explain.show{display:block;animation:fade .3s}
+.explain.ok{background:rgba(49,162,76,.08);border-color:rgba(49,162,76,.55)}
+.explain.no{background:rgba(228,30,63,.06);border-color:rgba(228,30,63,.45)}
+.explain b{color:var(--ink)}
+.explain .why{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:var(--primary-deep);margin-bottom:5px}
+
+/* 실험실 · 무대 · 조작판 */
+.lab{display:grid;grid-template-columns:1fr;gap:16px;background:var(--soft);border:1px solid var(--hair-soft);border-radius:32px;padding:16px}
+@media(min-width:900px){.lab{grid-template-columns:minmax(0,1fr) 300px;align-items:start}.lab .controls{position:sticky;top:calc(var(--header-h) + 60px)}}
+.lab.one{grid-template-columns:1fr}
+.stage{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);overflow:hidden;position:relative}
+.stage.dark{background:#0b1226;border-color:#0b1226}
+.stage .cv-wrap{position:relative;width:100%}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage svg{display:block;width:100%;height:auto}
+.stage .hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;flex-wrap:wrap}
+.stage .tag{font-family:var(--mono);font-size:11.5px;background:rgba(255,255,255,.88);border:1px solid var(--hair-soft);padding:4px 9px;border-radius:8px;color:var(--ink2)}
+.stage.dark .tag{background:rgba(11,18,38,.8);color:#dfe6f5;border-color:#2a3558}
+.stage .hint{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font-size:13px;color:var(--ink2);background:linear-gradient(0deg,rgba(255,255,255,.95),transparent);text-align:center;pointer-events:none}
+.stage.dark .hint{color:#dfe6f5;background:linear-gradient(0deg,rgba(11,18,38,.95),transparent)}
+.controls{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r);padding:18px}
+.controls h4{font-size:15px;font-weight:700;margin-bottom:3px}
+.controls .ctl{margin-top:15px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;color:var(--ink);font-weight:600;margin-bottom:7px}
+.ctl label .val{font-family:var(--mono);font-size:13px;color:var(--primary-deep)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--primary) 0%,var(--primary) var(--p,40%),var(--hair-soft) var(--p,40%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--primary);cursor:grab}
+.seg{display:flex;background:var(--soft);border:1px solid var(--hair-soft);border-radius:100px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{flex:1;font-weight:700;font-size:13.5px;color:var(--ink2);background:transparent;border:0;padding:9px 10px;border-radius:100px;cursor:pointer;transition:.15s;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff}
+.readout{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.readout .r{flex:1;min-width:120px;background:var(--soft);border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:11px 14px}
+.readout .r .lab2{font-size:11.5px;color:var(--steel);letter-spacing:.3px}
+.readout .r .v{font-family:var(--mono);font-size:21px;font-weight:700;color:var(--ink);line-height:1.2}
+.readout .r .v.acc{color:var(--primary-deep)}
+.tog{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--hair);border-radius:100px;padding:7px 14px;cursor:pointer;user-select:none}
+.tog input{width:15px;height:15px;accent-color:var(--primary)}
+.tog.on{border-color:var(--primary);color:var(--ink)}
+
+/* 기록표 · 그래프 */
+.datalog{margin-top:18px;border-top:1px dashed var(--hair);padding-top:16px}
+.dl-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dl-head h4{font-size:16px;font-weight:700}
+.dl-head .btn-row{margin:0;margin-left:auto;flex:none}
+.dtable-wrap{overflow-x:auto;border:1px solid var(--hair-soft);border-radius:var(--r-md);background:#fff}
+.dtable{width:100%;border-collapse:collapse;font-size:14px;min-width:340px}
+.dtable th{background:#fff;color:var(--steel);font-weight:700;font-size:12.5px;padding:9px 10px;text-align:center;border-bottom:1px solid var(--hair-soft);white-space:nowrap}
+.dtable td{padding:8px 10px;text-align:center;color:var(--ink);font-family:var(--mono);border-bottom:1px solid var(--hair-soft);white-space:nowrap}
+.dtable tr:last-child td{border-bottom:0}
+.dtable td.txt{font-family:var(--disp)}
+.dtable td.del{cursor:pointer;color:var(--stone);font-family:var(--disp)}
+.dtable td.del:hover{color:var(--crit)}
+.dtable .empty{color:var(--steel);font-family:var(--disp);padding:18px;font-size:13px}
+.graph-wrap{margin-top:12px;background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);overflow:hidden}
+.graph-wrap canvas,.graph-wrap svg{display:block;width:100%;height:auto}
+
+/* 비교표(교과서식 빈칸) */
+.ctab-wrap{overflow-x:auto;border:1px solid var(--hair-soft);border-radius:var(--r-md);background:#fff;margin-top:14px}
+.ctab{border-collapse:collapse;width:100%;min-width:560px}
+.ctab th,.ctab td{border:1px solid var(--hair-soft);padding:11px 13px;vertical-align:top;font-size:15px;line-height:1.9;color:var(--ink2)}
+.ctab thead th{background:var(--soft);text-align:center;font-weight:700;font-size:16px;color:var(--ink);vertical-align:middle}
+.ctab th.rh{background:var(--soft);width:96px;min-width:96px;text-align:center;font-weight:700;color:var(--ink);vertical-align:middle;line-height:1.4}
+.ctab td.c{text-align:center}
+@media(max-width:560px){.ctab th,.ctab td{padding:9px 10px;font-size:14px}}
+
+/* 그림 슬롯 · 사진 */
+.fig{margin:16px 0 0;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--hair-soft);background:#fff}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{font-size:12.5px;color:var(--steel);padding:10px 14px;line-height:1.5;text-align:center;border-top:1px solid var(--hair-soft)}
+.fig.slot{display:none;border:1px dashed var(--hair);background:var(--soft);padding:22px 18px;text-align:center}
+body.teacher .fig.slot{display:block}
+.fig.slot .fe{font-size:26px;opacity:.6}
+.fig.slot .fn{font-family:var(--mono);font-size:12px;color:var(--primary-deep);margin-top:8px;word-break:break-all}
+.fig.slot .fd{font-size:12.5px;color:var(--steel);margin-top:6px;line-height:1.5}
+.svgfig{margin-top:14px;background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:12px}
+.svgfig svg{display:block;width:100%;height:auto}
+.svgfig .cap{font-size:12.5px;color:var(--steel);text-align:center;margin-top:8px}
+
+/* 영상 */
+.vwrap{margin-top:16px}
+.vlead{font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.vbox{position:relative;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:#000;border:1px solid var(--hair-soft)}
+.vbox.tall{max-width:430px;aspect-ratio:9/16}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:12.5px;color:var(--steel);text-align:center;margin-top:8px}
+
+/* 입력칸 */
+textarea{width:100%;font-family:var(--disp);font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:var(--r-sm);padding:12px 14px;min-height:88px;resize:vertical;outline:none;margin-top:8px;line-height:1.6;transition:.15s}
+textarea:focus{border:2px solid var(--fb);padding:11px 13px}
+textarea::placeholder{color:var(--stone)}
+input[type=text],input[type=number],select{font-family:var(--disp);font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:var(--r-sm);padding:9px 12px;outline:none}
+input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--fb);box-shadow:0 0 0 2px rgba(24,118,242,.2)}
+.savemark{font-size:12.5px;color:var(--ok);font-weight:700;margin-top:6px;display:inline-block;opacity:0;transition:.3s}
+.savemark.on{opacity:1}
+.think{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:16px 18px;margin-top:16px}
+.think .th{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.think .th .req{font-size:11.5px;font-weight:700;color:var(--primary-deep);background:#fff;border:1px solid var(--primary);border-radius:100px;padding:2px 9px}
+.think .cnt{font-size:12px;color:var(--steel);margin-top:4px}
+.think .cnt.ok{color:var(--ok);font-weight:700}
+.checkline{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border:1px solid var(--hair-soft);border-radius:var(--r-md);background:#fff;cursor:pointer;font-size:14.5px;margin-top:8px;color:var(--ink2)}
+.checkline:hover{border-color:var(--ink)}
+.checkline.on{background:rgba(0,100,224,.06);border-color:var(--primary);color:var(--ink)}
+.checkline input{margin-top:4px;accent-color:var(--primary);flex:none}
+
+/* 용어 · 사례 · 링크 카드 */
+.terms{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:720px){.terms{grid-template-columns:repeat(var(--tn,4),1fr)}}
+.term{background:#fff;border:1px solid var(--hair-soft);border-top:3px solid var(--c,var(--primary));border-radius:var(--r-md);padding:14px}
+.term .nm{font-weight:700;font-size:16.5px;margin-bottom:3px;color:var(--ink)}
+.term .de{font-size:13px;color:var(--steel);line-height:1.5}
+.use-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:680px){.use-grid{grid-template-columns:1fr 1fr}}
+.use{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:10px}
+.use .u-t{font-weight:700;font-size:16.5px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.use .u-d{font-size:14px;color:var(--ink2);line-height:1.6}
+.linkcard{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r);padding:18px 20px;transition:.15s}
+.linkcard:hover{background:var(--soft);border-color:var(--hair)}
+.linkcard .lc-t{font-weight:700;font-size:16.5px;color:var(--ink)}
+.linkcard .lc-d{font-size:13.5px;color:var(--steel);margin-top:4px;line-height:1.55}
+
+/* 빈칸(cloze) */
+.cloze-line{font-size:15.5px;line-height:2.1;color:var(--ink2)}
+.cloze-line+.cloze-line{margin-top:6px}
+.cloze{display:inline-block;min-width:56px;text-align:center;padding:2px 12px;margin:0 2px;border-radius:100px;background:var(--soft);border:1px dashed var(--hair);color:transparent;cursor:pointer;font-weight:800;transition:.15s;user-select:none;line-height:1.3}
+.cloze::after{content:"?";font-size:12px;color:var(--steel);font-weight:800}
+.cloze:hover{background:#fff;border-color:var(--ink)}
+.cloze.revealed{border:1px solid;cursor:default;animation:clozePop .42s;background:rgba(0,100,224,.06)}
+.cloze.revealed::after{content:none}
+@keyframes clozePop{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+.cloze-done{display:none;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:700;color:var(--ok)}
+.cloze-set.complete .cloze-done{display:inline-flex;animation:fade .4s}
+.cloze-hint{font-size:12.5px;color:var(--steel);margin-top:10px}
+
+/* 미니 퀴즈 */
+.miniquiz{background:var(--soft);border:1px solid var(--hair-soft);border-radius:var(--r);padding:18px;margin-top:16px}
+.miniquiz .mq-head{display:flex;align-items:center;gap:9px;margin-bottom:4px;flex-wrap:wrap}
+.miniquiz .mq-badge{font-size:12px;font-weight:800;color:#fff;background:var(--ink);padding:4px 10px;border-radius:100px}
+.miniquiz .mq-prog{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--steel)}
+.mq-q{margin-top:14px}
+.mq-q .mq-text{font-size:15px;font-weight:600;margin-bottom:9px;line-height:1.6}
+.mq-q .mq-text .qn{font-family:var(--mono);font-size:11px;color:var(--steel);margin-right:6px}
+.mq-choices{display:grid;gap:8px}
+.mq-opt{text-align:left;font-size:14.5px;color:var(--ink2);background:#fff;border:1px solid rgba(10,19,23,.14);border-radius:var(--r-sm);padding:11px 14px;cursor:pointer;transition:.15s;display:flex;gap:10px;align-items:center;line-height:1.5}
+.mq-opt .k{flex:none;width:24px;height:24px;border-radius:9999px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:12px;background:var(--soft);color:var(--steel)}
+.mq-opt:hover:not(.locked){background:var(--soft);border-color:rgba(10,19,23,.35)}
+.mq-opt.correct{background:rgba(49,162,76,.08);border:2px solid var(--ok)}
+.mq-opt.correct .k{background:var(--ok);color:#fff}
+.mq-opt.wrong{background:rgba(228,30,63,.06);border:2px solid var(--crit)}
+.mq-opt.wrong .k{background:var(--crit);color:#fff}
+.mq-opt.locked{cursor:default}
+.mq-fb{margin-top:9px;font-size:13.5px;line-height:1.55;border-radius:var(--r-sm);padding:11px 13px;display:none}
+.mq-fb.show{display:block;animation:fade .3s}
+.mq-fb.ok{background:rgba(49,162,76,.08);border:1px solid rgba(49,162,76,.55)}
+.mq-fb.no{background:rgba(228,30,63,.06);border:1px solid rgba(228,30,63,.45)}
+.mq-fb b{color:var(--ink)}
+.mq-done{display:none;align-items:center;gap:8px;margin-top:14px;padding:11px 14px;border-radius:var(--r-md);background:rgba(49,162,76,.08);border:1px solid rgba(49,162,76,.55);color:var(--ok);font-weight:700;font-size:14px}
+.miniquiz.alldone .mq-done{display:flex;animation:fade .4s}
+
+/* 확인 문제(형성평가) */
+.game-hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mq-lv{font-size:12px;font-weight:700;padding:4px 10px;border-radius:100px;background:#fff;border:1px solid var(--hair-soft);color:var(--steel)}
+.mq-lv[data-lv="하"]{color:var(--ok)}.mq-lv[data-lv="중"]{color:var(--primary-deep)}.mq-lv[data-lv="상"]{color:var(--crit)}
+.score-box{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;background:var(--soft);border:1px solid var(--hair-soft);padding:6px 13px;border-radius:100px}
+.score-box .lab2{font-size:11px;color:var(--steel);font-weight:400;font-family:var(--disp)}
+.score-box .num{font-size:17px;color:var(--primary)}
+.qfig{margin:12px 0;background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:12px;overflow-x:auto}
+.qfig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.bogi{margin:10px 0 4px;padding:12px 16px;background:var(--soft);border:1px solid var(--hair-soft);border-radius:var(--r-md)}
+.bogi .bogi-t{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid var(--hair);border-radius:100px;padding:2px 10px;margin-bottom:6px;color:var(--ink)}
+.bogi li{list-style:none;display:flex;gap:9px;font-size:14.5px;line-height:1.6;margin:4px 0;color:var(--ink2)}
+.bogi li .bk{flex:none;font-weight:800;color:var(--ink)}
+.eq-ta{min-height:110px}
+.eq-keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.eq-key{font-size:12.5px;font-weight:700;border:1px solid var(--hair);border-radius:100px;padding:3px 10px;color:var(--steel)}
+.eq-key.on{border-color:var(--ok);color:var(--ok)}
+.eq-rub{margin-top:14px;background:var(--soft);border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:14px 16px}
+.eq-h{font-weight:700;font-size:14px;margin:8px 0 6px;color:var(--ink)}
+.eq-model{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-sm);padding:10px 12px;font-size:14.5px;line-height:1.65}
+.eq-item{display:flex;gap:9px;align-items:flex-start;font-size:14px;padding:6px 0;cursor:pointer}
+.eq-item input{margin-top:4px;accent-color:var(--primary)}
+.eq-item .p{margin-left:auto;color:var(--steel);flex:none}
+.eq-rej{font-size:13px;color:var(--steel);margin-top:6px;line-height:1.55}
+.eq-sum{font-weight:800;font-size:15px;margin-top:8px;color:var(--ink)}
+.earned{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.medal{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:8px 13px;border-radius:100px;background:#fff;border:1px solid var(--hair);color:var(--steel);opacity:.55;transition:.4s}
+.medal.got{opacity:1;background:rgba(49,162,76,.08);border-color:var(--ok);color:var(--ok)}
+.medal .e{font-size:18px}
+
+/* 회수 카드 · 진행도 · 토스트 */
+.prog-list{position:fixed;right:14px;top:calc(var(--header-h) + 8px);z-index:60;width:272px;background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:14px 16px;box-shadow:var(--shadow-2);display:none}
+.prog-list.show{display:block;animation:fade .3s}
+.prog-list h4{font-size:15px;font-weight:700;margin-bottom:10px}
+.prog-list li{list-style:none;display:flex;gap:8px;font-size:13px;color:var(--steel);padding:4px 0;line-height:1.45}
+.prog-list li.on{color:var(--ink)}
+.prog-list li .mk{flex:none;color:var(--stone)}
+.prog-list li.on .mk{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:200;background:var(--ink);color:#fff;padding:12px 22px;border-radius:100px;font-weight:600;font-size:14.5px;box-shadow:var(--shadow-2);opacity:0;pointer-events:none;transition:.3s;display:flex;align-items:center;gap:9px;max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.good{box-shadow:inset 0 0 0 2px var(--ok),var(--shadow-2)}
+#toast.bad{box-shadow:inset 0 0 0 2px var(--crit),var(--shadow-2)}
+#toast b{color:#fff}
+
+/* 드래그·분류 공통 */
+.dz{min-height:64px;border:2px dashed var(--hair);border-radius:var(--r-md);padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;background:var(--soft);transition:.15s}
+.dz.over{border-color:var(--primary);background:rgba(0,100,224,.06)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:100px;padding:7px 14px;cursor:grab;user-select:none;touch-action:none;transition:.15s}
+.chip:active{cursor:grabbing}
+.chip.sel{border-color:var(--primary);background:rgba(0,100,224,.08)}
+.chip.ok{border-color:var(--ok);background:rgba(49,162,76,.1)}
+.chip.no{border-color:var(--crit);background:rgba(228,30,63,.08)}
+
+/* 접근성 · 인쇄 */
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.08s!important;scroll-behavior:auto}}
+@media print{
+ #cover,header.top,nav.tabs,#toast,.prog-list,.cta-row,.btn{display:none!important}
+ html{zoom:1}
+ .panel{display:block!important;page-break-after:always}
+ .note.class{display:flex!important}
+ .cloze{color:#111!important;border-style:solid}
+ .cloze::after{content:none}
+}
+
+.ewrap{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:900px){.ewrap{grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr)}}
+.ebtns{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+.ebtns button{font-size:13px;font-weight:700;padding:8px 6px;border-radius:100px;border:1px solid var(--hair);background:#fff;cursor:pointer;color:var(--ink)}
+.ebtns button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.estat{margin-top:12px;padding:12px 14px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--hair-soft);font-size:14.5px;line-height:1.6}
+.estat b{color:var(--ink)}
+.estat.sol{background:rgba(217,130,43,.1);border-color:var(--c1)} .estat.lun{background:rgba(75,79,92,.1);border-color:var(--c6)}
+.steps{list-style:none;display:grid;gap:8px;margin-top:10px}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.6}
+.steps li .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:2px}
+.kmap{background:#eaf2fb;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:8px;margin-top:12px}
+.kmap svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.city{cursor:pointer}
+.city circle{fill:#fff;stroke:#0a1317;stroke-width:2}
+.city text{font-size:12px;font-weight:700;fill:#0a1317}
+.city.pick circle{stroke:#0064e0;stroke-width:3}
+.city.ok circle{fill:#31a24c;stroke:#31a24c} .city.no circle{fill:#e41e3f;stroke:#e41e3f}
+.cq{margin-top:12px;background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:14px 16px;font-size:14.5px}
+.cq .cqn{font-weight:800;font-size:16px;color:var(--ink)}
+.cq .cqb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.cq .cqb button{font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:100px;border:1px solid var(--hair);background:#fff;cursor:pointer;color:var(--ink)}
+.cq .cqb button.ok{background:rgba(49,162,76,.1);border-color:var(--ok);color:var(--ok)}
+.cq .cqb button.no{background:rgba(228,30,63,.08);border-color:var(--crit);color:var(--crit)}
+.cq .cqf{font-size:13.5px;color:var(--steel);margin-top:8px;line-height:1.55}
+.tally{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--steel)}
+.tally span{background:var(--soft);border-radius:100px;padding:3px 10px}
+/* 회수 카드 */
+.rgrid{display:grid;gap:10px;grid-template-columns:1fr;margin-top:12px}
+@media(min-width:720px){.rgrid{grid-template-columns:1fr 1fr 1fr}}
+.rc{background:#fff;border:1px solid var(--hair-soft);border-radius:var(--r-md);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.rc .rn{font-size:11.5px;font-weight:800;color:#fff;background:var(--ink);border-radius:100px;padding:2px 9px;align-self:flex-start}
+.rc .rs{font-size:14px;font-weight:700;color:var(--ink);line-height:1.45}
+.rc .rt{font-size:13px;color:var(--steel);line-height:1.5}
+.rc select{font-size:13px;padding:5px 8px}
+.rc.ok{border-color:var(--ok);background:rgba(49,162,76,.06)} .rc.no{border-color:var(--crit);background:rgba(228,30,63,.05)}
+
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <div class="cover-in">
+    <div class="cover-emoji">🌑 ☀️ 🗺️</div>
+    <div><span class="cover-unit">☀️ 중1 과학 · VII. 태양계 · 9차시</span></div>
+    <h1 class="cover-title">2035년 9월 2일,<br>태양이 사라진다</h1>
+    <p class="cover-sub">태양·달·지구가 한 줄로 설 때 — 일식과 월식, 그리고 단원 관통 질문의 마지막 답</p>
+    <div class="cover-meta">
+      <span class="badge">⏱️ 45분</span>
+      <span class="badge">📘 2. 지구와 달 · 246~248쪽</span>
+      <span class="badge warn" id="coverSaved" style="display:none">🔖 이어서 하기</span>
+    </div>
+    <div class="steps-card">
+      <h3>💡 학습 단계 안내</h3>
+      <ol>
+        <li><span class="sn">1</span><div><b>현상 보기</b> — 2035년 한반도 개기일식 예고 · 다람쥐와 도토리</div></li>
+        <li><span class="sn">2</span><div><b>모형 만들기</b> — 전등·공·스마트 기기 배열과 디지털 배열 시뮬</div></li>
+        <li><span class="sn">3</span><div><b>개념 잡기</b> — 일식 · 월식 · 삭과 망 · 왜 매달 안 일어나나 — 빈칸</div></li>
+        <li><span class="sn">4</span><div><b>예보 지도</b> — 달 그림자가 지나는 곳 · 도시별 개기/부분 판정</div></li>
+        <li><span class="sn">5</span><div><b>확인하기</b> — 확인 문제 6개</div></li>
+        <li class="opt"><span class="sn">+</span><div><b>🧾 단원 되돌아보기</b> — 보이는 것 ≠ 진짜 9장 · 관통 질문 답 쓰기</div></li>
+      </ol>
+    </div>
+    <div class="cover-cta">
+      <button class="btn xl" id="coverGo">관측소 입장 🔭</button>
+      <span class="cover-hint">진행 상황은 이 기기에 자동 저장돼요 · 왼쪽 위 제목을 누르면 이 화면으로 돌아옵니다</span>
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="top-bar">
+    <button class="brand" id="brandBtn" title="표지로 돌아가기">
+      <div class="logo">🌑</div>
+      <div><b>2035년 9월 2일, <span>태양이</span> 사라진다</b><div class="sub">VII. 태양계 · 9차시 · 중1 과학</div></div>
+    </button>
+    <div class="head-right">
+      <span class="hb-wrap"><a class="hbtn" href="index.html" title="단원 허브로">🏠</a><span class="hb-lab">허브페이지로 이동</span></span>
+      <span class="hb-wrap"><button class="hbtn" id="lectBtn" title="판서 모드 — 문장을 접고 키워드만">🖍️</button><span class="hb-lab">판서 모드</span></span>
+      <span class="hb-wrap"><button class="hbtn" id="tmodeBtn" title="교사 모드 — 교실 연결 노트 표시">🧑‍🏫</button><span class="hb-lab">교사노트 on/off</span></span>
+      <div class="progress-mini" id="progWrap" title="진행도 — 누르면 무엇이 남았는지 보여요">
+        <div class="bar"><i id="progBar"></i></div>
+        <div class="pct" id="progPct">0%</div>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabNav">
+    <button data-tab="open" class="active"><span class="sn"><i>1</i></span>현상 보기</button>
+    <button data-tab="model" class=""><span class="sn"><i>2</i></span>모형 만들기</button>
+    <button data-tab="concept" class=""><span class="sn"><i>3</i></span>개념 잡기</button>
+    <button data-tab="map" class=""><span class="sn"><i>4</i></span>예보 지도</button>
+    <button data-tab="check" class=""><span class="sn"><i>5</i></span>확인하기</button>
+    <span class="tab-sep"></span>
+    <button data-tab="wrap" class="optional"><span class="sn"><i>+</i></span>🧾 단원 되돌아보기</button>
+  </nav>
+</header>
+
+<div class="prog-list" id="progList"><h4>남은 활동</h4><ul id="progItems"></ul></div>
+
+<main>
+<section class="panel" id="panel-open">
+
+  <div class="stepline"><span class="sbadge">STEP 1</span><span class="swhat">현상 보기 · 예고된 날</span></div>
+  <h1 class="big">2035년 9월 2일,<br>태양이 사라진다</h1>
+  <p class="lead say" style="margin-top:16px">천문학자들은 이미 알고 있습니다. <b class="k">2035년 9월 2일 오전</b>, 한반도 북부(평양·원산 부근)에서는 대낮에 태양이 완전히 가려져 몇 분 동안 하늘이 어두워지고, 서울에서는 태양의 대부분이 가려집니다.
+   여러분이 스물몇 살이 되는 해예요. 어떻게 <b class="k">10년 뒤의 일</b>을 이렇게 정확히 예고할 수 있을까요? 태양이 「사라지는」 게 아니라 <b class="k">무언가가 지나가는</b> 것이기 때문입니다.</p>
+  <div class="keyline-s"><span class="kw">2035-09-02 한반도</span><span class="arw">→</span><span class="kw q">10년 뒤를 어떻게 알까?</span><span class="arw">→</span><span class="kw hi">사라지는 게 아니라 지나가는 것</span><span class="memo"></span></div>
+
+  <div class="grid c2" style="margin-top:20px">
+    <div class="card">
+      <div class="eyebrow">교과서 246쪽</div>
+      <h3 class="card-t">🐿️ 내 도토리가 어디에 있지?</h3>
+      <p class="lead" style="font-size:15.5px;margin-top:8px">다람쥐가 햇빛을 <b class="k">등지고</b> 서면 바로 앞에 놓인 도토리가 다람쥐의 <b class="k">그림자</b>에 들어가 잘 안 보입니다. 빛 — 가리는 것 — 가려지는 것이 <b class="k">한 줄</b>에 있을 때 생기는 일이죠.
+       이 세 자리에 태양, 달, 지구를 넣어 보세요. 달이 가리면 <b class="k">일식</b>, 지구가 가리면 <b class="k">월식</b>입니다.</p>
+      <div class="honest"><span class="ic">✋</span>즉석 시연: 주먹을 쥐고 팔을 뻗어 형광등을 가려 보세요. 눈–주먹–등이 한 줄이면 등이 사라집니다. 주먹이 달, 눈이 지구 위의 나.</div>
+    </div>
+    <div class="card poe" data-poe="align">
+      <div class="badge" style="margin-bottom:10px">🔮 예측 (Predict)</div>
+      <h3 class="card-t">달이 태양을 가리는 일식이 일어나려면, 세 천체는 어떤 순서로 한 줄에 서야 할까?</h3>
+      <div class="choices">
+        <button class="choice" data-v="a"><span class="key">가</span>태양 – 지구 – 달</button>
+        <button class="choice" data-v="b"><span class="key">나</span>태양 – 달 – 지구</button>
+        <button class="choice" data-v="c"><span class="key">다</span>달 – 태양 – 지구</button>
+      </div>
+      <div class="explain"></div>
+      <p class="help">그리고 하나 더 — 달이 삭·망 자리에 올 때마다 일식·월식이 <b class="k">매달</b> 일어날까요? 2단계에서 확인합니다.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <div class="eyebrow">오늘의 목표</div>
+    <h3 class="card-t" style="margin-bottom:14px">이번 시간이 끝나면 이걸 말할 수 있다</h3>
+    <div class="grid c2">
+      <div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:none;width:30px;height:30px;border-radius:9px;background:var(--c6);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:700">1</div>
+        <div><b class="k">모형으로 일식과 월식이 일어나는 원리를 설명할 수 있다</b><br><span class="muted" style="font-size:14px">삭 → 태양·달·지구 순 = 일식 · 망 → 태양·지구·달 순 = 월식</span></div></div>
+      <div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:none;width:30px;height:30px;border-radius:9px;background:var(--c1);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:700">2</div>
+        <div><b class="k">개기·부분 일식과 월식을 구별하고, 볼 수 있는 지역의 넓이를 비교할 수 있다</b><br><span class="muted" style="font-size:14px">일식은 좁게, 월식은 밤인 곳 어디서나</span></div></div>
+    </div>
+    <div class="pill-list"><span class="pill">핵심어 · <b>일식</b></span><span class="pill"><b>월식</b></span><span class="pill"><b>개기 · 부분</b></span><span class="pill"><b>삭 · 망</b></span></div>
+    <div class="note limit"><span class="ic">📏</span><div><b>여기까지만</b> — 모형과 프로그램으로 이해하고 <b class="k">작도는 하지 않습니다</b>. 매달 일식이 없는 까닭은 「달의 궤도가 조금 기울어 있다」까지만. 태양을 직접 보는 관측은 반드시 필터. (교육과정 [9과07-04])</div></div>
+  </div>
+  <div class="cta-row"><button class="btn primary" data-go="model">2단계 · 배열 모형 →</button></div>
+
+</section>
+
+<section class="panel" id="panel-model">
+
+  <div class="stepline"><span class="sbadge">STEP 2</span><span class="swhat">모형 만들기 · 세 천체를 한 줄로</span></div>
+  <h2 class="sec">한 줄에 서면 그림자가 닿는다</h2>
+  <p class="lead say">교과서 246쪽 활동입니다. 전등(태양)과 스타이로폼 공(달)의 위치를 조정해, 스마트 기기(지구)에서 볼 때 전등이 가려지는 배열과 공이 스마트 기기의 그림자에 들어가는 배열을 각각 만들어 봅니다.
+   아래 시뮬에서는 달을 궤도 위에서 움직이고, 「궤도 기울기」 손잡이로 달을 <b class="k">위아래로</b> 살짝 비껴 보세요. 왜 매달 일식이 생기지 않는지가 여기서 드러납니다.</p>
+  <div class="keyline-s"><span class="kw">삭 자리 + 한 줄</span><span class="arw">→</span><span class="kw hi">일식</span><span class="arw">|</span><span class="kw">망 자리 + 한 줄</span><span class="arw">→</span><span class="kw hi">월식</span><span class="arw">|</span><span class="kw q">기울면 비껴간다</span><span class="memo"></span></div>
+
+  <div class="card">
+    <h3 class="card-t">🧪 실물 모형 절차</h3>
+    <ol class="steps">
+      <li><span class="n">1</span><span>일식·월식을 검색해 사진을 본다.</span></li>
+      <li><span class="n">2</span><span>지구에서 볼 때 태양이 가려지려면 / 달이 가려지려면 세 천체가 어떻게 배열되어야 할지 이야기한다.</span></li>
+      <li><span class="n">3</span><span>스마트 기기로 동영상을 찍으며 전등과 공의 위치를 조정해 두 배열을 실제로 만든다. 전등 화상 주의.</span></li>
+    </ol>
+    <label class="checkline"><input type="checkbox" data-check="m1"><span>전등이 <b class="k">태양</b>, 공이 <b class="k">달</b>, 스마트 기기가 <b class="k">지구</b>다.</span></label>
+    <label class="checkline"><input type="checkbox" data-check="m2"><span>두 배열 모두 세 물체가 <b class="k">일직선</b>이어야 한다 — 순서만 다르다.</span></label>
+  </div>
+
+  <div class="lab one" style="margin-top:18px">
+    <div class="ewrap">
+      <div class="stage"><div class="cv-wrap"><canvas id="ecCv" height="420"></canvas></div><div class="hint">위에서 본 모습 · 왼쪽 햇빛 · 회색 = 그림자 · 달을 드래그해도 돼요</div></div>
+      <div class="controls">
+        <h4>🌙 달의 위치</h4>
+        <div class="ctl"><label>공전 각도 <span class="val" id="eAng">0°</span></label><input type="range" id="eRange" min="0" max="359" step="1" value="0"></div>
+        <div class="ebtns"><button data-a="0">삭 자리</button><button data-a="180">망 자리</button></div>
+        <div class="ctl"><label>궤도 기울기(위아래 비껴감) <span class="val" id="eTilt">0</span></label><input type="range" id="tRange" min="-100" max="100" step="1" value="0"></div>
+        <div class="estat" id="eStat">달을 삭 또는 망 자리로 옮겨 보세요.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="badge" style="margin-bottom:10px">📋 관찰 기록 — 확인한 것에 체크</div>
+    <label class="checkline"><input type="checkbox" data-check="o1"><span>달이 <b class="k">삭</b> 자리에서 한 줄에 서면 달 그림자가 지구에 닿는다 → <b class="k">일식</b>. 그림자는 지구의 아주 <b class="k">좁은</b> 부분만 덮는다.</span></label>
+    <label class="checkline"><input type="checkbox" data-check="o2"><span>달이 <b class="k">망</b> 자리에서 한 줄에 서면 달이 지구 그림자에 들어간다 → <b class="k">월식</b>.</span></label>
+    <label class="checkline"><input type="checkbox" data-check="o3"><span>궤도가 기울어 달이 위아래로 비껴가면 삭·망이어도 <b class="k">일식·월식이 생기지 않는다</b>.</span></label>
+    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "삭마다 일식, 망마다 월식이 난다"? 달의 궤도는 지구 궤도와 약 5° 기울어 있어(8차시 모형에서 공에 막대를 꽂았던 까닭) 대개는 태양 위나 아래로 <b class="k">비껴갑니다</b>. 그래서 일식·월식은 일 년에 몇 번뿐이에요.</div></div>
+    <div class="note class"><span class="ic">💬</span><div><b>교실 연결</b> — 기울기 손잡이가 교과서 247쪽 지도 유의점 3(「삭·망 위치가 될 때마다 나타나는 현상이 아님」)을 담당합니다. 5°라는 숫자보다 「비껴간다」는 그림이 남으면 충분합니다. 시뮬의 크기·거리는 비례가 아님을 말해 주세요(교과서 247쪽 주).</div></div>
+  </div>
+  <div class="cta-row"><button class="btn primary" data-go="concept">3단계 · 이름 붙이기 →</button></div>
+
+</section>
+
+<section class="panel" id="panel-concept">
+
+  <div class="stepline"><span class="sbadge">STEP 3</span><span class="swhat">개념 잡기 · 일식 · 월식 · 개기 · 부분</span></div>
+  <h2 class="sec">누가 누구를 가리는가</h2>
+  <p class="lead say">지구에서 보았을 때 <b class="k">달이 태양을 가리는</b> 현상이 <b class="k">일식</b>입니다. 달이 <b class="k">삭</b>의 위치에 와서 태양–달–지구가 순서대로 일직선일 때 일어나요. 태양을 완전히 가리면 <b class="k">개기일식</b>, 일부만 가리면 <b class="k">부분일식</b>이고, 지구에서 <b class="k">달의 그림자가 생기는 지역</b>에서만 볼 수 있습니다.
+   <b class="k">달이 지구의 그림자에 들어가</b> 가려지는 현상은 <b class="k">월식</b>. 달이 <b class="k">망</b>의 위치에 와서 태양–지구–달이 일직선일 때 일어나며, 완전히 가려져 붉게 보이면 <b class="k">개기월식</b>, 일부가 가려지면 <b class="k">부분월식</b>입니다. 월식은 지구에서 <b class="k">밤인 지역 어디서나</b> 볼 수 있어요.</p>
+  <div class="keyline-s"><span class="kw hi">일식</span><span class="kw">삭 · 태양–달–지구 · 달 그림자 지역만</span><span class="arw">|</span><span class="kw hi">월식</span><span class="kw">망 · 태양–지구–달 · 밤인 곳 어디서나</span><span class="memo"></span></div>
+
+  <div class="card">
+    <div class="svgfig">
+      <svg viewBox="0 0 760 330" role="img" aria-label="위: 태양, 달, 지구 순서의 일식 배열과 달 그림자가 지구 일부에 닿는 그림. 아래: 태양, 지구, 달 순서의 월식 배열과 달이 지구 그림자에 들어간 그림.">
+        <defs><radialGradient id="sg9" cx="50%" cy="50%"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#d9822b"/></radialGradient></defs>
+        <g><circle cx="70" cy="85" r="46" fill="url(#sg9)"/>
+          <polygon points="70,39 640,72 640,98 70,131" fill="rgba(75,79,92,.10)"/>
+          <circle cx="330" cy="85" r="12" fill="#7c6bb5"/>
+          <polygon points="330,73 640,60 640,110 330,97" fill="rgba(75,79,92,.18)"/>
+          <polygon points="330,73 600,85 330,97" fill="rgba(75,79,92,.55)"/>
+          <circle cx="600" cy="85" r="40" fill="#2a6fdb"/><circle cx="562" cy="85" r="7" fill="#4b4f5c"/>
+          <text x="70" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#b8661a">태양</text><text x="330" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#7c6bb5">달 (삭)</text><text x="600" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#2a6fdb">지구</text>
+          <text x="680" y="80" font-size="13" font-weight="800" fill="#0a1317">일식</text><text x="680" y="98" font-size="11.5" fill="#5d6c7b">그림자 닿는 곳만</text></g>
+        <g transform="translate(0,170)"><circle cx="70" cy="85" r="46" fill="url(#sg9)"/>
+          <circle cx="400" cy="85" r="40" fill="#2a6fdb"/>
+          <polygon points="400,45 700,70 700,100 400,125" fill="rgba(75,79,92,.18)"/>
+          <polygon points="400,45 690,85 400,125" fill="rgba(75,79,92,.5)"/>
+          <circle cx="600" cy="85" r="12" fill="#a83232"/>
+          <text x="70" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#b8661a">태양</text><text x="400" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#2a6fdb">지구</text><text x="600" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#a83232">달 (망) · 붉게</text>
+          <text x="700" y="80" font-size="13" font-weight="800" fill="#0a1317">월식</text><text x="700" y="98" font-size="11.5" fill="#5d6c7b">밤인 곳 어디서나</text></g>
+      </svg>
+      <div class="cap">크기·거리는 비례가 아님. 일식 때 달 그림자는 지구의 좁은 띠만 지나가고, 월식 때는 달 전체가 지구 그림자에 들어간다.</div>
+    </div>
+  </div>
+
+  <div class="card cloze-set">
+    <div class="badge" style="margin-bottom:10px">✍️ 빈칸을 눌러 확인</div>
+    <p class="cloze-line">지구에서 보았을 때 달이 태양을 가리는 현상을 <span class="cloze" data-ans="일식" data-c="c1">　</span>이라 하고, 달이 <span class="cloze" data-ans="삭" data-c="c3">　</span>의 위치에 와서 태양, <span class="cloze" data-ans="달" data-c="c3">　</span>, 지구가 순서대로 일직선상에 있을 때 일어난다.</p>
+    <p class="cloze-line">달이 지구의 그림자에 들어가 가려지는 현상을 <span class="cloze" data-ans="월식" data-c="c6">　</span>이라 하고, 달이 <span class="cloze" data-ans="망" data-c="c3">　</span>의 위치에 와서 태양, <span class="cloze" data-ans="지구" data-c="c2">　</span>, 달이 순서대로 일직선상에 있을 때 일어난다.</p>
+    <p class="cloze-line">일식은 지구에서 달의 <span class="cloze" data-ans="그림자" data-c="c6">　</span>가 생기는 지역에서만 볼 수 있지만, 월식은 지구에서 <span class="cloze" data-ans="밤" data-c="c6">　</span>인 지역 어디에서나 볼 수 있다.</p>
+    <div class="cloze-done">✅ 이 문단은 다 채웠어요!</div>
+    <p class="cloze-hint">먼저 머릿속으로 답한 뒤에 눌러야 효과가 있어요.</p>
+  </div>
+  <div class="card">
+    <h3 class="card-t">🔁 비교표</h3>
+    <div class="ctab-wrap" style="margin-top:8px"><table class="ctab">
+      <thead><tr><th style="width:120px">구분</th><th>일식</th><th>월식</th></tr></thead>
+      <tbody>
+        <tr><th class="rh">무엇이 가려지나</th><td class="c">태양 (달이 가림)</td><td class="c">달 (지구 그림자에 들어감)</td></tr>
+        <tr><th class="rh">달의 위상</th><td class="c">삭</td><td class="c">망</td></tr>
+        <tr><th class="rh">배열</th><td class="c">태양 – 달 – 지구</td><td class="c">태양 – 지구 – 달</td></tr>
+        <tr><th class="rh">종류</th><td class="c">개기일식 · 부분일식</td><td class="c">개기월식(붉은 달) · 부분월식</td></tr>
+        <tr><th class="rh">볼 수 있는 곳</th><td class="c">달 그림자가 지나는 <b class="k">좁은</b> 지역</td><td class="c">밤인 지역 <b class="k">어디서나</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note class"><span class="ic">💬</span><div><b>교실 연결</b> — 교과서 247쪽 사고력 「일식보다 월식을 볼 수 있는 지역이 넓은 까닭」이 표의 마지막 줄입니다. 개기월식이 붉은 까닭(대기를 지나며 붉은빛이 굴절돼 달에 닿음)은 교과서 보충 수준으로 정성 설명만.</div></div>
+  </div>
+  <div class="miniquiz" data-quiz="concept"></div>
+  <div class="cta-row"><button class="btn primary" data-go="map">4단계 · 일식 예보 지도 →</button></div>
+
+</section>
+
+<section class="panel" id="panel-map">
+
+  <div class="stepline"><span class="sbadge">STEP 4</span><span class="swhat">예보 지도 · 2035년 9월 2일, 어디서 무엇이 보일까</span></div>
+  <h2 class="sec">달 그림자가 지나는 길</h2>
+  <p class="lead say">2035년 9월 2일 개기일식 때 달의 그림자(본그림자)는 폭 100 km쯤 되는 띠를 그리며 중국 → 한반도 북부 → 동해 → 일본을 지나갑니다. 띠 <b class="k">안</b>에서는 개기일식, 띠 밖 넓은 지역에서는 <b class="k">부분일식</b>이 보입니다.
+   아래 지도의 도시를 눌러 그날 무엇이 보일지 판정해 보세요. 지도의 띠 위치는 예보를 바탕으로 <b class="k">단순하게</b> 그린 것입니다.</p>
+  <div class="keyline-s"><span class="kw">본그림자 띠 ≈ 100 km</span><span class="arw">→</span><span class="kw hi">띠 안 = 개기 · 띠 밖 = 부분</span><span class="memo"></span></div>
+
+  <div class="card">
+    <h3 class="card-t">🗺️ 도시를 눌러 판정하기</h3>
+    <div class="kmap"><svg id="kmap" viewBox="0 0 640 420" role="img" aria-label="한반도와 일본 일부의 단순 지도. 2035년 9월 2일 개기일식 본그림자 띠가 북서쪽에서 들어와 평양·원산 부근을 지나 동해로 나간다.">
+      <path d="M150 60 L210 40 L250 70 L270 120 L245 165 L250 210 L235 255 L215 300 L235 340 L270 370 L230 385 L180 370 L150 330 L140 290 L160 250 L140 200 L120 150 L130 100 Z" fill="#e6e0d0" stroke="#8595a4" stroke-width="1.5"/>
+      <path d="M520 150 L600 110 L630 150 L600 220 L540 260 L480 300 L430 330 L400 360 L360 350 L390 320 L440 290 L490 240 Z" fill="#e6e0d0" stroke="#8595a4" stroke-width="1.5"/>
+      <path d="M40 80 L640 235" stroke="#4b4f5c" stroke-width="44" stroke-linecap="round" opacity=".28"/>
+      <path d="M40 80 L640 235" stroke="#4b4f5c" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="60" y="70" font-size="12" font-weight="800" fill="#4b4f5c">달 본그림자 띠 →</text>
+      <g class="city" data-c="평양" data-ans="개기일식" transform="translate(178,128)"><circle r="7"/><text x="10" y="4">평양</text></g>
+      <g class="city" data-c="원산" data-ans="개기일식" transform="translate(228,140)"><circle r="7"/><text x="10" y="4">원산</text></g>
+      <g class="city" data-c="서울" data-ans="부분일식" transform="translate(190,190)"><circle r="7"/><text x="10" y="4">서울</text></g>
+      <g class="city" data-c="부산" data-ans="부분일식" transform="translate(240,320)"><circle r="7"/><text x="10" y="4">부산</text></g>
+      <g class="city" data-c="제주" data-ans="부분일식" transform="translate(175,395)"><circle r="7"/><text x="10" y="4">제주</text></g>
+      <g class="city" data-c="도쿄 부근" data-ans="개기일식" transform="translate(560,215)"><circle r="7"/><text x="-12" y="24">도쿄 부근</text></g>
+      <g class="city" data-c="오키나와" data-ans="부분일식" transform="translate(470,380)"><circle r="7"/><text x="10" y="4">오키나와</text></g>
+      <text x="330" y="405" text-anchor="middle" font-size="11" fill="#5d6c7b">※ 지형·띠 위치는 단순화한 모식도</text>
+    </svg></div>
+    <div class="cq" id="cq"><div class="cqn">도시를 골라 주세요</div><div class="cqb"></div><div class="cqf"></div></div>
+    <div class="tally" id="tally"></div>
+    <div class="note class"><span class="ic">💬</span><div><b>교실 연결</b> — 판정 근거는 오직 「띠 안인가 밖인가」입니다. 위도·시각 계산은 하지 않습니다. 부분일식은 띠에서 멀어질수록 가려지는 비율이 줄어든다는 것(서울은 대부분, 제주는 절반 남짓)까지 덧붙일 수 있습니다. 실제 관측 때는 <b class="k">반드시 태양 필터</b>. 2035년 그날 교실에서 함께 보자고 약속해 두세요.</div></div>
+  </div>
+
+  <div class="card poe" data-poe="lunar" style="margin-top:18px">
+    <div class="badge" style="margin-bottom:10px">🔮 그럼 월식은?</div>
+    <h3 class="card-t">어느 날 밤 우리나라에서 개기월식이 보였다. 같은 시각 밤인 호주에서는?</h3>
+    <div class="choices">
+      <button class="choice" data-v="a"><span class="key">가</span>호주에서도 똑같이 개기월식이 보인다</button>
+      <button class="choice" data-v="b"><span class="key">나</span>호주는 지구 그림자 띠 밖이라 보이지 않는다</button>
+      <button class="choice" data-v="c"><span class="key">다</span>호주에서는 부분월식만 보인다</button>
+    </div>
+    <div class="explain"></div>
+  </div>
+  <div class="miniquiz" data-quiz="map"></div>
+  <div class="cta-row"><button class="btn primary" data-go="check">5단계 · 확인 문제 →</button></div>
+
+</section>
+
+<section class="panel" id="panel-check">
+
+  <div class="stepline"><span class="sbadge">STEP 5</span><span class="swhat">확인하기 · 형성평가</span></div>
+  <h2 class="sec">배운 것을 확인해 봅시다</h2>
+  <p class="lead">객관식 5문항 + 서술형 1문항. 끝나면 「단원 되돌아보기」에서 관통 질문에 답합니다.</p>
+  <div class="card" style="margin-top:18px">
+    <div id="gameBody"></div>
+    <div class="earned" id="medals">
+      <div class="medal" data-medal="first"><span class="e">🥉</span>첫 정답</div>
+      <div class="medal" data-medal="half"><span class="e">🥈</span>절반 돌파</div>
+      <div class="medal" data-medal="perfect"><span class="e">🥇</span>전부 정답</div>
+    </div>
+  </div>
+  <div class="cta-row"><button class="btn primary" data-go="wrap">🧾 단원 되돌아보기 →</button><a class="btn ghost" href="index.html">🏠 허브로</a></div>
+
+</section>
+
+<section class="panel" id="panel-wrap">
+
+  <div class="stepline opt"><span class="sbadge">되돌아보기</span><span class="swhat">단원 관통 질문 · 보이는 것 ≠ 진짜 아홉 장면</span></div>
+  <h2 class="sec">하늘에서 보이는 것, 얼마나 진짜였나</h2>
+  <p class="lead say">아홉 차시 동안 「보이는 것」과 「실제」가 어긋난 장면을 아홉 번 만났습니다. 카드마다 <b class="k">실제로 일어난 일</b>을 고르세요. 그리고 마지막에 두 관통 질문에 여러분의 문장으로 답합니다. 이 답은 허브 페이지에도 적어 둘 수 있어요.</p>
+  <div class="keyline-s"><span class="kw">보이는 것</span><span class="arw">≠</span><span class="kw hi">실제</span><span class="arw">×</span><span class="kw">9</span><span class="memo"></span></div>
+
+  <div class="card">
+    <h3 class="card-t">🧾 아홉 장면 — 실제로는?</h3>
+    <div class="rgrid" id="rgrid"></div>
+    <div class="cta-row" style="margin-top:12px"><button class="btn blue sm" id="rCheck">✅ 확인</button><span class="help" style="margin:0" id="rMsg">9장을 모두 고르세요.</span></div>
+  </div>
+
+  <div class="grid c2" style="margin-top:18px">
+    <div class="card">
+      <h3 class="card-t">🧱 첫 번째 블록 · 눈으로 보면 천체를 구분할 수 있을까?</h3>
+      <div class="think" style="margin-top:8px"><div class="th">📝 내 답 <span class="req">15자 이상</span></div>
+        <textarea data-essay="b1" data-min="15" placeholder="예) 겉모습만으로는 안 된다. 망원경으로 더 보이고, 어디를 도는지·주변을 치웠는지 같은 기준과 자료가 있어야 가른다. 흑점도 검게 보일 뿐이다."></textarea><div class="cnt"></div><span class="savemark">✔ 저장됨</span></div>
+    </div>
+    <div class="card">
+      <h3 class="card-t">🧱 두 번째 블록 · 하늘이 움직인 걸까, 내가 움직인 걸까?</h3>
+      <div class="think" style="margin-top:8px"><div class="th">📝 내 답 <span class="req">15자 이상</span></div>
+        <textarea data-essay="b2" data-min="15" placeholder="예) 별의 하루 회전과 태양의 일 년 여행은 지구(내)가 움직인 것이고, 달의 모양과 일식은 달이 움직인 것이다. 같은 질문인데 답이 다르다."></textarea><div class="cnt"></div><span class="savemark">✔ 저장됨</span></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3 class="card-t">🎬 다시, 처음 그 문장</h3>
+    <p class="lead" style="font-size:16.5px;margin-top:10px">「2035년 9월 2일, 태양이 사라진다.」 — 사라지는 게 아니라 <b class="k">달이 지나가는</b> 것이고, 그래서 10년 뒤를 예고할 수 있습니다. 하늘은 보이는 대로가 아니라, <b class="k">무엇이 어디를 도는지</b>를 알 때 비로소 읽힙니다. 2035년 그날, 필터를 챙겨 하늘을 보세요.</p>
+    <div class="cta-row" style="justify-content:center"><a class="btn primary" href="index.html">🏠 허브에서 블록 답 적기</a></div>
+  </div>
+
+</section>
+
+</main>
+
+<div id="toast"></div>
+
+<footer id="app-credit" style="width:100%;box-sizing:border-box;margin:2.5rem 0 0;padding:24px 12px 14px;text-align:center;font-size:12.5px;line-height:1.6;color:#5d6c7b;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid #dee3e9;">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-09-10</span></footer>
+
+<script>
+"use strict";
+/* ═══════════════════════ 설정(페이지별) ═══════════════════════ */
+
+const SAVE='solar_eclipse_v1';
+const FIGS={};
+const POE={align:{ans:'b',right:'맞아요. 달이 태양과 지구 사이(삭 자리)에서 한 줄에 서야 달이 태양을 가립니다.',wrong:'달이 태양을 가리려면 달이 태양과 지구 <b>사이</b>에 있어야 합니다 — 태양·달·지구 순서. 태양·지구·달 순서는 달이 지구 그림자에 들어가는 월식이에요.'},
+ lunar:{ans:'a',right:'맞아요. 월식은 달 자체가 지구 그림자에 들어가는 것이라, 그 순간 달이 보이는 곳(밤인 곳)이면 어디서나 같은 월식이 보입니다.',wrong:'월식은 달이 지구 그림자에 「들어간 상태」라 지역에 따라 다르게 보이지 않아요. 밤인 곳 어디서나 똑같은 개기월식이 보입니다. 지역이 갈리는 것은 일식입니다.'}};
+const QUIZ_SETS={
+ concept:{title:'낱말 확인',qs:[
+  {q:'월식이 일어날 때 달의 위상은?',ch:[{t:'망',ok:1},{t:'삭',ok:0,why:'삭은 일식입니다.'},{t:'상현',ok:0},{t:'하현',ok:0}],why:'달이 지구 그림자에 들어가려면 태양 반대쪽, 즉 <b>망</b>의 위치여야 합니다.'},
+  {q:'일식을 볼 수 있는 지역이 월식보다 <b>좁은</b> 까닭은?',ch:[{t:'달 그림자가 지구의 일부에만 닿기 때문',ok:1},{t:'일식은 낮에만 일어나기 때문',ok:0,why:'낮·밤이 아니라 그림자의 크기 문제입니다.'},{t:'달이 태양보다 훨씬 작기 때문',ok:0,why:'겉보기 크기는 비슷해요. 핵심은 달 그림자가 지구에 닿는 범위가 좁다는 것.'},{t:'일식은 개기일식만 있기 때문',ok:0}],why:'달의 그림자는 지구 위 <b>좁은 띠</b>만 지나갑니다. 반면 월식은 밤인 곳 어디서나 보여요.'}
+ ]},
+ map:{title:'예보 확인',qs:[
+  {q:'개기일식 띠에서 조금 벗어난 도시에서 그날 볼 수 있는 것은?',ch:[{t:'부분일식',ok:1},{t:'개기일식',ok:0,why:'개기일식은 띠 안에서만.'},{t:'월식',ok:0,why:'같은 날 낮이라 월식과 무관합니다.'},{t:'아무것도 안 보인다',ok:0,why:'띠 밖 넓은 지역에서 부분일식이 보입니다.'}],why:'본그림자 띠 밖에서는 태양의 일부만 가려지는 <b>부분일식</b>이 보입니다.'}
+ ]}
+};
+const GAME_QS=[
+ {id:'e1',difficulty:'하',intent:'일식의 정의(달이 태양을 가림)를 안다.',
+  stem:'지구에서 보았을 때 달이 태양을 가리는 현상을 무엇이라 하는가?',
+  ch:[{t:'월식',ok:0,why:'월식은 달이 가려지는 현상입니다.'},{t:'일식',ok:1},{t:'삭',ok:0,why:'삭은 위상의 이름이에요.'},{t:'일주 운동',ok:0},{t:'연주 운동',ok:0}],
+  why:'달이 태양을 가리면 <b>일식</b>, 달이 지구 그림자에 들어가 가려지면 월식입니다.'},
+ {id:'e2',difficulty:'중',intent:'배열 그림에서 일식·월식과 위상을 판단한다(출제 이미지 「일식과 월식」 유형).',
+  stem:'그림은 태양, 지구, 달의 배열을 나타낸 것이다. 달이 A와 B에 있을 때 일어날 수 있는 현상을 옳게 짝 지은 것은?',
+  svg:'<svg viewBox="0 0 560 200" width="560" height="200" role="img" aria-label="왼쪽에 태양, 가운데 지구, 지구 왼쪽(태양 쪽) 궤도 위에 A, 지구 오른쪽(태양 반대쪽) 궤도 위에 B가 있다."><g font-family="Pretendard,sans-serif" font-size="14" font-weight="700"><circle cx="60" cy="100" r="34" fill="#d9822b"/><text x="60" y="152" text-anchor="middle" fill="#b8661a">태양</text><circle cx="360" cy="100" r="26" fill="#2a6fdb"/><text x="360" y="146" text-anchor="middle" fill="#1c1e21">지구</text><ellipse cx="360" cy="100" rx="90" ry="45" fill="none" stroke="#7c6bb5" stroke-dasharray="6 5"/><circle cx="270" cy="100" r="10" fill="#7c6bb5"/><text x="270" y="80" text-anchor="middle" fill="#1c1e21">A</text><circle cx="450" cy="100" r="10" fill="#7c6bb5"/><text x="450" y="80" text-anchor="middle" fill="#1c1e21">B</text></g></svg>',
+  ch:[{t:'A – 일식, B – 월식',ok:1},{t:'A – 월식, B – 일식',ok:0,why:'A는 태양과 지구 사이(삭)라 달이 태양을 가리는 일식입니다.'},{t:'A – 일식, B – 일식',ok:0},{t:'A – 월식, B – 월식',ok:0},{t:'A – 상현, B – 하현',ok:0,why:'A·B는 반달 위치가 아니라 삭·망 위치입니다.'}],
+  why:'A는 태양–달–지구 순(삭)이라 <b>일식</b>, B는 태양–지구–달 순(망)이라 <b>월식</b>이 일어날 수 있습니다.'},
+ {id:'e3',difficulty:'중',intent:'개기·부분의 구별과 관측 지역의 차이를 안다.',
+  stem:'일식과 월식에 대한 설명으로 옳은 것은?',
+  ch:[{t:'월식은 달이 삭의 위치에 있을 때 일어난다',ok:0,why:'월식은 망입니다.'},{t:'일식은 지구에서 밤인 지역 어디에서나 볼 수 있다',ok:0,why:'그건 월식의 특징이고, 일식은 낮에 달 그림자가 닿는 좁은 지역에서만 보입니다.'},{t:'달이 태양을 완전히 가리면 개기일식, 일부만 가리면 부분일식이다',ok:1},{t:'개기월식 때 달은 완전히 보이지 않는다',ok:0,why:'지구 그림자에 완전히 들어가도 붉게 보입니다.'},{t:'일식과 월식은 삭과 망 때마다 매달 일어난다',ok:0,why:'달의 궤도가 기울어 있어 대개 비껴갑니다.'}],
+  why:'완전히 가리면 <b>개기</b>, 일부만 가리면 <b>부분</b>. 일식은 달 그림자 지역에서만, 월식은 밤인 곳 어디서나 보이며, 궤도 기울기 때문에 매달 일어나지는 않습니다.'},
+ {id:'e4',difficulty:'중',intent:'일식·월식의 조건과 오개념(매달 발생)을 종합 판단한다(합답형).',
+  stem:'일식과 월식에 대한 설명으로 옳은 것만을 <b>보기</b>에서 있는 대로 고른 것은?',
+  bogi:['일식은 달이 삭의 위치에 있을 때만 일어날 수 있다.','월식은 태양, 지구, 달이 순서대로 일직선상에 있을 때 일어난다.','달이 삭이나 망의 위치에 올 때마다 반드시 일식이나 월식이 일어난다.'],
+  ch:[{t:'ㄱ',ok:0},{t:'ㄴ',ok:0},{t:'ㄱ, ㄴ',ok:1},{t:'ㄴ, ㄷ',ok:0,why:'ㄷ은 틀렸습니다. 달의 궤도가 기울어 대개는 비껴갑니다.'},{t:'ㄱ, ㄴ, ㄷ',ok:0,why:'ㄷ은 틀렸습니다.'}],
+  why:'일식은 삭(ㄱ), 월식은 태양–지구–달 배열(ㄴ)일 때 일어납니다. 그러나 달 궤도가 약 5° 기울어 있어 삭·망마다 일어나지는 않습니다(ㄷ 틀림).'},
+ {id:'e5',difficulty:'상',intent:'관측 지역의 넓이 차이를 그림자의 크기로 추론한다.',
+  stem:'2035년 9월 2일 일식 때, 평양에서는 개기일식이, 서울에서는 부분일식이 보일 것으로 예보되었다. 같은 날 지구 반대편의 브라질에서 일식이 <b>전혀 보이지 않는</b> 까닭으로 가장 알맞은 것은?',
+  ch:[{t:'브라질은 그 시각에 밤이라 태양이 떠 있지 않기 때문',ok:0,why:'그것도 사실일 수 있지만, 일식의 본질은 「달 그림자가 닿는가」입니다. 낮인 먼 지역도 그림자 밖이면 안 보여요.'},{t:'달의 그림자가 지구의 좁은 지역에만 닿고, 브라질은 그 밖에 있기 때문',ok:1},{t:'브라질에서는 달이 보이지 않기 때문',ok:0},{t:'일식은 한 나라에서만 관측되도록 정해져 있기 때문',ok:0},{t:'브라질은 달과 너무 멀기 때문',ok:0,why:'지구 어디든 달까지 거리는 거의 같습니다.'}],
+  why:'달의 본그림자는 지구 위 <b>폭 100 km 남짓한 띠</b>, 반그림자(부분일식)도 지구의 일부만 덮습니다. 그 밖의 지역은 낮이어도 일식을 볼 수 없어요.'},
+ {id:'e6',type:'essay',difficulty:'중',intent:'일식과 월식의 배열 차이와 관측 지역 차이를 서술한다.',
+  stem:'일식과 월식이 일어날 때 태양, 지구, 달의 배열이 어떻게 다른지 쓰고, 월식을 볼 수 있는 지역이 일식보다 넓은 까닭을 「그림자」를 넣어 두 문장으로 쓰시오.',
+  keys:['태양','달','지구','그림자'],lines:4,
+  model:'일식은 태양–달–지구 순으로, 월식은 태양–지구–달 순으로 일직선상에 있을 때 일어난다. 일식은 달의 그림자가 닿는 좁은 지역에서만 보이지만, 월식은 달 자체가 지구 그림자에 들어가므로 밤인 지역 어디에서나 볼 수 있다.',
+  rubric:[{t:'일식 = 태양–달–지구, 월식 = 태양–지구–달 배열을 바르게 썼다',p:3},{t:'일식은 달 그림자가 닿는 좁은 지역에서만 보인다고 썼다',p:1},{t:'월식은 달이 지구 그림자에 들어가 밤인 곳 어디서나 보인다고 썼다',p:2}],
+  reject:['배열 순서를 바꿔 쓴 답','"월식은 낮에도 보인다"']}
+];
+function progChecks(){
+  return [
+    {tab:'open',label:'1단계 · 배열 예측',ok:!!S.poe.align},
+    {tab:'model',label:'2단계 · 모형 대응 체크 2개',ok:S.checks.m1&&S.checks.m2},
+    {tab:'model',label:'2단계 · 관찰 기록 3개',ok:['o1','o2','o3'].every(k=>S.checks[k])},
+    {tab:'concept',label:'3단계 · 빈칸 모두 채우기',ok:clozeDone()},
+    {tab:'concept',label:'3단계 · 개념 확인',ok:!!S.mini.concept},
+    {tab:'map',label:'4단계 · 도시 7곳 판정',ok:Object.keys(S.x.city||{}).length>=7},
+    {tab:'map',label:'4단계 · 월식 예측',ok:!!S.poe.lunar},
+    {tab:'map',label:'4단계 · 개념 확인',ok:!!S.mini.map},
+    {tab:'check',label:'5단계 · 확인 문제 완주',ok:(S.played||0)>0},
+    {tab:'wrap',label:'되돌아보기 · 아홉 장면 통과',ok:!!S.x.recapPass},
+    {tab:'wrap',label:'되돌아보기 · 관통 질문 답 2개',ok:essayLen('b1')>=15&&essayLen('b2')>=15}
+  ];
+}
+
+
+/* ═══════════════════════ 공통 엔진 ═══════════════════════ */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const TAU=Math.PI*2;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CS=getComputedStyle(document.documentElement);
+const C=['primary','accent','c1','c2','c3','c4','c5','c6','ink','steel','stone','hair','ok','crit','soft']
+  .reduce((o,k)=>(o[k]=CS.getPropertyValue('--'+k).trim(),o),{});
+const TABS=$$('#tabNav button').map(b=>b.dataset.tab);
+
+function fit(cv,hAttr){
+  const dpr=Math.min(devicePixelRatio||1,2.5);
+  const w=cv.clientWidth||cv.parentElement.clientWidth||320;
+  const h=hAttr||parseInt(cv.getAttribute('height'))||240;
+  cv.style.height=h+'px';
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w,h};
+}
+const A={ctx:null,
+  ensure(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+    if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();return this.ctx;},
+  blip(f=600,d=.08,type='sine',vol=.14){const c=this.ensure();if(!c)return;
+    const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(c.destination);
+    const t=c.currentTime;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.03);},
+  correct(){this.blip(660,.11);setTimeout(()=>this.blip(880,.13),85);setTimeout(()=>this.blip(1170,.18),190);},
+  wrong(){this.blip(200,.2,'sawtooth',.09);setTimeout(()=>this.blip(150,.24,'sawtooth',.07),130);},
+  pop(){this.blip(440,.05,'triangle',.12);},
+  win(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>this.blip(f,.22,'sine',.14),i*110));}
+};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>A.ensure(),{once:true}));
+
+/* ── 상태 ── */
+let S=load()||{};
+S.tab=S.tab||TABS[0];S.visited=S.visited||{};S.cloze=S.cloze||{};S.mini=S.mini||{};S.medals=S.medals||{};
+S.essays=S.essays||{};S.checks=S.checks||{};S.poe=S.poe||{};S.best=S.best||0;S.eq=S.eq||{};S.x=S.x||{};
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(S));}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(SAVE));}catch(e){return null;}}
+let CLOZE_TOTAL=0;
+const essayLen=k=>((S.essays[k]||'').trim().length);
+const clozeDone=()=>CLOZE_TOTAL>0&&Object.keys(S.cloze).length>=CLOZE_TOTAL;
+const miniDone=()=>Object.keys(QUIZ_SETS||{}).every(k=>S.mini[k]);
+
+function updateProgress(){
+  const c=progChecks();
+  const pct=c.length?Math.round(c.filter(x=>x.ok).length/c.length*100):0;
+  $('#progBar').style.width=pct+'%';$('#progPct').textContent=pct+'%';
+  const ul=$('#progItems');
+  if(ul)ul.innerHTML=c.map(x=>`<li class="${x.ok?'on':''}"><span class="mk">${x.ok?'✔':'○'}</span>${x.label}</li>`).join('');
+  const byTab={};
+  c.forEach(x=>{if(!x.tab)return;byTab[x.tab]=byTab[x.tab]||[];byTab[x.tab].push(x.ok);});
+  $$('#tabNav button').forEach(b=>{const arr=byTab[b.dataset.tab];b.classList.toggle('done',!!arr&&arr.every(Boolean));});
+  if(pct===100&&!S.done100){S.done100=1;save();setTimeout(()=>{toast('오늘 활동을 전부 마쳤어요! 🎉','good');A.win();},300);}
+}
+let toastT;
+function toast(msg,kind=''){const el=$('#toast');el.innerHTML=msg;el.className='show '+kind;clearTimeout(toastT);toastT=setTimeout(()=>el.className='',2400);}
+
+/* ── 탭 ── */
+const tabSims={};TABS.forEach(t=>tabSims[t]=[]);
+const SIM={add(tab,obj){(tabSims[tab]=tabSims[tab]||[]).push(obj);}};
+function stopAll(){for(const k in tabSims)tabSims[k].forEach(s=>s.stop&&s.stop());}
+function showTab(id,noScroll){
+  if(!TABS.includes(id))return;
+  $$('.panel').forEach(p=>p.classList.remove('show'));
+  $('#panel-'+id).classList.add('show');
+  $$('#tabNav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  S.tab=id;S.visited[id]=true;save();updateProgress();
+  stopAll();
+  /* rAF 는 숨은 탭에서 잠들 수 있어 setTimeout 으로 깨운다 */
+  setTimeout(()=>(tabSims[id]||[]).forEach(s=>{s.resize&&s.resize();s.start&&s.start();}),0);
+  if(!noScroll)scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+}
+$('#tabNav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.tab);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){A.ensure();showTab(b.dataset.go);}});
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{(tabSims[S.tab]||[]).forEach(s=>s.resize&&s.resize());},180);});
+
+/* ── 표지 ── */
+function refreshCover(){
+  const any=progChecks().some(x=>x.ok);
+  $('#coverSaved').style.display=any?'inline-flex':'none';
+  $('#coverGo').textContent=any?`이어서 하기 (${$('#progPct').textContent}) 🔭`:'관측소 입장 🔭';
+}
+function openCover(){refreshCover();$('#cover').classList.remove('hide');document.body.classList.add('cover-on');stopAll();}
+function closeCover(){$('#cover').classList.add('hide');document.body.classList.remove('cover-on');S.entered=true;save();A.ensure();A.pop();showTab(S.tab||TABS[0],true);}
+$('#coverGo').addEventListener('click',closeCover);
+$('#brandBtn').addEventListener('click',openCover);
+
+/* ── 교사 모드 · 판서 모드 (기기 단위 설정) ── */
+(function(){
+  const on=localStorage.getItem('teacherMode')==='1';document.body.classList.toggle('teacher',on);
+  $('#tmodeBtn').addEventListener('click',()=>{const now=!document.body.classList.contains('teacher');
+    document.body.classList.toggle('teacher',now);localStorage.setItem('teacherMode',now?'1':'0');
+    toast(now?'교사 모드 ON — 교실 연결 노트가 보입니다 🧑‍🏫':'교사 모드 OFF — 학생 화면입니다 🎒');});
+  const lec=localStorage.getItem('lectureMode')==='1';document.body.classList.toggle('lecture',lec);
+  $('#lectBtn').addEventListener('click',()=>{const now=!document.body.classList.contains('lecture');
+    document.body.classList.toggle('lecture',now);localStorage.setItem('lectureMode',now?'1':'0');
+    toast(now?'판서 모드 ON — 키워드만 남기고 문장을 접었어요 🖍️':'판서 모드 OFF — 문장 설명이 보입니다');
+    (tabSims[S.tab]||[]).forEach(s=>s.resize&&s.resize());});
+})();
+(function(){const wrap=$('#progWrap'),list=$('#progList');wrap.addEventListener('click',()=>list.classList.toggle('show'));
+  document.addEventListener('click',e=>{if(!list.contains(e.target)&&!wrap.contains(e.target))list.classList.remove('show');});})();
+
+/* ── 그림 슬롯 ── */
+(function(){
+  $$('[data-fig]').forEach(el=>{
+    const key=el.dataset.fig,src=(typeof FIGS!=='undefined'&&FIGS[key])||'',alt=el.dataset.alt||'',cap=el.dataset.cap||'';
+    const keep=el.innerHTML;
+    const slot=()=>{el.classList.add('slot');el.innerHTML=`<div class="fe">🖼️</div><div class="fn">${src||'img/'+key+'.jpg'}</div><div class="fd">${alt}</div>`;};
+    if(!src){slot();return;}
+    const im=new Image();
+    im.onload=()=>{el.classList.remove('slot');el.innerHTML=`<img src="${src}" alt="${alt.replace(/"/g,'&quot;')}" loading="lazy">`+keep+(cap?`<figcaption>${cap}</figcaption>`:'');};
+    im.onerror=slot;im.src=src;
+  });
+})();
+
+/* ── 예측(POE) — <div class="poe" data-poe="키"> 안의 .choice[data-v] ── */
+(function(){
+  $$('.poe').forEach(box=>{
+    const key=box.dataset.poe,cfg=(typeof POE!=='undefined'&&POE[key])||null,exp=$('.explain',box);
+    function lock(pick){
+      $$('.choice',box).forEach(b=>{b.classList.add('done');
+        if(cfg&&cfg.ans){if(b.dataset.v===cfg.ans)b.classList.add('correct');else if(b.dataset.v===pick)b.classList.add('wrong');else b.classList.add('dim');}
+        else{b.classList.toggle('sel',b.dataset.v===pick);}});
+      if(exp&&cfg){const ok=!cfg.ans||pick===cfg.ans;exp.className='explain show '+(cfg.ans?(ok?'ok':'no'):'');
+        exp.innerHTML=`<div class="why">${cfg.ans?(ok?'✅ 예측 적중':'🔍 다시 생각해 보기'):'💭 내 예상을 기억해 두세요'}</div>${(cfg.why&&cfg.why[pick])||(ok?cfg.right:cfg.wrong)||''}`;}
+    }
+    box.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b||S.poe[key])return;
+      S.poe[key]=b.dataset.v;save();updateProgress();
+      if(cfg&&cfg.ans)(S.poe[key]===cfg.ans?A.correct:A.wrong).call(A);else A.pop();
+      lock(S.poe[key]);});
+    if(S.poe[key])lock(S.poe[key]);
+  });
+})();
+
+/* ── 빈칸(cloze) ── */
+(function(){
+  const all=$$('.cloze');CLOZE_TOTAL=all.length;
+  all.forEach((cz,i)=>{
+    const reveal=silent=>{if(cz.classList.contains('revealed'))return;
+      cz.textContent=cz.dataset.ans;
+      const col=CS.getPropertyValue('--'+(cz.dataset.c||'primary')).trim()||C.primary;
+      cz.style.color=col;cz.style.borderColor=col;cz.classList.add('revealed');
+      if(!silent)A.blip(720,.08);S.cloze[i]=1;save();
+      const set=cz.closest('.cloze-set');
+      if(set&&$$('.cloze',set).every(x=>x.classList.contains('revealed'))){set.classList.add('complete');if(!silent)A.pop();}
+      updateProgress();};
+    cz.addEventListener('click',()=>reveal(false));
+    if(S.cloze[i])reveal(true);
+  });
+})();
+
+/* ── 미니 퀴즈 ── */
+(function(){
+  function build(host,key){
+    const set=(typeof QUIZ_SETS!=='undefined')&&QUIZ_SETS[key];if(!set)return;
+    let done=0;const total=set.qs.length;
+    host.innerHTML=`<div class="mq-head"><span class="mq-badge">✅ 개념 확인</span><span style="font-weight:700">${set.title}</span><span class="mq-prog" data-prog>0/${total}</span></div>`;
+    set.qs.forEach((q,qi)=>{
+      const qEl=document.createElement('div');qEl.className='mq-q';
+      qEl.innerHTML=`<div class="mq-text"><span class="qn">Q${qi+1}.</span>${q.q}</div><div class="mq-choices"></div><div class="mq-fb"></div>`;
+      const cw=$('.mq-choices',qEl),fb=$('.mq-fb',qEl);let answered=false,solved=false;
+      const idxs=q.ch.map((c,i)=>i);if(!q.fixed)idxs.sort(()=>Math.random()-.5);
+      idxs.forEach((idx,n)=>{const c=q.ch[idx];const b=document.createElement('button');b.className='mq-opt';
+        b.innerHTML=`<span class="k">${'①②③④⑤'[n]}</span>${c.t}`;
+        b.addEventListener('click',()=>{if(answered||solved)return;answered=true;
+          if(c.ok){solved=true;b.classList.add('correct');$$('.mq-opt',cw).forEach(x=>x.classList.add('locked'));A.correct();
+            fb.className='mq-fb show ok';fb.innerHTML=`<b>정답!</b> ${q.why}`;done++;upd();}
+          else{b.classList.add('wrong');A.wrong();fb.className='mq-fb show no';fb.innerHTML=`<b>다시 생각해 볼까요.</b> ${c.why||q.why}`;
+            setTimeout(()=>{answered=false;b.classList.remove('wrong');},1500);}});
+        cw.appendChild(b);});
+      host.appendChild(qEl);});
+    const d=document.createElement('div');d.className='mq-done';d.innerHTML='🏅 개념 확인 완료!';host.appendChild(d);
+    function upd(){const p=host.querySelector('[data-prog]');if(p)p.textContent=done+'/'+total;
+      if(done>=total){host.classList.add('alldone');if(!S.mini[key]){S.mini[key]=1;save();updateProgress();toast('개념 확인 완료! ✅','good');}}}
+  }
+  $$('.miniquiz').forEach(h=>build(h,h.dataset.quiz));
+})();
+
+/* ── 서술 답란 자동 저장 · 체크 목록 ── */
+$$('textarea[data-essay]').forEach(t=>{const k=t.dataset.essay;t.value=S.essays[k]||'';let tm;
+  const cnt=t.parentElement.querySelector('.cnt'),need=+(t.dataset.min||10);
+  const paint=()=>{if(cnt){const n=t.value.trim().length;cnt.textContent=n>=need?'✔ 충분히 썼어요 ('+n+'자)':n+'자 / '+need+'자 이상';cnt.classList.toggle('ok',n>=need);}};
+  t.addEventListener('input',()=>{S.essays[k]=t.value;save();updateProgress();paint();
+    const m=t.parentElement.querySelector('.savemark');if(m){m.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>m.classList.remove('on'),1200);}});
+  paint();});
+$$('.checkline').forEach(l=>{const inp=$('input',l),k=inp.dataset.check;if(!k)return;
+  inp.checked=!!S.checks[k];l.classList.toggle('on',inp.checked);
+  inp.addEventListener('change',()=>{S.checks[k]=inp.checked?1:0;l.classList.toggle('on',inp.checked);save();updateProgress();if(inp.checked)A.pop();});});
+
+/* ── 확인 문제(형성평가): 객관식 5지 · 합답형 · 서술형 자기 채점 ── */
+(function(){
+  const host=$('#gameBody');if(!host||typeof GAME_QS==='undefined')return;
+  let idx=0,scoreNow=0,hits=0;
+  const maxScore=()=>GAME_QS.reduce((a,q)=>a+(q.type==='essay'?20:10),0);
+  function medal(k){if(S.medals[k])return;S.medals[k]=1;save();const el=$(`.medal[data-medal="${k}"]`);if(el)el.classList.add('got');}
+  function paintMedals(){Object.keys(S.medals).forEach(k=>{const el=$(`.medal[data-medal="${k}"]`);if(el)el.classList.add('got');});}
+  function hud(q){return `<div class="game-hud"><span class="badge">문제 ${idx+1} / ${GAME_QS.length}</span>
+    <span class="mq-lv" data-lv="${q.difficulty||'중'}">난이도 ${q.difficulty||'중'}</span>${q.type==='essay'?'<span class="mq-lv" style="color:var(--primary-deep)">서술형 · 자기 채점</span>':''}
+    <span class="score-box" style="margin-left:auto"><span class="lab2">점수</span><span class="num">${scoreNow}</span></span></div>`;}
+  function paintIntro(){
+    host.innerHTML=`<div style="text-align:center;padding:26px 10px">
+      <p class="lead" style="margin:0 auto 6px;max-width:none">문항 ${GAME_QS.length}개 · 객관식은 10점, 서술형은 자기 채점 20점</p>
+      <p class="help" style="margin-bottom:18px">틀려도 점수에 안 들어갑니다. 어디가 헷갈리는지 찾는 게 목적이에요. 최고 기록 <b class="k">${S.best||0}</b> / ${maxScore()}</p>
+      <button class="btn" id="gameStart">확인 문제 시작</button></div>`;
+    $('#gameStart').addEventListener('click',()=>{idx=0;scoreNow=0;hits=0;paint();});
+  }
+  function advance(){idx++;if(idx>=GAME_QS.length)end();else paint();}
+  function paint(){const q=GAME_QS[idx];if(q.type==='essay')paintEssay();else paintMC();host.scrollIntoView({block:'start',behavior:reduceMotion?'auto':'smooth'});}
+  function paintMC(){
+    const q=GAME_QS[idx];
+    host.innerHTML=`${hud(q)}<div class="mq-q" style="margin-top:6px"><div class="mq-text" style="font-size:16.5px;font-weight:700;line-height:1.7">${q.stem}</div>
+      ${q.svg?`<div class="qfig">${q.svg}</div>`:''}${q.bogi?`<div class="bogi"><span class="bogi-t">보기</span><ul>${q.bogi.map((b,i)=>`<li><span class="bk">${'ㄱㄴㄷㄹ'[i]}.</span><span>${b}</span></li>`).join('')}</ul></div>`:''}
+      <div class="mq-choices"></div><div class="mq-fb"></div></div><div class="cta-row" id="nextRow" style="display:none"><button class="btn primary" id="nextBtn">다음 문제 →</button></div>`;
+    const cw=$('.mq-choices',host),fb=$('.mq-fb',host);let locked=false;
+    q.ch.forEach((c,n)=>{const b=document.createElement('button');b.className='mq-opt';b.dataset.ok=c.ok?'1':'0';
+      b.innerHTML=`<span class="k">${'①②③④⑤'[n]}</span>${c.t}`;
+      b.addEventListener('click',()=>{if(locked)return;locked=true;$$('.mq-opt',cw).forEach(x=>x.classList.add('locked'));
+        if(c.ok){b.classList.add('correct');A.correct();scoreNow+=10;hits++;if(hits===1)medal('first');
+          fb.className='mq-fb show ok';fb.innerHTML=`<b>정답!</b> ${q.why}`;}
+        else{b.classList.add('wrong');A.wrong();$$('.mq-opt',cw).forEach(x=>{if(x.dataset.ok==='1')x.classList.add('correct');});
+          fb.className='mq-fb show no';fb.innerHTML=`<b>아쉬워요.</b> ${c.why?c.why+' ':''}${q.why}`;}
+        $('#nextRow').style.display='flex';$('.score-box .num',host).textContent=scoreNow;});
+      cw.appendChild(b);});
+    $('#nextBtn').addEventListener('click',advance);
+  }
+  function paintEssay(){
+    const q=GAME_QS[idx];const saved=S.eq[q.id]||'',total=q.rubric.reduce((a,r)=>a+r.p,0);
+    host.innerHTML=`${hud(q)}<p class="mq-text" style="margin-top:8px;font-size:16.5px;font-weight:700;line-height:1.7">${q.stem}</p>
+      ${q.svg?`<div class="qfig">${q.svg}</div>`:''}
+      <textarea class="eq-ta" id="eqTa" rows="${q.lines||4}" placeholder="내 문장으로 써 보세요 — 꼭 들어갈 낱말: ${q.keys.join(', ')}"></textarea>
+      <div class="eq-keys" id="eqKeys"></div>
+      <div class="cta-row" id="eqOpenRow"><button class="btn primary" id="eqOpen">✍️ 다 썼어요 — 채점 기준 열기</button></div>
+      <div class="eq-rub" id="eqRub" hidden>
+        <div class="eq-h">✍️ 모범 답안</div><div class="eq-model">${q.model}</div>
+        <div class="eq-h">✅ 채점 기준 — 내 답에 들어 있으면 체크</div>
+        ${q.rubric.map(r=>`<label class="eq-item"><input type="checkbox" data-p="${r.p}"><span>${r.t}</span><span class="p">${r.p}점</span></label>`).join('')}
+        ${q.reject&&q.reject.length?`<div class="eq-rej">🧑‍🏫 불인정·감점 예 — ${q.reject.join(' · ')}</div>`:''}
+        <div class="eq-sum" id="eqSum">0점 / ${total}점</div>
+        <div class="cta-row"><button class="btn primary" id="eqDone">채점 완료 → 다음</button></div>
+      </div>`;
+    const ta=$('#eqTa'),keys=$('#eqKeys');ta.value=saved;
+    const paintKeys=()=>{keys.innerHTML=q.keys.map(k=>'<span class="eq-key'+(ta.value.indexOf(k)>=0?' on':'')+'">'+(ta.value.indexOf(k)>=0?'✓ ':'')+k+'</span>').join('');};
+    ta.addEventListener('input',()=>{S.eq[q.id]=ta.value;save();paintKeys();});paintKeys();
+    const pts=()=>{let p=0;$$('.eq-item input',host).forEach(c=>{if(c.checked)p+=+c.dataset.p;});return p;};
+    $$('.eq-item input',host).forEach(c=>c.addEventListener('change',()=>{$('#eqSum').textContent=pts()+'점 / '+total+'점';}));
+    $('#eqOpen').addEventListener('click',()=>{if(ta.value.trim().length<10){toast('먼저 <b>한두 문장</b>이라도 써 본 뒤 열어요 ✍️');return;}
+      $('#eqRub').hidden=false;$('#eqOpenRow').style.display='none';A.pop();});
+    let done=false;
+    $('#eqDone').addEventListener('click',()=>{if(done)return;done=true;const p=pts(),pass=p/total>=0.6;
+      if(pass){scoreNow+=20;hits++;A.correct();}else A.wrong();
+      toast(pass?'서술형 <b>'+p+'점 / '+total+'점</b> — 통과! ✅':'서술형 <b>'+p+'점 / '+total+'점</b> — 모범 답안과 견주어 보완해 보세요 ✍️',pass?'good':'');
+      advance();});
+  }
+  function end(){
+    const perfect=scoreNow===maxScore();if(perfect)medal('perfect');if(hits>=Math.ceil(GAME_QS.length/2))medal('half');
+    if(scoreNow>(S.best||0)){S.best=scoreNow;}S.played=(S.played||0)+1;save();updateProgress();perfect?A.win():A.pop();
+    host.innerHTML=`<div style="text-align:center;padding:26px 10px"><div style="font-size:44px">${perfect?'🏆':(hits>=GAME_QS.length/2?'🎉':'💪')}</div>
+      <h3 class="card-t" style="margin:10px 0 6px">${perfect?'전부 정답! 완벽해요':(hits>=GAME_QS.length/2?'절반 넘게 맞혔어요':'틀린 문제를 다시 봐요')}</h3>
+      <p class="lead" style="margin:0 auto 16px;max-width:none">점수 <b class="k">${scoreNow}</b> / ${maxScore()} · 최고 기록 <b class="k">${S.best||0}</b></p>
+      <button class="btn" id="gameAgain">다시 풀기 ↺</button></div>`;
+    $('#gameAgain').addEventListener('click',()=>{idx=0;scoreNow=0;hits=0;paint();});
+  }
+  paintIntro();paintMedals();
+})();
+
+/* ── 드래그 칩 → 영역(.dz) 공통 (포인터 이벤트 = 터치 OK) ── */
+window.makeDnD=function(root,onDrop){
+  let drag=null,ghost=null;
+  root.addEventListener('pointerdown',e=>{const ch=e.target.closest('.chip');if(!ch||ch.classList.contains('lock'))return;
+    drag=ch;ch.setPointerCapture&&ch.setPointerCapture(e.pointerId);
+    ghost=ch.cloneNode(true);ghost.style.cssText='position:fixed;pointer-events:none;z-index:300;opacity:.9;transform:translate(-50%,-50%)';
+    document.body.appendChild(ghost);ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';ch.classList.add('sel');e.preventDefault();});
+  root.addEventListener('pointermove',e=>{if(!drag)return;ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+    $$('.dz',root).forEach(z=>{const r=z.getBoundingClientRect();z.classList.toggle('over',e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom);});});
+  const up=e=>{if(!drag)return;const z=$$('.dz',root).find(z=>z.classList.contains('over'));
+    $$('.dz',root).forEach(x=>x.classList.remove('over'));ghost.remove();ghost=null;drag.classList.remove('sel');
+    if(z)onDrop(drag,z);drag=null;};
+  root.addEventListener('pointerup',up);root.addEventListener('pointercancel',up);
+};
+
+/* ═══════════════════════ 페이지 스크립트 ═══════════════════════ */
+
+/* ── 2단계 · 배열 시뮬 ── */
+(function(){
+  const cv=$('#ecCv');if(!cv)return;
+  let ctx,w,h,a=S.x.ea||30,tilt=S.x.et||0,drag=false;
+  const aR=$('#eRange'),tR=$('#tRange');
+  function resize(){({ctx,w,h}=fit(cv));draw();}
+  function status(){
+    const near0=Math.min(a,360-a)<10,near180=Math.abs(a-180)<10,aligned=Math.abs(tilt)<18;
+    const st=$('#eStat');
+    if(near0&&aligned){st.className='estat sol';st.innerHTML='☀️ <b>일식!</b> 달이 삭 자리에서 한 줄에 섰어요. 달 그림자가 지구의 <b>좁은</b> 부분에 닿습니다 — 그곳에서만 일식이 보여요.';}
+    else if(near180&&aligned){st.className='estat lun';st.innerHTML='🌑 <b>월식!</b> 달이 망 자리에서 한 줄에 섰어요. 달 전체가 지구 그림자에 들어갑니다 — 밤인 곳 어디서나 보여요.';}
+    else if((near0||near180)&&!aligned){st.className='estat';st.innerHTML=`${near0?'삭':'망'} 자리인데 궤도가 기울어 달이 <b>비껴갑니다</b>. 그림자가 닿지 않아 일식·월식이 없어요. 실제로 대부분의 삭·망이 이렇습니다.`;}
+    else{st.className='estat';st.textContent='달을 삭(0°) 또는 망(180°) 자리로 옮겨 보세요.';}
+  }
+  function draw(){
+    if(!ctx)({ctx,w,h}=fit(cv));
+    ctx.clearRect(0,0,w,h);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+    const cx=w*0.62,cy=h/2,R=Math.min(w*0.3,h*0.36),er=R*0.28,mr=R*0.11;
+    /* 태양 */
+    const sx=w*0.1,sr=Math.min(h*0.2,60);const g=ctx.createRadialGradient(sx,cy,2,sx,cy,sr);g.addColorStop(0,'#ffd27a');g.addColorStop(1,'#d9822b');ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,cy,sr,0,TAU);ctx.fill();
+    ctx.fillStyle='#b8661a';ctx.font='700 12px Pretendard';ctx.textAlign='center';ctx.fillText('태양',sx,cy+sr+16);
+    /* 지구 그림자 (오른쪽으로) */
+    ctx.fillStyle='rgba(75,79,92,.18)';ctx.beginPath();ctx.moveTo(cx,cy-er);ctx.lineTo(w,cy-er*0.6);ctx.lineTo(w,cy+er*0.6);ctx.lineTo(cx,cy+er);ctx.closePath();ctx.fill();
+    /* 궤도 (기울기는 y 오프셋으로 표현) */
+    ctx.strokeStyle='#7c6bb5';ctx.setLineDash([6,5]);ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(cx,cy,R,R*0.5,0,0,TAU);ctx.stroke();ctx.setLineDash([]);
+    /* 달 위치: 0° = 태양 쪽(왼쪽), 시계 반대 */
+    const t=Math.PI-a*Math.PI/180;const mx=cx+Math.cos(t)*R,my=cy+Math.sin(t)*R*0.5+tilt*0.5;
+    /* 달 그림자 (오른쪽으로 원뿔) */
+    const near0=Math.min(a,360-a)<10;
+    if(near0){ctx.fillStyle='rgba(75,79,92,.28)';ctx.beginPath();ctx.moveTo(mx,my-mr);ctx.lineTo(cx+er*1.2,my-mr*0.3);ctx.lineTo(cx+er*1.2,my+mr*0.3);ctx.lineTo(mx,my+mr);ctx.closePath();ctx.fill();}
+    /* 지구 */
+    ctx.beginPath();ctx.arc(cx,cy,er,0,TAU);ctx.fillStyle='#2a6fdb';ctx.fill();
+    ctx.beginPath();ctx.arc(cx,cy,er,-Math.PI/2,Math.PI/2);ctx.fillStyle='#12306a';ctx.fill();
+    /* 일식 자리 표시 */
+    if(near0&&Math.abs(tilt)<18){ctx.fillStyle='#4b4f5c';ctx.beginPath();ctx.arc(cx-er*0.85,my,mr*0.55,0,TAU);ctx.fill();ctx.fillStyle='#0a1317';ctx.font='700 11px Pretendard';ctx.textAlign='left';ctx.fillText('그림자 닿는 곳 → 일식',cx-er*0.7,my-mr-4);}
+    ctx.fillStyle='#1c1e21';ctx.font='700 12px Pretendard';ctx.textAlign='center';ctx.fillText('지구',cx,cy+er+16);
+    /* 달 */
+    const inShadow=Math.abs(a-180)<10&&Math.abs(tilt)<18;
+    ctx.beginPath();ctx.arc(mx,my,mr,0,TAU);ctx.fillStyle=inShadow?'#a83232':'#12306a';ctx.fill();
+    if(!inShadow){ctx.beginPath();ctx.arc(mx,my,mr,Math.PI/2,-Math.PI/2);ctx.fillStyle='#e8e6f2';ctx.fill();}
+    ctx.strokeStyle='#7c6bb5';ctx.lineWidth=2;ctx.beginPath();ctx.arc(mx,my,mr,0,TAU);ctx.stroke();
+    ctx.fillStyle='#7c6bb5';ctx.font='700 12px Pretendard';ctx.fillText(inShadow?'달 · 지구 그림자 속 (붉게)':'달',mx,my-mr-8);
+    /* 라벨 */
+    ctx.fillStyle='#8595a4';ctx.font='700 11px Pretendard';ctx.fillText('삭 자리',cx-R,cy-R*0.5-14);ctx.fillText('망 자리',cx+R,cy-R*0.5-14);
+    ctx.fillStyle='#5d6c7b';ctx.font='600 11px Pretendard';ctx.textAlign='left';ctx.fillText('크기·거리는 비례 아님',10,h-10);
+    status();
+  }
+  function setA(v){a=((v%360)+360)%360;S.x.ea=a;aR.value=Math.round(a);aR.style.setProperty('--p',(a/359*100)+'%');$('#eAng').textContent=Math.round(a)+'°';save();draw();}
+  function setT(v){tilt=v;S.x.et=v;tR.value=v;tR.style.setProperty('--p',((v+100)/200*100)+'%');$('#eTilt').textContent=v===0?'0 (한 줄)':(v>0?'아래로 '+v:'위로 '+(-v));save();draw();}
+  aR.addEventListener('input',()=>setA(+aR.value));tR.addEventListener('input',()=>setT(+tR.value));
+  $$('.ebtns button').forEach(b=>b.addEventListener('click',()=>{setA(+b.dataset.a);A.pop();}));
+  cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*w-w*0.62,y=(e.clientY-r.top)/r.height*h-h/2;setA((180-Math.atan2(y*2,x)*180/Math.PI+360)%360);});
+  ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>drag=false));
+  setA(a);setT(tilt);
+  SIM.add('model',{start(){resize();},resize});
+})();
+/* ── 4단계 · 예보 지도 ── */
+(function(){
+  const map=$('#kmap');if(!map)return;S.x.city=S.x.city||{};
+  const FB={'평양':'본그림자 띠 안 — 몇 분 동안 태양이 완전히 가려지는 개기일식.','원산':'띠 안 — 개기일식. 한반도에서 가장 오래 가려지는 곳 중 하나예요.','서울':'띠 바로 남쪽 — 태양의 대부분이 가려지는 부분일식. 개기는 아닙니다.','부산':'띠에서 멀리 — 부분일식. 서울보다 덜 가려져요.','제주':'띠에서 더 멀리 — 절반 남짓 가려지는 부분일식.','도쿄 부근':'띠가 일본 관동 지방을 지나 — 개기일식.','오키나와':'띠 밖 — 부분일식.'};
+  const cq=$('#cq');let cur=null;
+  function paintTally(){const n=Object.keys(S.x.city).length,ok=Object.keys(S.x.city).filter(c=>S.x.city[c]===$(`.city[data-c="${c}"]`,map).dataset.ans).length;$('#tally').innerHTML=`<span>판정 ${n}/7</span><span>맞음 ${ok}</span>`;}
+  function mark(){$$('.city',map).forEach(c=>{const n=c.dataset.c;c.classList.remove('ok','no','pick');if(S.x.city[n])c.classList.add(S.x.city[n]===c.dataset.ans?'ok':'no');if(n===cur)c.classList.add('pick');});paintTally();}
+  map.addEventListener('click',e=>{const c=e.target.closest('.city');if(!c)return;cur=c.dataset.c;mark();
+    const done=S.x.city[cur];
+    $('.cqn',cq).textContent=cur+' — 2035년 9월 2일에 보이는 것은?';
+    $('.cqb',cq).innerHTML=['개기일식','부분일식','아무것도 안 보임'].map(o=>`<button data-o="${o}" ${done?'disabled':''} class="${done?(o===c.dataset.ans?'ok':(o===done?'no':'')):''}">${o}</button>`).join('');
+    $('.cqf',cq).textContent=done?((done===c.dataset.ans?'✅ ':'🔍 ')+FB[cur]):'';A.pop();});
+  cq.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur||S.x.city[cur])return;const c=$(`.city[data-c="${cur}"]`,map);S.x.city[cur]=b.dataset.o;save();updateProgress();
+    const ok=b.dataset.o===c.dataset.ans;(ok?A.correct:A.wrong).call(A);
+    $$('button',cq).forEach(x=>{x.disabled=true;if(x.dataset.o===c.dataset.ans)x.classList.add('ok');else if(x.dataset.o===b.dataset.o)x.classList.add('no');});
+    $('.cqf',cq).textContent=(ok?'✅ ':'🔍 ')+FB[cur];mark();});
+  mark();
+})();
+/* ── 되돌아보기 · 아홉 장면 ── */
+(function(){
+  const g=$('#rgrid');if(!g)return;S.x.recap=S.x.recap||{};
+  const CARDS=[
+    {n:1,s:'맨눈에는 점으로 보이던 것',o:['망원경으로 보면 고리·위성이 있는 행성','실제로 작은 점이다','별과 똑같은 것이다'],a:0},
+    {n:2,s:'둥글게 보이는 천체는 다 행성?',o:['둥글면 행성이다','기준은 어디를 도나·주변을 치웠나','크면 행성이다'],a:1},
+    {n:3,s:'행성 여덟 개는 다 비슷한 공?',o:['자료를 보면 두 무리로 갈린다','다 비슷하다','거리 순서로만 다르다'],a:0},
+    {n:4,s:'검게 보이는 흑점',o:['정말 검고 차갑다','주변보다 조금 덜 뜨거울 뿐','태양 앞을 지나는 행성이다'],a:1},
+    {n:5,s:'늘 같아 보이는 태양',o:['언제나 똑같다','11년 주기로 활동이 오르내린다','점점 식어 간다'],a:1},
+    {n:6,s:'밤새 도는 별',o:['별이 지구를 돈다','지구가 자전한다','천구가 돈다'],a:1},
+    {n:7,s:'별자리 사이를 옮겨 가는 태양',o:['태양이 움직인다','지구가 공전한다','별자리가 움직인다'],a:1},
+    {n:8,s:'깎이는 것처럼 보이는 달',o:['지구 그림자가 가린다','달이 돌며 햇빛 받는 면이 달리 보인다','달이 실제로 줄어든다'],a:1},
+    {n:9,s:'사라지는 것처럼 보이는 태양(일식)',o:['태양이 꺼진다','달이 지나가며 가린다','구름이 가린다'],a:1}
+  ];
+  g.innerHTML=CARDS.map(c=>`<div class="rc" data-n="${c.n}"><span class="rn">${c.n}차시</span><div class="rs">${c.s}</div><div class="rt">실제로는?</div><select data-n="${c.n}"><option value="">고르기</option>${c.o.map((o,i)=>`<option value="${i}" ${S.x.recap[c.n]==i?'selected':''}>${o}</option>`).join('')}</select></div>`).join('');
+  g.addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;S.x.recap[s.dataset.n]=s.value;save();});
+  $('#rCheck').addEventListener('click',()=>{let ok=0;CARDS.forEach(c=>{const el=$(`.rc[data-n="${c.n}"]`,g);const v=S.x.recap[c.n];el.classList.toggle('ok',v==c.a);el.classList.toggle('no',v!==undefined&&v!==''&&v!=c.a);if(v==c.a)ok++;});
+    if(ok===9){S.x.recapPass=1;save();updateProgress();A.win();$('#rMsg').innerHTML='🎉 <b>아홉 장면 모두 통과.</b> 이제 아래 두 관통 질문에 내 문장으로 답해 보세요.';}
+    else{A.wrong();$('#rMsg').textContent=ok+' / 9 — 빨간 카드를 다시 생각해 보세요. 해당 차시 페이지로 돌아가도 좋아요.';}});
+})();
+
+
+/* ── 시작 ── */
+(function init(){
+  updateProgress();
+  const start=TABS.includes(S.tab)?S.tab:TABS[0];
+  $$('.panel').forEach(p=>p.classList.remove('show'));$('#panel-'+start).classList.add('show');
+  $$('#tabNav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===start));S.tab=start;
+  document.body.classList.add('cover-on');refreshCover();
+  setTimeout(()=>(tabSims[start]||[]).forEach(s=>{s.resize&&s.resize();s.start&&s.start();}),0);
+})();
+</script>
+<script id="sim-deeplink">
+/* 🔗 ?tab=탭id(&to=요소id) 로 열면 표지를 건너뛰고 그 탭을 바로 보여 준다 — 시뮬레이터 모음에서 씀 */
+(function(){
+ try{
+  var q=new URLSearchParams(location.search), tab=q.get('tab'), to=q.get('to');
+  if(!tab) return;
+  function go(){
+   try{
+    var c=document.getElementById('cover'); if(c) c.classList.add('hide');
+    document.body.classList.remove('cover-on');
+    if(typeof S!=='undefined'&&S){ S.entered=true; }
+    if(typeof showTab==='function') showTab(tab,true,true);
+    else{
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('show',p.id==='panel-'+tab);});
+      document.querySelectorAll('#tabNav button').forEach(function(b){b.classList.toggle('active',b.dataset.tab===tab);});
+    }
+    if(to){ var e=document.getElementById(to); if(e) setTimeout(function(){e.scrollIntoView({block:'center'});},150); }
+    if(typeof showTab==='function') done=true;
+   }catch(e){}
+  }
+  var done=false;
+  /* 스크립트가 본문에 인라인이라 DOM 준비 즉시 실행 — 폰트·CDN 기다리느라 표지가 잠깐 보이는 것을 막는다. load 는 예비. */
+  if(document.readyState!=='loading') setTimeout(go,30); else document.addEventListener('DOMContentLoaded',function(){setTimeout(go,30);});
+  window.addEventListener('load',function(){ if(!done) setTimeout(go,60); });
+ }catch(e){}
+})();
+</script>
+</body>
+</html>

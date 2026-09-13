@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* 전자칠판 보정 */
+(function(){try{var sw=screen.width,iw=innerWidth;
+ if(sw>=1600&&iw>0&&sw/iw>1.15)document.querySelector('meta[name=viewport]')
+  .setAttribute('content','width='+sw+', user-scalable=no, viewport-fit=cover');}catch(e){}})();
+</script>
+<meta name="theme-color" content="#ffffff">
+<title>VII. 태양계 · 중1 과학 단원 허브 — 해누리 관측소</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@media (min-width:1000px){html{zoom:1.35}}
+:root{
+ --bg:#fff; --soft:#f1f4f7; --hair:#ced0d4; --hair-soft:#dee3e9;
+ --ink:#0a1317; --ink2:#1c1e21; --steel:#5d6c7b; --stone:#8595a4;
+ --primary:#0064e0; --primary-deep:#0457cb; --accent:#d9822b; --accent-deep:#b8661a; --accent-soft:#fdf1e4; --ok:#31a24c;
+ --c1:#d9822b; --c2:#2a6fdb; --c3:#7c6bb5; --c4:#2f8f6b; --c5:#c23b6e; --c6:#4b4f5c;
+ --disp:"Pretendard",-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+ --r:24px; --r-md:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--disp);color:var(--ink2);line-height:1.62;letter-spacing:-.16px;background:#fff;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding:30px 18px 90px}
+.hero{text-align:center;padding:20px 0 8px}
+.hero .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);border-radius:100px;padding:6px 16px}
+.hero h1{font-weight:700;font-size:clamp(32px,6.2vw,58px);line-height:1.18;margin-top:16px;letter-spacing:-1.4px;color:var(--ink)}
+.hero h1 .t{color:var(--accent)}
+.hero p{font-size:clamp(15.5px,2.2vw,19px);color:var(--ink2);margin-top:14px;line-height:1.7}
+.hero-art{width:clamp(220px,40vw,420px);margin:14px auto 0}
+.hero-art svg{width:100%;height:auto;display:block}
+.blocks{display:grid;gap:16px;grid-template-columns:1fr;margin-top:26px}
+@media(min-width:860px){.blocks{grid-template-columns:1fr 1fr}}
+.block{border:1px solid var(--hair-soft);border-radius:var(--r);background:#fff;padding:22px 24px}
+.block .bq-tag{font-size:12.5px;font-weight:700;color:#fff;padding:4px 13px;border-radius:100px;display:inline-block;background:var(--ink)}
+.block h3{font-size:clamp(19px,2.6vw,24px);line-height:1.4;margin-top:10px;font-weight:700;color:var(--ink);letter-spacing:-.4px}
+.block p{font-size:14.5px;color:var(--steel);margin-top:8px;line-height:1.65}
+.block .ans{margin-top:12px}
+.block textarea{width:100%;font-family:var(--disp);font-size:14.5px;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:8px;padding:10px 12px;min-height:64px;resize:vertical;outline:none;line-height:1.6}
+.block textarea:focus{border:2px solid #1876f2;padding:9px 11px}
+.block .al{font-size:12.5px;color:var(--steel);margin-top:6px}
+.sec-h{font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:38px 0 6px;display:flex;align-items:center;gap:10px;letter-spacing:-.5px;color:var(--ink)}
+.sec-sub{font-size:14.5px;color:var(--steel);font-weight:500}
+.lessons{display:grid;gap:16px;grid-template-columns:1fr;margin-top:18px}
+@media(min-width:760px){.lessons{grid-template-columns:1fr 1fr}}
+.lesson{position:relative;display:block;text-decoration:none;color:inherit;border:1px solid var(--hair-soft);border-radius:var(--r);background:#fff;padding:22px 22px 18px;transition:.15s}
+.lesson:hover{background:var(--soft);border-color:var(--hair)}
+.lesson .no{position:absolute;top:-13px;left:16px;font-size:13px;font-weight:700;color:#fff;padding:4px 14px;border-radius:100px;background:var(--ink)}
+.lesson .st{position:absolute;top:-12px;right:14px;font-size:12px;font-weight:700;padding:4px 12px;border-radius:100px;background:#fff;border:1px solid var(--hair);color:var(--steel)}
+.lesson .st.go{border-color:var(--ok);color:var(--ok)}
+.lesson h3{font-size:clamp(18px,2.4vw,22px);line-height:1.35;margin-top:8px;font-weight:700;color:var(--ink);letter-spacing:-.4px}
+.lesson h3 small{display:block;font-size:13.5px;color:var(--steel);font-weight:600;margin-top:3px;letter-spacing:0}
+.lesson p{font-size:14px;color:var(--ink2);margin-top:9px;line-height:1.65}
+.lesson .pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.lesson .pill{font-size:12.5px;font-weight:700;background:var(--soft);border-radius:100px;padding:4px 11px;color:var(--ink2)}
+.lesson .pill.ex{background:var(--accent-soft);color:var(--accent-deep)}
+.lesson .pill.new{background:rgba(0,100,224,.08);color:var(--primary-deep)}
+.lesson .go-t{display:inline-block;margin-top:14px;font-weight:800;font-size:14px;color:var(--primary-deep)}
+.lesson.dim{opacity:.55}
+.lesson.dim .go-t{color:var(--stone)}
+.mapline{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:26px;font-size:13.5px;color:var(--steel);font-weight:600}
+.mapline .m{background:#fff;border:1px solid var(--hair);border-radius:100px;padding:5px 13px;color:var(--ink2)}
+.mapline .m.hl{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px;font-size:12.5px;color:var(--steel)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.collect{margin-top:34px;border:1px solid var(--hair-soft);border-radius:var(--r);padding:22px 24px;background:var(--soft)}
+.collect h3{font-weight:700;font-size:19px;color:var(--ink)}
+.collect p{font-size:14px;color:var(--steel);margin-top:4px}
+.cgrid{display:grid;gap:8px;grid-template-columns:1fr;margin-top:12px}
+@media(min-width:720px){.cgrid{grid-template-columns:1fr 1fr 1fr}}
+.cg{background:#fff;border:1px solid var(--hair-soft);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55;color:var(--ink2);display:flex;gap:8px;align-items:flex-start}
+.cg .n{flex:none;font-family:var(--mono);font-weight:700;font-size:12px;color:#fff;background:var(--ink);border-radius:100px;padding:1px 8px;margin-top:2px}
+.cg.on{border-color:var(--ok);background:rgba(49,162,76,.06)}
+.cg .t{color:var(--stone)}
+footer#app-credit{width:100%;box-sizing:border-box;margin:2.5rem 0 0;padding:24px 12px 14px;text-align:center;font-size:12.5px;line-height:1.6;color:#5d6c7b;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid #dee3e9}
+</style>
+</head>
+<body>
+<main>
+
+<div class="hero">
+ <span class="eyebrow">☀️ 중1 과학 · VII. 태양계 · 해누리 관측소 일지</span>
+ <h1>하늘에서 보이는 것,<br><span class="t">얼마나 진짜일까?</span></h1>
+ <div class="hero-art"><svg viewBox="0 0 420 200" aria-hidden="true">
+  <defs><radialGradient id="sg" cx="50%" cy="50%"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#d9822b"/></radialGradient></defs>
+  <circle cx="70" cy="100" r="42" fill="url(#sg)"/>
+  <g stroke="#d9822b" stroke-width="2.5" stroke-linecap="round" opacity=".8"><line x1="70" y1="40" x2="70" y2="28"/><line x1="70" y1="160" x2="70" y2="172"/><line x1="10" y1="100" x2="22" y2="100"/><line x1="118" y1="100" x2="130" y2="100"/><line x1="28" y1="58" x2="36" y2="66"/><line x1="104" y1="134" x2="112" y2="142"/><line x1="28" y1="142" x2="36" y2="134"/><line x1="104" y1="66" x2="112" y2="58"/></g>
+  <ellipse cx="70" cy="100" rx="200" ry="70" fill="none" stroke="#ced0d4" stroke-dasharray="5 6"/>
+  <circle cx="268" cy="98" r="18" fill="#2a6fdb"/><path d="M256 92 q8 -6 16 -2 q6 4 10 0" stroke="#8fd3a5" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="268" cy="98" rx="38" ry="16" fill="none" stroke="#7c6bb5" stroke-width="1.4"/><circle cx="302" cy="106" r="6" fill="#7c6bb5"/>
+  <path d="M212 40 q30 10 50 46" stroke="#4b4f5c" stroke-width="1.6" fill="none" stroke-dasharray="3 4"/>
+  <text x="268" y="150" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="12" fill="#5d6c7b">달이 지구를, 지구가 태양을</text>
+  <text x="70" y="180" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="12" fill="#b8661a">스스로 빛나는 유일한 천체</text>
+ </svg></div>
+ <p>별이 하늘을 도는 것처럼 보이고, 달은 깎이는 것처럼 보이고, 흑점은 검게 보입니다.<br>
+ 이 단원은 <b>「보이는 것」과 「실제로 일어나는 일」</b>이 어긋나는 장면을 아홉 번 만나는 여행입니다.</p>
+</div>
+
+<div class="blocks">
+ <div class="block">
+  <span class="bq-tag">🧱 첫 번째 블록 · 태양계의 구성</span>
+  <h3>눈으로 보면<br>천체를 <b>구분</b>할 수 있을까?</h3>
+  <p>1~5차시에서 답이 조금씩 뒤집힙니다 — 망원경으로 보면 점이 행성이 되고(1), 둥근 모양만으로는 못 나누고(2·3),
+   검게 보이는 흑점은 검지 않고(4), 늘 같아 보이는 태양은 활동합니다(5).</p>
+  <div class="ans"><textarea data-hub="b1" placeholder="5차시까지 마친 뒤, 내 문장으로 답을 적어 두세요."></textarea><div class="al">이 기기에 저장돼요</div></div>
+ </div>
+ <div class="block">
+  <span class="bq-tag">🧱 두 번째 블록 · 지구와 달</span>
+  <h3>하늘이 움직인 걸까,<br><b>내가</b> 움직인 걸까?</h3>
+  <p>6~9차시에서 답이 갈립니다 — 별의 하루 회전과 태양의 일 년 여행은 <b>내가</b>(지구) 움직인 것(6·7),
+   달이 깎이는 것과 태양이 사라지는 것은 <b>달이</b> 움직인 것(8·9).</p>
+  <div class="ans"><textarea data-hub="b2" placeholder="9차시까지 마친 뒤, 내 문장으로 답을 적어 두세요."></textarea><div class="al">이 기기에 저장돼요</div></div>
+ </div>
+</div>
+
+<h2 class="sec-h">🔭 아홉 차시 <span class="sec-sub">· 교과서 순서대로</span></h2>
+<div class="lessons">
+
+ <a class="lesson" href="01-telescope.html" data-save="solar_telescope_v1">
+  <span class="no">1차시 · 45분</span><span class="st">시작 전</span>
+  <h3>망원경은 확대경이 아니다<small>천체 망원경을 이용한 천체 관측 · 226~227쪽</small></h3>
+  <p>맨눈에는 점이던 것이 망원경에서 고리와 위성이 됩니다. 구조와 조립 순서를 익히고, 관측 앱으로 오늘 밤 관측 작전을 세웁니다.</p>
+  <div class="pills"><span class="pill">대물렌즈·접안렌즈</span><span class="pill">보조 망원경</span><span class="pill new">🗓️ 관측 작전 세우기</span></div>
+  <span class="go-t">수업 열기 →</span>
+ </a>
+
+ <a class="lesson" href="02-classify.html" data-save="solar_classify_v1">
+  <span class="no">2차시 · 45분</span><span class="st">시작 전</span>
+  <h3>명왕성은 쫓겨나지 않았다<small>태양계를 구성하는 천체 · 228~229쪽</small></h3>
+  <p>여섯 무리 천체를 같은 잣대로 견주고, 질문 카드 세 장으로 분류 순서도를 직접 만들어 시험 천체 7개를 통과시킵니다.</p>
+  <div class="pills"><span class="pill">행성·왜소 행성·소행성</span><span class="pill">위성·혜성</span><span class="pill new">🧭 분류 알고리즘 만들기</span></div>
+  <span class="go-t">수업 열기 →</span>
+ </a>
+
+ <a class="lesson" href="03-two-groups.html" data-save="solar_twogroups_v1">
+  <span class="no">3차시 · 45분</span><span class="st">시작 전</span>
+  <h3>지구는 작은 편이다<small>태양계 행성 구분하기 · 230~231쪽</small></h3>
+  <p>행성 8개의 자료를 산점도에 놓고 학생이 직접 선을 그어 두 집단으로 나눕니다. 기준을 바꿔도 같은 두 무리가 나오는지 확인합니다.</p>
+  <div class="pills"><span class="pill">지구형 행성</span><span class="pill">목성형 행성</span><span class="pill new">📐 한 줄로 자르기</span></div>
+  <span class="go-t">수업 열기 →</span>
+ </a>
+
+ <a class="lesson" href="04-sun-surface.html" data-save="solar_sunface_v1">
+  <span class="no">4차시 · 45분</span><span class="st">시작 전</span>
+  <h3>검은 점은 검지 않다<small>활동하는 태양 ① 표면과 대기 · 232~233쪽</small></h3>
+  <p>태양 필터로 관측한 광구의 흑점·쌀알 무늬, 그리고 가려야만 보이는 채층·코로나. 흑점 조각을 밤하늘에 옮겨 놓아 봅니다.</p>
+  <div class="pills"><span class="pill">광구·흑점·쌀알 무늬</span><span class="pill">채층·코로나</span><span class="pill new">🔦 흑점 밝기 실험기</span></div>
+  <span class="go-t">수업 열기 →</span>
+ </a>
+
+ <a class="lesson" href="05-sun-activity.html" data-save="solar_sunact_v1">
+  <span class="no">5차시 · 45분</span><span class="st">시작 전</span>
+  <h3>태양이 재채기하면 지구가 정전된다<small>활동하는 태양 ② 태양 활동과 지구 · 234~235쪽</small></h3>
+  <p>흑점 수 그래프를 읽어 다음 극대기를 예측하고, 우주 날씨 예보관이 되어 예보문과 행동 요령을 씁니다. 1859년과 1989년의 실화로 시작합니다.</p>
+  <div class="pills"><span class="pill">홍염·플레어</span><span class="pill">흑점 주기·태양풍</span><span class="pill new">📡 우주 날씨 예보관</span></div>
+  <span class="go-t">수업 열기 →</span>
+ </a>
+
+ <a class="lesson" href="06-rotation.html" data-save="solar_rotation_v1">
+  <span class="no">6차시 · 45분</span><span class="st">시작 전</span>
+  <h3>별은 돌지 않았다, 내가 돌았다<small>지구의 자전과 천체의 일주 운동 · 238~239쪽</small></h3>
+  <p>같은 밤을 지구 위 관측자와 우주에서 나란히 봅니다. 북쪽 하늘은 시계 반대, 남쪽 하늘은 동에서 서 — 그 까닭은 하나입니다.</p>
+  <div class="pills"><span class="pill">자전·천구</span><span class="pill">일주 운동</span><span class="pill new">🔁 두 시점 전환기</span></div>
+  <span class="go-t">수업 열기 →</span>
+ </a>
+
+ <a class="lesson" href="07-revolution.html" data-save="solar_revolution_v1">
+  <span class="no">7차시 · 45분</span><span class="st">시작 전</span>
+  <h3>내 생일 별자리는 생일에 볼 수 없다<small>지구의 공전과 별자리 변화 · 240~241쪽</small></h3>
+  <p>돌림판 모형을 디지털로 옮겨 지구 위치에 따라 한밤 남쪽 하늘과 태양 뒤 별자리를 확인합니다. 내 생일을 넣어 봅니다.</p>
+  <div class="pills"><span class="pill">공전·계절별 별자리</span><span class="pill">태양의 연주 운동</span><span class="pill new">🎂 생일 별자리 추적기</span></div>
+  <span class="go-t">수업 열기 →</span>
+ </a>
+
+ <a class="lesson" href="08-moon-phase.html" data-save="solar_moonphase_v1">
+  <span class="no">8차시 · 45분</span><span class="st">시작 전</span>
+  <h3>달은 깎이지 않는다<small>모양이 달라지는 달 · 242~244쪽</small></h3>
+  <p>전등과 공 모형으로 가설을 세우고 확인한 뒤, 달 위치 슬라이더로 위상·뜨는 시각·방향을 맞춰 한 달 위상 달력을 완성합니다.</p>
+  <div class="pills"><span class="pill">삭·상현·망·하현</span><span class="pill">달의 공전</span><span class="pill new">📅 위상 예보 달력</span></div>
+  <span class="go-t">수업 열기 →</span>
+ </a>
+
+ <a class="lesson" href="09-eclipse.html" data-save="solar_eclipse_v1">
+  <span class="no">9차시 · 45분</span><span class="st">시작 전</span>
+  <h3>2035년 9월 2일, 태양이 사라진다<small>가려지는 태양과 달 · 246~248쪽</small></h3>
+  <p>태양·달·지구 배열을 맞춰 일식과 월식을 만들고, 달 그림자가 지나는 지역을 지도에 표시합니다. 단원 관통 질문을 여기서 회수합니다.</p>
+  <div class="pills"><span class="pill">일식·월식</span><span class="pill">삭·망과 배열</span><span class="pill new">🗺️ 일식 예보 지도</span><span class="pill ex">🎬 회수</span></div>
+  <span class="go-t">수업 열기 →</span>
+ </a>
+
+</div>
+
+<div class="mapline">
+ <span class="m">망원경</span>→<span class="m">천체 6무리</span>→<span class="m">행성 2집단</span>→<span class="m hl">태양 표면·대기</span>→<span class="m hl">태양 활동</span>→
+ <span class="m">자전</span>→<span class="m">공전</span>→<span class="m hl">달 위상</span>→<span class="m hl">일식·월식</span>
+</div>
+<div class="legend">
+ <span><i style="background:var(--c1)"></i>태양·햇빛</span><span><i style="background:var(--c2)"></i>지구</span><span><i style="background:var(--c3)"></i>달</span>
+ <span><i style="background:var(--c4)"></i>행성·천체</span><span><i style="background:var(--c5)"></i>운동·방향</span><span><i style="background:var(--c6)"></i>그림자·가려짐</span>
+ <span style="margin-left:8px">— 단원 내내 같은 색을 씁니다</span>
+</div>
+
+<div class="collect">
+ <h3>🧾 「보이는 것 ≠ 진짜」 모음</h3>
+ <p>각 차시를 마치면 한 칸씩 켜집니다. 9차시 마지막에 전부 모아 관통 질문에 답합니다.</p>
+ <div class="cgrid" id="cgrid">
+  <div class="cg" data-save="solar_telescope_v1"><span class="n">1</span><span>점처럼 보이던 것 → <span class="t">망원경으로 보면 고리와 위성이 있는 행성</span></span></div>
+  <div class="cg" data-save="solar_classify_v1"><span class="n">2</span><span>둥글면 행성? → <span class="t">기준은 어디를 도나·주변을 치웠나</span></span></div>
+  <div class="cg" data-save="solar_twogroups_v1"><span class="n">3</span><span>다 비슷한 행성? → <span class="t">자료를 보면 두 집단으로 갈린다</span></span></div>
+  <div class="cg" data-save="solar_sunface_v1"><span class="n">4</span><span>검게 보이는 흑점 → <span class="t">주변보다 조금 덜 뜨거울 뿐</span></span></div>
+  <div class="cg" data-save="solar_sunact_v1"><span class="n">5</span><span>늘 같아 보이는 태양 → <span class="t">11년 주기로 활동한다</span></span></div>
+  <div class="cg" data-save="solar_rotation_v1"><span class="n">6</span><span>하늘이 도는 것 → <span class="t">지구가 자전한다</span></span></div>
+  <div class="cg" data-save="solar_revolution_v1"><span class="n">7</span><span>태양이 별자리 사이를 가는 것 → <span class="t">지구가 공전한다</span></span></div>
+  <div class="cg" data-save="solar_moonphase_v1"><span class="n">8</span><span>달이 깎이는 것 → <span class="t">달이 돌며 빛 받는 면이 달리 보인다</span></span></div>
+  <div class="cg" data-save="solar_eclipse_v1"><span class="n">9</span><span>태양이 사라지는 것 → <span class="t">달이 지나가며 가린다</span></span></div>
+ </div>
+</div>
+
+</main>
+
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-09-07</span></footer>
+
+<script>
+"use strict";
+/* 진행 배지 — 각 차시의 저장 데이터를 읽어 상태를 보여 준다 */
+document.querySelectorAll('.lesson[data-save]').forEach(a=>{
+ try{const d=JSON.parse(localStorage.getItem(a.dataset.save));if(!d)return;
+  const st=a.querySelector('.st');
+  if(d.played>0||d.best>0){st.textContent='✅ 확인 문제까지 완료';st.classList.add('go');}
+  else if(d.entered){st.textContent='📖 진행 중';st.classList.add('go');}
+ }catch(e){}
+});
+document.querySelectorAll('.cg[data-save]').forEach(c=>{
+ try{const d=JSON.parse(localStorage.getItem(c.dataset.save));if(d&&(d.played>0||d.best>0))c.classList.add('on');}catch(e){}
+});
+/* 블록 답 저장 */
+document.querySelectorAll('textarea[data-hub]').forEach(t=>{
+ const k='solar_hub_'+t.dataset.hub;
+ try{t.value=localStorage.getItem(k)||'';}catch(e){}
+ t.addEventListener('input',()=>{try{localStorage.setItem(k,t.value);}catch(e){}});
+});
+</script>
+</body>
+</html>
