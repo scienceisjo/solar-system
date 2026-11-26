@@ -79,6 +79,17 @@ main{max-width:1180px;margin:0 auto;padding:30px 18px 90px}
 .cg .n{flex:none;font-family:var(--mono);font-weight:700;font-size:12px;color:#fff;background:var(--ink);border-radius:100px;padding:1px 8px;margin-top:2px}
 .cg.on{border-color:var(--ok);background:rgba(49,162,76,.06)}
 .cg .t{color:var(--stone)}
+/* 단원 복습 카드 — 차시 카드(.lesson)와 따로 둔다. 진행 배지·모음 칸 집계에 들어가지 않는다 */
+.labcard{position:relative;display:block;text-decoration:none;color:inherit;border:1px solid var(--hair-soft);border-radius:var(--r);background:#fff;padding:24px 24px 20px;margin-top:18px;transition:.15s}
+.labcard:hover{background:var(--soft);border-color:var(--hair)}
+.labcard .no{position:absolute;top:-13px;left:16px;font-size:13px;font-weight:700;color:#fff;padding:4px 14px;border-radius:100px;background:var(--primary)}
+.labcard h3{font-size:clamp(19px,2.6vw,24px);line-height:1.35;margin-top:8px;font-weight:700;color:var(--ink);letter-spacing:-.4px}
+.labcard h3 small{display:block;font-size:13.5px;color:var(--steel);font-weight:600;margin-top:3px;letter-spacing:0}
+.labcard p{font-size:14.5px;color:var(--ink2);margin-top:9px;line-height:1.65;max-width:60em;word-break:keep-all}
+.labcard .parts{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.labcard .parts span{font-size:12.5px;font-weight:700;background:var(--soft);border-radius:100px;padding:4px 11px;color:var(--ink2)}
+.labcard:hover .parts span{background:#fff}
+.labcard .go-t{display:inline-block;margin-top:14px;font-weight:800;font-size:14px;color:var(--primary-deep)}
 footer#app-credit{width:100%;box-sizing:border-box;margin:2.5rem 0 0;padding:24px 12px 14px;text-align:center;font-size:12.5px;line-height:1.6;color:#5d6c7b;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid #dee3e9}
 </style>
 </head>
@@ -223,9 +234,18 @@ footer#app-credit{width:100%;box-sizing:border-box;margin:2.5rem 0 0;padding:24p
  </div>
 </div>
 
+<h2 class="sec-h">단원 복습 <span class="sec-sub">· 아홉 차시를 마친 뒤</span></h2>
+<a class="labcard" href="10-3d-lab.html">
+ <span class="no">복습 · 3D 실험실</span>
+ <h3>태양계 3D 복습 실험실<small>2~9차시 · 교과서 228~247쪽</small></h3>
+ <p>2~9차시에서 본 장면을 3D로 돌려 보면서 교과서 본문을 빈칸으로 다시 읽습니다. 천체 10개는 관찰 기록만 보고 타노스 수집함 여섯 칸에 나눠 넣고, 흑점 수는 1985~2026년 실제 자료에서 극대기를 찾습니다.</p>
+ <div class="parts"><span>천체 여섯 가지 · 행성 두 집단</span><span>태양 표면 · 태양 활동</span><span>자전 · 공전</span><span>달의 위상</span><span>일식 · 월식</span></div>
+ <span class="go-t">실험실 열기 →</span>
+</a>
+
 </main>
 
-<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-09-07</span></footer>
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-11-26</span></footer>
 
 <script>
 "use strict";
