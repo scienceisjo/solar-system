@@ -88,6 +88,8 @@ main{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(350px,1fr);heigh
 .rdo .r .v.num{font-family:var(--num)}
 .fsbtn{position:absolute;right:12px;bottom:12px;z-index:5;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(7,11,20,.6);color:#fff;font-size:18px;line-height:1;opacity:.7}
 .fsbtn:hover{opacity:1}
+.homebtn{position:absolute;right:58px;bottom:12px;z-index:5;height:38px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(7,11,20,.6);color:#fff;font-size:13.5px;font-weight:700;opacity:.8}
+.homebtn:hover{opacity:1;background:rgba(7,11,20,.85)}
 .inset{position:absolute;border:2px solid rgba(255,255,255,.55);border-radius:10px;pointer-events:none;display:none;overflow:hidden}
 .inset .it{position:absolute;left:0;right:0;top:0;padding:.25em .6em;font-size:clamp(12px,1vw,16px);font-weight:800;color:#fff;background:rgba(7,11,20,.78);text-align:center}
 .inset .ib{position:absolute;left:0;right:0;bottom:0;padding:.2em .6em;font-size:clamp(12px,1vw,16px);font-weight:700;color:#ffe2b0;background:rgba(7,11,20,.7);text-align:center}
@@ -245,12 +247,6 @@ details.fq>p::before{content:"A";flex:none;font-family:var(--num);font-weight:70
 b.k{color:var(--ink);font-weight:800}
 .note{display:flex;gap:11px;align-items:flex-start;border-left:3px solid var(--primary);background:var(--soft);padding:12px 14px;border-radius:0 16px 16px 0;margin-top:12px;font-size:14.5px;color:var(--ink2);position:relative;line-height:1.6}
 .note .ic{flex:none;font-size:16px;line-height:1.5}
-.note.myth{border-left-color:var(--crit);background:rgba(228,30,63,.06)}
-.note.myth b{color:var(--crit)}
-.note.class{display:none;background:rgba(0,100,224,.05);border:1px dashed var(--primary);border-left:3px solid var(--primary)}
-.note.class b{color:var(--primary-deep)}
-body.teacher .note.class{display:flex}
-body.teacher .note.class::after{content:"교사용";position:absolute;right:12px;top:8px;font-size:10.5px;color:var(--primary-deep);opacity:.8}
 .note.honest{border-left-color:var(--stone);background:#fff;border:1px solid var(--hair-soft);border-left:3px solid var(--stone);font-size:13.5px;color:var(--steel)}
 details.more{margin-top:14px;border:1px solid var(--hair-soft);border-radius:18px;background:#fafbfc}
 details.more>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 15px;font-size:15px;font-weight:800;color:#5a4a8a;cursor:pointer}
@@ -293,10 +289,25 @@ details.more .in .gos{margin-top:8px}
 .cqi.done .cqb:hover{background:#fff;border-color:var(--hair)}
 .cqi.done .cqb.right{opacity:1;background:rgba(49,162,76,.1);border-color:var(--ok);color:#1f7a37}
 .cqi.done .cqb.wrong{opacity:1;background:rgba(228,30,63,.07);border-color:var(--crit);color:var(--crit);text-decoration:line-through}
+.cqf{margin:8px 0 2px;max-width:400px}
+.cqf svg{display:block;width:100%;height:auto;border-radius:12px}
+.cqb.ico{display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:4px}
+.cqb.ico svg{display:block;width:46px;height:46px;border-radius:8px}
+.cqb.ico small{font-size:11.5px;font-weight:700;line-height:1.2}
 .cqe{margin-top:8px;font-size:14px;line-height:1.6;color:var(--ink2);background:var(--soft);border-radius:10px;padding:7px 11px}
 .cqe b{margin-right:6px}
 .cqi.ok .cqe b{color:#1f7a37}
 .cqi.bad .cqe b{color:var(--crit)}
+/* 자주 헷갈리는 부분 */
+.card.myths h3{margin-bottom:2px}
+.my{padding:10px 0 11px;border-top:1px solid var(--hair-soft)}
+.my:first-of-type{border-top:0;padding-top:4px}
+.my p{display:flex;gap:9px;align-items:flex-start;line-height:1.6}
+.my-x{font-size:15.5px;font-weight:800;color:var(--ink)}
+.my-o{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.my-o b{color:var(--primary-deep);font-weight:800}
+.mk{flex:none;width:23px;height:23px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font-family:var(--num);font-size:12.5px;font-weight:700;color:#fff}
+.mk.x{background:var(--crit)}.mk.o{background:var(--primary)}
 /* 교과서마다 표현이 다른 곳 */
 .note.diff{border-left-color:var(--c4);background:#f1f8f5}
 .note.diff b{color:#1d6b55}
@@ -363,7 +374,7 @@ table.cmp td,table.cmp th{white-space:normal}
 
 footer#app-credit{zoom:1}
 /* 갤러리 썸네일(?thumb=1): 3D 화면만 */
-html.thumb .pop,html.thumb .tourcap,html.thumb #chrome,html.thumb .panel,html.thumb .ctl,html.thumb .hud,html.thumb .rdo,html.thumb .hint,html.thumb .fsbtn,html.thumb #app-credit{display:none!important}
+html.thumb .pop,html.thumb .tourcap,html.thumb .homebtn,html.thumb #chrome,html.thumb .panel,html.thumb .ctl,html.thumb .hud,html.thumb .rdo,html.thumb .hint,html.thumb .fsbtn,html.thumb #app-credit{display:none!important}
 html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 
 /* ═════════ 좁은 화면 ═════════ */
@@ -380,7 +391,7 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 @media print{
  main{display:block;height:auto}.stagecol{display:none}.panel{overflow:visible;border:0}
  .rev{display:block!important;break-inside:avoid;margin-bottom:18px}
- .note.class{display:flex!important}nav.tabs,.top .chip,.go,.seg{display:none!important}
+ nav.tabs,.top .chip,.go,.seg{display:none!important}
 }
 
 </style>
@@ -403,15 +414,14 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <button class="chip" id="btnGoal" type="button" title="이 실험실의 학습 목표를 다시 봅니다">학습 목표</button>
     <button class="chip" id="btnFz" type="button" title="글자 크기 바꾸기">글자 <span class="n" id="fzN">100%</span></button>
     <button class="chip" id="btnSnd" type="button">소리 켬</button>
-    <button class="chip" id="btnTeacher" type="button">🧑‍🏫 교사 모드</button>
     <a class="chip" href="index.html" title="단원 허브로 돌아가기">허브로</a>
   </div>
   <nav class="tabs" id="tabs" aria-label="단원 순서">
     <button type="button" data-tab="p1"><span class="sn">1</span>태양계를 구성하는 천체</button>
     <button type="button" data-tab="p2"><span class="sn">2</span>활동하는 태양</button>
     <button type="button" data-tab="p3"><span class="sn">3</span>지구의 운동</button>
-    <button type="button" data-tab="p4"><span class="sn">4</span>모양이 달라지는 달</button>
-    <button type="button" data-tab="p5"><span class="sn">5</span>가려지는 태양과 달</button>
+    <button type="button" data-tab="p4"><span class="sn">4</span>달의 위상 변화</button>
+    <button type="button" data-tab="p5"><span class="sn">5</span>일식과 월식</button>
   </nav>
 </div>
 
@@ -423,6 +433,7 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <div class="hud" id="hud"></div>
     <div class="rdo" id="rdo"></div>
     <div class="hint" id="hint">끌면 돌아가요 · 휠(두 손가락)로 확대</div>
+    <button class="homebtn" id="btnHome" type="button" title="이 장면을 처음 보던 방향으로 되돌립니다">시점 초기화</button>
     <button class="fsbtn" id="btnFs" type="button" title="3D 화면 크게 보기(다시 누르면 돌아옵니다)">⛶</button>
     <div class="tourcap" id="tourCap" hidden>
       <div class="tc-top"><span class="tc-n" id="tcN"></span><span class="tc-bar"><i id="tcBar"></i></span><button type="button" id="tcPause">잠깐 멈춤</button><button type="button" id="tcNext">다음</button><button type="button" id="tcStop">끝내기</button></div>
@@ -600,10 +611,11 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <div class="note diff"><div><b>교과서마다 설명이 조금 달라요</b> 왜소 행성을 「궤도 주변의 다른 천체들에게 지배적인 역할을 하지 못한다」고 설명하기도 하고, 「행성에 비해 질량과 크기가 작다」고 설명하기도 해요. 순서도의 세 번째 질문은 앞의 설명을 따랐어요.</div></div>
     <div class="card ox" data-ox="bodies"></div>
 
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "크면 행성, 작으면 소행성"? 아닙니다. 가니메데는 수성보다 크지만 목성을 돌기 때문에 <b class="k">위성</b>이고, 명왕성은 둥글고 태양을 돌지만 주변을 치우지 못해 <b class="k">왜소 행성</b>입니다. 크기는 기준이 아니에요.</div></div>
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "명왕성이 태양계에서 퇴출됐다" → 태양계 밖으로 나간 것이 아니라 행성에서 왜소 행성으로 <b class="k">분류가 바뀐 것</b>입니다. 3D에서 명왕성을 찾아보세요. 지금도 태양을 돌고 있어요.</div></div>
-    <div class="note class"><span class="ic">🧑‍🏫</span><div><b>왓츠 인 마이 백 진행</b> — 천체를 하나 띄우고 "무엇을 돌고 있지?"부터 묻습니다. 순서도 질문 차례(공전 중심 → 모양 → 지배적인 역할)대로 학생이 말하게 한 뒤 파우치를 누릅니다. 가니메데·포보스에서 크기와 모양에 끌려 틀리는 학생이 나오면 첫 질문으로 되돌립니다.</div></div>
-    <div class="note class"><span class="ic">🧑‍🏫</span><div><b>분류 뽑기 진행</b> — 캡슐을 열기 전에 "무엇이 나올까? 몇 번째 질문에서 갈릴까?"를 먼저 말하게 합니다. 가방을 다 턴 뒤 답을 확인하는 용도로 쓰거나, 수성·목성처럼 가방에 없는 천체를 넣어 봅니다.</div></div>
+    <div class="card myths">
+      <h3>자주 헷갈리는 부분</h3>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>크면 행성, 작으면 소행성이다.</span></p><p class="my-o"><span class="mk o">O</span><span>크기는 기준이 아니에요. 가니메데는 수성보다 크지만 목성을 돌아서 <b>위성</b>이고, 명왕성은 둥글고 태양을 돌지만 주변을 치우지 못해 <b>왜소 행성</b>이에요.</span></p></div>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>명왕성은 태양계에서 쫓겨났다.</span></p><p class="my-o"><span class="mk o">O</span><span>태양계 밖으로 나간 것이 아니라 행성에서 왜소 행성으로 <b>분류가 바뀐 것</b>이에요. 지금도 태양을 돌고 있으니 3D에서 찾아보세요.</span></p></div>
+    </div>
     <div class="note honest"><span class="ic">📐</span><div>이 3D 모형은 교과서 그림 7-1처럼 천체의 크기와 거리 비례를 맞추지 않았어요. 실제 비례로 그리면 행성이 점으로도 보이지 않습니다.</div></div>
 
     <div class="card faq" data-faq="bodies"></div>
@@ -657,8 +669,11 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 
     <div class="card ox" data-ox="planets"></div>
 
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "목성형 행성은 크니까 표면도 단단하겠지"? 반대입니다. 목성형은 기체로 되어 있어 발 디딜 <b class="k">단단한 표면이 없습니다</b>. 또 "화성은 위성이 2개니까 목성형"? 질량과 반지름이 작은 화성은 지구형이에요.</div></div>
-    <div class="note class"><span class="ic">🧑‍🏫</span><div><b>발문</b> — 「질량」으로 줄을 세운 뒤 "어디에 선을 그으면 두 무리로 갈릴까?"를 묻고, 「반지름」·「위성 수」·「고리」로 바꿔도 같은 자리에서 갈리는지 확인시킵니다. 표의 수치는 외우는 값이 아니라 기준을 찾는 자료라고 짚어 줍니다.</div></div>
+    <div class="card myths">
+      <h3>자주 헷갈리는 부분</h3>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>목성형 행성은 크니까 표면도 단단하다.</span></p><p class="my-o"><span class="mk o">O</span><span>목성형 행성은 기체로 되어 있어 발 디딜 <b>단단한 표면이 없어요</b>.</span></p></div>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>화성은 위성이 2개니까 목성형 행성이다.</span></p><p class="my-o"><span class="mk o">O</span><span>질량과 반지름이 작고 표면이 단단한 화성은 <b>지구형 행성</b>이에요. 위성 수 하나만 보고 나누지 않아요.</span></p></div>
+    </div>
     <div class="note honest"><span class="ic">📐</span><div>행성의 크기는 교과서 표의 반지름 비율 그대로이고, 행성 사이 간격은 보기 좋게 좁혔어요. 「속 잘라 보기」의 안쪽 그림은 암석과 기체를 구분하려고 단순하게 칠한 것입니다.</div></div>
 
     <div class="card faq" data-faq="planets"></div>
@@ -701,9 +716,11 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <div class="note diff"><div><b>교과서마다 표현이 조금 달라요</b> 코로나의 색을 「진주색」이라고도 하고 「백색」이라고도 해요. 같은 모습을 가리키는 말입니다.</div></div>
     <div class="card ox" data-ox="surface"></div>
 
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "흑점은 검으니 차갑다"? 흑점은 검은 것이 아니라 주변보다 <b class="k">덜 밝은 것</b>입니다. 주변 광구가 워낙 밝아서 상대적으로 어둡게 보일 뿐이에요.</div></div>
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "채층과 코로나는 태양 표면의 일부"? 둘은 <b class="k">대기</b>입니다. 표면(광구)이 너무 밝아 평소에는 보이지 않을 뿐이에요. 「광구 가리기」를 눌러 확인해 보세요.</div></div>
-    <div class="note class"><span class="ic">🧑‍🏫</span><div><b>발문</b> — 광구 전체에서 "어두운 점이 몇 개 보이지?" → 흑점으로 확대 → "여기는 왜 어두울까?" 순서로 갑니다. 「광구 가리기」 전에 "가리면 무엇이 보일까?"를 먼저 예상시키고, 붉은 테두리(채층)와 넓게 퍼진 빛(코로나)을 학생이 직접 가리키게 합니다.</div></div>
+    <div class="card myths">
+      <h3>자주 헷갈리는 부분</h3>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>흑점은 검으니까 차갑다.</span></p><p class="my-o"><span class="mk o">O</span><span>흑점도 약 4000 ℃로 뜨거워요. 주변 광구보다 <b>덜 밝아서</b> 상대적으로 어둡게 보일 뿐이에요.</span></p></div>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>채층과 코로나는 태양 표면의 일부다.</span></p><p class="my-o"><span class="mk o">O</span><span>둘은 태양의 <b>대기</b>예요. 광구가 너무 밝아 평소에는 보이지 않아요. 「광구 가리기」를 눌러 보세요.</span></p></div>
+    </div>
 
     <div class="card faq" data-faq="surface"></div>
 
@@ -711,7 +728,7 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
       <p><b class="k">흑점의 온도</b> — 약 4000 ℃입니다. 쇠도 녹는 온도지만 6000 ℃인 주변보다 낮아서 어둡게 보여요. 흑점만 떼어 밤하늘에 놓으면 달보다 밝게 보입니다.</p>
       <p><b class="k">흑점이 옮겨 가는 까닭</b> — 며칠 동안 관측하면 흑점이 한쪽으로 움직입니다. 태양이 스스로 돌고 있기 때문이에요.</p>
       <div class="gos"><button class="go" data-view="spin" type="button">태양 돌려 보기</button></div>
-      <p><b class="k">광구를 가리는 것</b> — 실제로는 개기일식 때 달이 광구를 가립니다. 5번 「가려지는 태양과 달」에서 다시 만나요.</p>
+      <p><b class="k">광구를 가리는 것</b> — 실제로는 개기일식 때 달이 광구를 가립니다. 5번 「일식과 월식」에서 다시 만나요.</p>
     </div></details>
   </section>
 
@@ -749,9 +766,11 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <div class="note diff"><div><b>교과서마다 표현이 조금 달라요</b> 태양풍을 「전기적 성질을 띤 입자들」이라고도 하고 「입자의 흐름」이라고도 해요.</div></div>
     <div class="card ox" data-ox="activity"></div>
 
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "흑점이 많으면 태양이 어두워져서 활동이 약해진다"? 반대입니다. 흑점이 많을수록 태양은 <b class="k">활발</b>하고 홍염·플레어·태양풍이 강해집니다. 연도를 극대기로 옮겨 3D 태양을 확인해 보세요.</div></div>
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "태양은 늘 똑같다"? 그래프를 보면 태양은 더 활발한 때와 덜 활발한 때를 되풀이합니다.</div></div>
-    <div class="note class"><span class="ic">🧑‍🏫</span><div><b>발문</b> — 그래프의 봉우리 네 개를 차례로 눌러 "봉우리 사이는 몇 년쯤?"을 계산시키고, 마지막 봉우리에서 "다음 봉우리는 언제쯤일까?"를 예상하게 합니다(교과서 234쪽 해 보기 과정 2). 그다음 「태양풍과 지구」로 넘어가 극대기와 극소기를 번갈아 보여 줍니다.</div></div>
+    <div class="card myths">
+      <h3>자주 헷갈리는 부분</h3>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>흑점이 많으면 태양이 어두워지고 활동이 약해진다.</span></p><p class="my-o"><span class="mk o">O</span><span>반대예요. 흑점이 많을수록 태양은 <b>활발</b>하고 홍염, 플레어, 태양풍이 강해져요. 연도를 봉우리로 옮겨 3D 태양을 보세요.</span></p></div>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>태양은 늘 똑같다.</span></p><p class="my-o"><span class="mk o">O</span><span>흑점 수 그래프를 보면 태양은 <b>활발한 때와 덜 활발한 때</b>를 되풀이해요.</span></p></div>
+    </div>
     <div class="note honest"><span class="ic">📐</span><div>그래프의 값은 실제 관측 자료입니다. 3D 태양에 찍힌 흑점의 개수와 자리는 그 값에 맞춰 늘고 줄게 만든 모형이고, 태양과 지구의 크기·거리 비례는 맞추지 않았어요.</div></div>
 
     <div class="card faq" data-faq="activity"></div>
@@ -807,9 +826,11 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 
     <div class="card ox" data-ox="rotation"></div>
 
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "별이 실제로 동에서 서로 움직인다"? 「별은 제자리」와 「나는 제자리」를 번갈아 눌러 보세요. 별은 그대로이고 <b class="k">지구가 서에서 동으로 돌기 때문에</b> 지구 위 관측자에게 별이 반대로 도는 것처럼 보일 뿐입니다.</div></div>
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "천구는 진짜로 있는 거대한 구"? 아닙니다. 별들은 저마다 거리가 다른데 너무 멀어서 한 구면에 붙은 것처럼 보일 뿐이에요. 천구는 설명을 쉽게 하려고 만든 <b class="k">가상의 구</b>입니다.</div></div>
-    <div class="note class"><span class="ic">🧑‍🏫</span><div><b>진행</b> — ① 「우주에서」·「별은 제자리」로 지구가 도는 방향을 손가락으로 따라 그리게 합니다. ② 「나는 제자리」로 바꿔 "방금과 무엇이 달라졌지?"를 묻습니다(회전목마와 휴지통). ③ 「하늘 돔 밖에서」로 관측자의 동서남북을 먼저 확인한 뒤 ④ 관측자 눈으로 들어가 네 방향을 예상 → 확인합니다. 방향이 헷갈리는 학생은 돔으로 되돌아가 사람 모형의 오른손(동쪽)을 다시 봅니다.</div></div>
+    <div class="card myths">
+      <h3>자주 헷갈리는 부분</h3>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>별이 실제로 동쪽에서 서쪽으로 움직인다.</span></p><p class="my-o"><span class="mk o">O</span><span>별은 그대로이고 <b>지구가 서쪽에서 동쪽으로 자전</b>해요. 그래서 별이 반대로 도는 것처럼 보여요. 「별은 제자리」와 「나는 제자리」를 번갈아 눌러 보세요.</span></p></div>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>천구는 실제로 있는 커다란 구다.</span></p><p class="my-o"><span class="mk o">O</span><span>별들은 저마다 거리가 달라요. 너무 멀어서 한 구면에 붙은 것처럼 보일 뿐, 천구는 <b>가상의 구</b>예요.</span></p></div>
+    </div>
     <div class="note honest"><span class="ic">📐</span><div>천구 안의 지구는 잘 보이도록 아주 크게 그렸어요. 실제 지구는 천구에 비하면 점보다 작습니다. 별의 위치는 실제 밝은 별 몇 개를 옮겨 놓은 것입니다.</div></div>
 
     <div class="card faq" data-faq="rotation"></div>
@@ -842,9 +863,11 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 
     <div class="card ox" data-ox="revolution"></div>
 
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "별자리가 계절마다 바뀌니까 계절도 그래서 생긴다"? 아닙니다. 별자리 변화는 <b class="k">공전</b> 때문이고, 계절 변화는 자전축이 기울어진 채 공전해서 태양의 높이가 달라지기 때문이에요. 원인이 다른 두 현상입니다.</div></div>
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "태양이 별자리 사이를 진짜로 돌아다닌다"? 태양은 가운데 그대로 있습니다. 지구가 자리를 옮기니까 <b class="k">태양 뒤에 놓이는 별자리</b>가 바뀌는 거예요. 주황색 선 끝을 따라가 보세요.</div></div>
-    <div class="note class"><span class="ic">🧑‍🏫</span><div><b>발문</b> — 봄 자리에서 "지구의 밤인 쪽은 어디를 보고 있지?"(파란 선) → "태양 쪽으로 보면 태양 뒤에 무엇이 있지?"(주황 선)를 따로 묻습니다. 「3개월 뒤」를 누르기 전에 두 별자리를 예상하게 하고, 작은 창 두 개로 확인합니다. 주황 선 끝이 서 → 동으로 옮겨 가는 것을 한 바퀴 돌려 보여 줍니다.</div></div>
+    <div class="card myths">
+      <h3>자주 헷갈리는 부분</h3>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>별자리가 계절마다 바뀌어서 계절이 생긴다.</span></p><p class="my-o"><span class="mk o">O</span><span>별자리 변화는 <b>공전</b> 때문이고, 계절 변화는 자전축이 기울어진 채 공전해서 태양의 높이가 달라지기 때문이에요. 원인이 다른 두 현상이에요.</span></p></div>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>태양이 별자리 사이를 진짜로 돌아다닌다.</span></p><p class="my-o"><span class="mk o">O</span><span>태양은 가운데 그대로 있어요. 지구가 자리를 옮기니까 <b>태양 뒤에 놓이는 별자리</b>가 바뀌는 거예요. 주황 선 끝을 따라가 보세요.</span></p></div>
+    </div>
     <div class="note honest"><span class="ic">📐</span><div>별자리는 실제로는 지구 궤도보다 훨씬 멀리 있고, 별자리 그림은 알아보기 쉽게 단순하게 그렸어요. 지구의 자전과 자전축 기울기는 이 모형에서 뺐습니다.</div></div>
 
     <div class="card faq" data-faq="revolution"></div>
@@ -903,10 +926,12 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 
     <div class="card ox" data-ox="phase"></div>
 
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "달의 어두운 부분은 지구 그림자다"? 상현 자리로 옮겨 보세요. 지구는 태양과 달 사이에 있지 않습니다. 어두운 부분은 그림자가 아니라 <b class="k">햇빛을 받지 못한 달의 반쪽</b>이에요. 달은 언제나 절반이 밝습니다.</div></div>
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "밤에는 태양의 방해가 없어서 달이 밝다" · "달에서 희미한 빛이 나온다" — 둘 다 아닙니다. 달빛은 <b class="k">햇빛의 반사</b>예요.</div></div>
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "우리나라에서 보름달이면 지구 반대편에서는 다른 모양?" 아닙니다. 그쪽도 밤이 되면 똑같이 보름달을 봅니다.</div></div>
-    <div class="note class"><span class="ic">🧑‍🏫</span><div><b>진행</b> — 큰 화면(우주에서 본 모습)과 작은 창(지구에서 본 달)을 번갈아 가리킵니다. 달을 끌어 옮기기 전에 "작은 창의 달은 어느 쪽이 밝을까?"를 먼저 묻고, 「반쪽 표시」를 켜서 주황 테(햇빛 받는 반쪽)와 파란 테(지구에서 보이는 반쪽)가 얼마나 겹치는지로 설명하게 합니다.</div></div>
+    <div class="card myths">
+      <h3>자주 헷갈리는 부분</h3>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>달의 어두운 부분은 지구 그림자다.</span></p><p class="my-o"><span class="mk o">O</span><span>어두운 부분은 <b>햇빛을 받지 못한 달의 반쪽</b>이에요. 상현으로 옮겨 보면 지구는 태양과 달 사이에 있지 않아요.</span></p></div>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>달은 스스로 희미한 빛을 낸다.</span></p><p class="my-o"><span class="mk o">O</span><span>달빛은 <b>햇빛의 반사</b>예요. 밤에 밝아 보이는 것은 주변이 어두워서일 뿐이에요.</span></p></div>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>우리나라에서 보름달이면 지구 반대편에서는 다른 모양으로 보인다.</span></p><p class="my-o"><span class="mk o">O</span><span>달의 모양은 태양, 지구, 달의 위치로 정해져요. 그쪽도 밤이 되면 <b>똑같이 보름달</b>을 봐요.</span></p></div>
+    </div>
     <div class="note honest"><span class="ic">📐</span><div>달과 지구의 크기, 둘 사이의 거리는 비례를 맞추지 않았어요. 실제 달은 지구 지름의 30배쯤 떨어져 있습니다. 이 모형에서는 달이 지구 그림자에 들어가는 일은 다루지 않아요(5번에서 다룹니다).</div></div>
 
     <div class="card faq" data-faq="phase"></div>
@@ -949,9 +974,11 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 
     <div class="card ox" data-ox="eclipse"></div>
 
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "일식은 달이 사라지는 것, 월식은 태양이 가려지는 것"? 이름의 첫 글자가 <b class="k">가려지는 천체</b>입니다. 일(日)식은 태양이, 월(月)식은 달이 가려져요.</div></div>
-    <div class="note myth"><span class="ic">⚠️</span><div><b>여기서 자주 어긋납니다</b> — "삭마다 일식, 망마다 월식이 일어난다"? 그렇지 않습니다. 일식과 월식은 삭과 망일 때마다 일어나는 현상이 아니에요. 까닭은 아래 「더 알아보기」에서 3D로 볼 수 있어요.</div></div>
-    <div class="note class"><span class="ic">🧑‍🏫</span><div><b>발문</b> — 일식에서 「가·나·다」 세 곳을 차례로 누르기 전에 "여기서는 태양이 어떻게 보일까?"를 예상시킵니다. 월식으로 넘어가서는 "지구의 어느 쪽 사람들이 이 달을 볼 수 있지?"를 물어 「볼 수 있는 지역이 왜 월식이 더 넓은가」(교과서 247쪽 사고력)로 이어 갑니다.</div></div>
+    <div class="card myths">
+      <h3>자주 헷갈리는 부분</h3>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>일식은 달이 사라지는 것, 월식은 태양이 가려지는 것이다.</span></p><p class="my-o"><span class="mk o">O</span><span>이름 첫 글자가 <b>가려지는 천체</b>예요. 일(日)식은 태양이, 월(月)식은 달이 가려져요.</span></p></div>
+      <div class="my"><p class="my-x"><span class="mk x">X</span><span>삭마다 일식, 망마다 월식이 일어난다.</span></p><p class="my-o"><span class="mk o">O</span><span>달이 도는 길이 조금 기울어져 있어서 <b>세 천체가 정확히 일직선</b>이 될 때만 일어나요. 아래 「더 알아보기」에서 3D로 볼 수 있어요.</span></p></div>
+    </div>
     <div class="note honest"><span class="ic">📐</span><div>교과서 그림 7-9처럼 천체의 크기와 거리 비례를 맞추지 않았고, 달의 그림자가 닿는 넓이도 실제보다 크게 그렸어요.</div></div>
 
     <div class="card faq" data-faq="eclipse"></div>
@@ -987,7 +1014,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
-let S = { tab: 'p1', seg: {}, cq: {}, ox: {}, teacher: false, fz: -1, snd: true, box: {} };
+let S = { tab: 'p1', seg: {}, cq: {}, ox: {}, fz: -1, snd: true, box: {} };
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE) || '{}')); } catch (e) {}
 function save() { try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {} }
 
@@ -1906,6 +1933,7 @@ defLab('bodies', {
       if (v === 'tour') home(); else if (v === 'belt') select('ida'); else if (v === 'pluto') select('pluto'); else if (v === 'comet') select('comet');
     };
     L.reset = function () { S.box = {}; refreshBox(); G.seen = {}; if (st.mode === 'box') pickSpec(0); else if (st.mode === 'gacha') setMode('gacha'); };
+    L.resetView = home;
     L.camera.position.set(0, 34, 50); L.controls.target.set(0, 0, 0); L.controls.minDistance = 1.2; L.controls.maxDistance = 130;
     home();
 
@@ -2070,6 +2098,7 @@ defLab('planets', {
     L.controls.minDistance = 2; L.controls.maxDistance = 260;
     L.camera.position.set(0, 3.5, 60); cam(0);
     L.onShow = () => cam(0);
+    L.resetView = () => cam(800);
     L.update = function (dt) {
       P.forEach(p => {
         p.x += (p.tx - p.x) * Math.min(1, dt * 4); p.g3.position.x = p.x;
@@ -2133,6 +2162,9 @@ defLab('surface', {
       const occ = v === 'chromo' || v === 'corona' || v === 'occ';
       sun.occTo = occ ? 1 : 0; setOcc(occ); setView(v);
       card.innerHTML = CAP[v] || CAP.whole;
+      camTo(v);
+    }
+    function camTo(v) {                    /* 장면마다 처음 시점(「시점 초기화」도 이것을 쓴다) */
       const z = V3(0, 0, 0);
       if (v === 'whole' || v === 'spin') E.fly(L, V3(0, .4, 11.5), z);
       else if (v === 'spot') E.fly(L, d0.clone().multiplyScalar(5.1), d0.clone().multiplyScalar(R), 1200);
@@ -2142,6 +2174,7 @@ defLab('surface', {
       else if (v === 'corona') E.fly(L, V3(0, 0, 25), z);
     }
     L.view = go;
+    L.resetView = () => camTo(st.view);
     L.controls.minDistance = .35; L.controls.maxDistance = 60;
     L.camera.position.set(0, .4, 11.5); card.innerHTML = CAP.whole;
     L.update = function (dt) {
@@ -2230,6 +2263,9 @@ defLab('activity', {
       if (v === 'flare') { fire(true); return; }
       st.view = v; setView(v); far.visible = v === 'wind'; st.rot = v !== 'prom';
       card.innerHTML = CAP[v];
+      camTo(v);
+    }
+    function camTo(v) {                    /* 장면마다 처음 시점(「시점 초기화」도 이것을 쓴다) */
       if (v === 'sun') E.fly(L, V3(0, .6, 12.5), V3(0, 0, 0));
       else if (v === 'wind') E.fly(L, V3(8, 5, 20.5), V3(8, 0, 0), 1200);
       else if (v === 'prom') {
@@ -2249,6 +2285,7 @@ defLab('activity', {
       if (user) card.innerHTML = '<span class="t">플레어</span><b class="k4">흑점</b> 부근에서 강력한 폭발이 일어나는 현상이에요. 플레어가 나타나면 <b class="k5">채층</b>의 일부가 매우 밝아집니다.';
     }
     const setView = ctlGroup(L, 'view', v => go(v));
+    L.resetView = () => camTo(st.view || 'sun');
     $('[data-b="flare"]', L.ctl).addEventListener('click', () => fire(true));
     const setPlay = ctlToggle(L, 'play', (on, b) => { st.play = on; b.textContent = on ? '멈추기' : '흐르게 하기'; if (on && st.idx >= N - 1) setIdx(0); });
     ctlToggle(L, 'names', on => L.namesOff = !on, true);
@@ -2503,6 +2540,11 @@ defLab('rotation', {
       if (!space) { setPlay(false); st.hTo = st.h; st.h0 = st.h; }       /* 예상부터 하고 「흐르게 하기」를 누르도록 */
       SP.visible = FIX.visible = space; DM.visible = !space;
       $('#rtFrame').style.opacity = space ? 1 : .35; $('#rtFrame').style.pointerEvents = space ? '' : 'none';
+      camTo(vw);
+      caption(); sync();
+    }
+    function camTo(vw) {                   /* 장면마다 처음 시점(「시점 초기화」도 이것을 쓴다) */
+      const space = vw === 'space';
       free(); const c = L.controls;
       if (space) { st.fov = 45; E.fly(L, V3(13, 8.5, 21), V3(0, .6, 0), 1000, () => { c.minDistance = 4.5; c.maxDistance = 70; }); me.visible = true; }
       else if (vw === 'dome') { st.fov = 45; me.visible = true; E.fly(L, V3(8, 12.5, 25), V3(0, 2.6, 0), 1000, () => { c.minDistance = 12; c.maxDistance = 70; c.maxPolarAngle = Math.PI / 2 - .04; }); }
@@ -2511,8 +2553,8 @@ defLab('rotation', {
         st.fov = 74; me.rotation.y = Math.atan2(-q[0], -q[1]);
         E.fly(L, eyeP.clone().addScaledVector(dir, -.02), eyeP, 1000, () => { me.visible = false; c.minDistance = c.maxDistance = .02; c.enableZoom = false; c.minPolarAngle = Math.PI / 2 - .12; c.maxPolarAngle = Math.PI - .06; c.rotateSpeed = -.3; });
       }
-      caption(); sync();
     }
+    L.resetView = () => camTo(st.view);
     const setView = ctlGroup(L, 'view', vw => go(vw));
     const setFrame = ctlGroup(L, 'frame', f => { st.frame = f; caption(); sync(); });
     const playBtn = $('[data-b="play"]', L.ctl);
@@ -2658,7 +2700,9 @@ defLab('revolution', {
     const setNight = ctlToggle(L, 'night', on => { st.night = on; place(); }, true);
     const setSunline = ctlToggle(L, 'sunline', on => { st.sunline = on; place(); }, true);
     const setViewB = ctlGroup(L, 'view', v => cam(v));
-    function cam(v) { setViewB(v); if (v === 'top') E.fly(L, V3(0, 46, .02), V3(0, 0, 0)); else E.fly(L, V3(0, 20, 28), V3(0, -.5, 0)); }
+    let curV = 'tilt';
+    function cam(v) { curV = v; setViewB(v); if (v === 'top') E.fly(L, V3(0, 46, .02), V3(0, 0, 0)); else E.fly(L, V3(0, 20, 28), V3(0, -.5, 0)); }
+    L.resetView = () => cam(curV);
     L.view = function (v) {
       if (v === 'ecl') { st.ecl = !st.ecl; eclRing.visible = st.ecl; st.sunline = true; setSunline(true); card.innerHTML = CAP[st.ecl ? 'ecl' : 'sunline']; if (st.ecl) setPlay(true); place(); return; }
       if (v === 'orbit') { st.night = st.sunline = false; setNight(false); setSunline(false); setPlay(true); }
@@ -2796,6 +2840,7 @@ defLab('phase', {
       else { const d = mp.clone().normalize(); E.fly(L, d.clone().multiplyScalar(1.02).setY(.02), mp.clone(), 1000, () => { L.follow = true; }); }
       place();
     }
+    L.resetView = () => cam(st.view);
     L.view = function (v) {
       if (v === 'half') { st.half = true; setHalf(true); if (st.view === 'earth') cam('tilt'); place(); return; }
       if (v === 'tan') { st.tan = true; setTan(true); cam('top'); return; }
@@ -2940,6 +2985,7 @@ defLab('eclipse', {
       else if (v === 'side') E.fly(L, V3(2.2, .6, -17), V3(2.2, 0, 0));
       else E.fly(L, V3(2.2, 4.4, -15), V3(2.2, 0, 0));
     }
+    L.resetView = () => cam(st.view || 'fig');
     L.view = function (v) {
       if (v === 'solar' || v === 'lunar') { st.kind = v; setKind(v); st.tilt = 0; st.s = -1; sl.value = -100; place(); setPlay(true); return; }
       if (v.indexOf('tilt') === 0) { st.tilt = +v.slice(4); st.s = -1; sl.value = -100; place(); cam('fig'); setPlay(true); return; }
@@ -3178,40 +3224,42 @@ function initOX() {
 }
 
 /* ═══════════════════════ 개념 확인 문제 — 고르면 맞았는지와 풀이가 나온다 ═══════════════════════
-   교과서 문장을 옮기지 않고 새로 쓴 문제다. CQ[실험실][카드 차례] = [{ q: 문제, c: [고를 것], a: 정답 차례(0부터), e: 풀이 }]
-   카드 차례는 복습 칸에서 위에서부터 센 「개념 확인」 카드 순서(0부터)다. */
+   교과서·문제집 문장을 옮기지 않고 새로 쓴 문제다. 그림은 83_fig.js 에서 코드로 그린다.
+   CQ[실험실][카드 차례] = [{ q: 문제, f: 그림 이름 또는 [이름, 값], c: [고를 것], a: 정답 차례(0부터), e: 풀이 }]
+   고를 것에 '@m:각도|이름' 을 쓰면 그 위상의 달 그림이 단추가 된다(0 삭 · 90 상현 · 180 망 · 270 하현). */
+const mo = (deg, name) => '@m:' + deg + '|' + name;
 const CQ = {
   bodies: [
     [
-      { q: '태양계에서 스스로 빛을 내는 천체는?', c: ['태양', '지구', '달', '목성'], a: 0, e: '스스로 빛을 내는 천체는 태양 하나뿐이에요. 행성과 위성은 햇빛을 반사해서 보여요.' },
-      { q: '행성이 공전하는 중심은?', c: ['지구', '태양', '위성'], a: 1, e: '행성은 태양을 중심으로 공전하고 모양이 둥글어요.' },
-      { q: '달은 어떤 종류의 천체일까?', c: ['행성', '위성', '소행성', '혜성'], a: 1, e: '달은 지구를 중심으로 공전해요. 행성을 중심으로 공전하는 천체를 위성이라고 해요.' },
-      { q: '태양계 행성은 모두 몇 개일까?', c: ['7개', '8개', '9개'], a: 1, e: '수성, 금성, 지구, 화성, 목성, 토성, 천왕성, 해왕성 여덟 개예요.' }
+      { q: '그림에서 스스로 빛을 내는 천체와, 행성 둘레를 도는 천체를 차례로 고르면?', f: 'system', c: ['A, C', 'B, C', 'A, B', 'C, B'], a: 0, e: 'A는 태양계의 중심에서 스스로 빛을 내는 태양, C는 행성 B를 중심으로 공전하는 위성이에요.' },
+      { q: '태양계를 이루는 천체가 아닌 것은?', c: ['소행성', '혜성', '왜소 행성', '다른 별을 도는 외계 행성'], a: 3, e: '태양계는 태양과 태양 둘레를 도는 천체들이에요. 다른 별을 도는 행성은 태양계에 들지 않아요.' },
+      { q: '행성과 위성을 가르는 기준은?', c: ['크기', '모양이 둥근지', '무엇을 중심으로 공전하는지', '고리가 있는지'], a: 2, e: '태양을 중심으로 돌면 행성 쪽, 행성을 중심으로 돌면 위성이에요. 크기는 기준이 아니에요.' },
+      { q: '달은 둥근 천체인데도 행성이 아니다. 그 까닭은?', c: ['스스로 빛을 내지 못해서', '지구를 중심으로 공전해서', '표면에 운석 구덩이가 많아서'], a: 1, e: '순서도의 첫 질문 「태양을 중심으로 공전하는가?」에서 이미 갈려요.' }
     ],
     [
-      { q: '소행성이 주로 모여 있는 곳은?', c: ['수성과 금성 사이', '화성과 목성 사이', '토성과 천왕성 사이'], a: 1, e: '소행성은 주로 화성과 목성 사이에서 띠를 이뤄요. 모양은 대부분 불규칙해요.' },
-      { q: '명왕성이 행성이 아닌 까닭은?', c: ['모양이 둥글지 않아서', '태양을 돌지 않아서', '궤도 주변의 다른 천체들에게 지배적인 역할을 하지 못해서'], a: 2, e: '명왕성은 태양을 돌고 모양도 둥글어요. 하지만 궤도 주변에 비슷한 천체가 많이 남아 있어서 왜소 행성으로 분류해요.' },
-      { q: '태양에 가까워지면 꼬리가 생기는 천체는?', c: ['소행성', '왜소 행성', '혜성', '위성'], a: 2, e: '혜성은 얼음과 먼지로 이루어져 있어요. 태양에 가까워지면 얼음이 기체로 바뀌고 먼지가 흩어지며 꼬리가 생겨요.' },
-      { q: '혜성의 꼬리는 어느 쪽으로 뻗을까?', c: ['지나온 길 쪽', '태양 쪽', '태양의 반대쪽'], a: 2, e: '혜성이 어느 쪽으로 움직이든 꼬리는 늘 태양의 반대쪽을 향해요. 3D에서 혜성을 따라가 보세요.' }
+      { q: '순서도의 A, B, C에 들어갈 천체를 차례로 고르면?', f: 'flow', c: ['위성 – 소행성 – 왜소 행성', '소행성 – 위성 – 왜소 행성', '왜소 행성 – 소행성 – 위성', '위성 – 왜소 행성 – 소행성'], a: 0, e: '태양을 돌지 않으면 위성, 둥글지 않으면 소행성, 궤도 주변을 치우지 못하면 왜소 행성이에요.' },
+      { q: '세레스는 소행성 띠 안에 있지만 모양이 둥글다. 세레스는 무엇으로 분류할까?', c: ['소행성', '왜소 행성', '위성', '행성'], a: 1, e: '태양을 돌고 둥글지만, 주변에 소행성이 가득해 지배적인 역할을 하지 못해요. 순서도 세 번째 질문에서 갈려요.' },
+      { q: '혜성이 ㉠~㉢ 중 어디에 있을 때 꼬리가 가장 길까?', f: 'comet', k: 1, c: ['㉠', '㉡', '㉢'], a: 1, e: '태양에 가까워질수록 얼음이 기체로 바뀌고 먼지가 흩어져 꼬리가 길어져요. ㉡이 태양에 가장 가까워요.' },
+      { q: '혜성의 꼬리가 뻗는 방향은?', c: ['혜성이 움직이는 방향의 뒤쪽', '언제나 태양의 반대쪽', '언제나 태양 쪽'], a: 1, e: '태양에서 나오는 빛과 입자가 밀어내서 꼬리는 늘 태양의 반대쪽을 향해요. 3D에서 혜성을 따라가 보세요.' }
     ]
   ],
   planets: [
     [
-      { q: '표에서 질량이 가장 큰 행성은?', c: ['지구', '토성', '목성', '해왕성'], a: 2, e: '목성의 질량은 지구의 약 318배예요. 「질량」 순서로 줄을 세워 보세요.' },
-      { q: '행성을 줄 세우면 어디에서 크게 갈라질까?', c: ['금성과 지구 사이', '화성과 목성 사이', '토성과 천왕성 사이'], a: 1, e: '질량, 반지름, 위성 수 무엇으로 비교해도 화성과 목성 사이에서 크게 벌어져요.' }
+      { q: '그래프의 A 집단에 대한 설명으로 옳은 것은?', f: 'scatter', c: ['고리가 있다', '표면이 단단한 암석이다', '위성이 많다', '태양에서 먼 쪽에 있다'], a: 1, e: 'A는 질량과 반지름이 작은 지구형 행성이에요. 암석으로 되어 있어 표면이 단단해요.' },
+      { q: '표에서 위성이 하나도 없는 행성끼리 묶은 것은?', c: ['수성, 금성', '지구, 화성', '목성, 토성'], a: 0, e: '수성과 금성은 위성이 없어요. 지구는 1개, 화성은 2개예요.' },
+      { q: '행성을 두 무리로 나누는 기준으로 알맞지 않은 것은?', c: ['질량', '반지름', '위성 수', '공전 방향'], a: 3, e: '행성은 모두 같은 방향으로 공전해서, 공전 방향으로는 무리가 갈리지 않아요.' }
     ],
     [
-      { q: '지구형 행성이 아닌 것은?', c: ['수성', '금성', '화성', '목성'], a: 3, e: '지구형 행성은 수성, 금성, 지구, 화성이에요. 목성은 목성형 행성이에요.' },
-      { q: '지구형 행성의 표면은 무엇으로 되어 있을까?', c: ['단단한 암석', '기체', '얼음 고리'], a: 0, e: '지구형 행성은 암석으로 되어 있어 표면이 단단해요. 고리가 없고 위성은 없거나 적어요.' }
+      { q: '(가)~(라) 중 지구형 행성을 모두 고르면?', f: 'planets', c: ['(가), (다)', '(나), (라)', '(가), (나)', '(다), (라)'], a: 1, e: '(나)는 붉은 화성, (라)는 운석 구덩이가 많은 수성이에요. 크고 고리나 줄무늬가 있는 (가), (다)는 목성형이에요.' },
+      { q: '지구형 행성과 목성형 행성을 비교한 것으로 옳은 것은?', c: ['반지름: 지구형이 더 크다', '고리: 지구형에만 있다', '위성 수: 목성형이 더 많다', '표면: 둘 다 단단하다'], a: 2, e: '목성형 행성은 질량, 반지름, 위성 수가 모두 크고 고리가 있어요.' }
     ],
     [
-      { q: '목성형 행성끼리 묶은 것은?', c: ['목성 · 토성 · 천왕성 · 해왕성', '지구 · 목성 · 토성 · 화성', '수성 · 금성 · 토성 · 천왕성'], a: 0, e: '태양에서 먼 쪽의 네 행성이 목성형 행성이에요.' },
-      { q: '목성형 행성의 특징으로 알맞은 것은?', c: ['표면이 단단하다', '고리가 있다', '위성이 없다'], a: 1, e: '목성형 행성은 기체로 되어 있어 단단한 표면이 없고, 고리가 있으며 위성이 많아요.' },
-      { q: '지구형 행성과 비교하면 목성형 행성의 질량과 반지름은?', c: ['더 크다', '더 작다', '거의 같다'], a: 0, e: '목성형 행성은 질량과 반지름이 모두 커요. 「지구형 VS 목성형으로 나누기」를 눌러 비교해 보세요.' }
+      { q: '목성형 행성에 착륙선을 내리기 어려운 까닭은?', c: ['고리가 막고 있어서', '단단한 표면이 없어서', '위성이 너무 많아서'], a: 1, e: '목성형 행성은 기체로 되어 있어 발을 디딜 땅이 없어요.' },
+      { q: '태양에서 다섯 번째부터 여덟 번째 행성까지의 공통점은?', c: ['질량과 반지름이 크고 고리가 있다', '표면이 단단한 암석이다', '위성이 없다'], a: 0, e: '목성, 토성, 천왕성, 해왕성은 모두 목성형 행성이에요.' }
     ],
     [
       { q: '대기가 거의 없어 낮과 밤의 온도 차가 아주 큰 행성은?', c: ['수성', '금성', '화성'], a: 0, e: '수성은 대기가 거의 없어 열을 붙잡아 두지 못해요. 표면에 운석 구덩이도 많아요.' },
-      { q: '두꺼운 이산화 탄소 대기 때문에 표면 온도가 매우 높은 행성은?', c: ['수성', '금성', '화성'], a: 1, e: '금성은 태양에서 수성보다 멀지만, 두꺼운 대기가 열을 가두어 표면이 더 뜨거워요.' },
+      { q: '두꺼운 이산화 탄소 대기 때문에 표면 온도가 매우 높은 행성은?', c: ['수성', '금성', '화성'], a: 1, e: '금성은 수성보다 태양에서 멀지만, 두꺼운 대기가 열을 가두어 표면이 더 뜨거워요.' },
       { q: '표면이 붉게 보이고 극지방에 흰 극관이 있는 행성은?', c: ['금성', '화성', '목성'], a: 1, e: '화성에는 물이 흘렀던 흔적도 남아 있어요.' },
       { q: '자전축이 거의 누운 채로 도는 행성은?', c: ['토성', '천왕성', '해왕성'], a: 1, e: '천왕성은 자전축이 공전 궤도면과 거의 나란해요. 3D에서 고리가 세로로 선 행성을 찾아보세요.' },
       { q: '대기의 커다란 소용돌이인 대적점이 보이는 행성은?', c: ['목성', '토성', '해왕성'], a: 0, e: '목성 표면에는 적도와 나란한 줄무늬와 대적점이 있어요.' }
@@ -3219,34 +3267,34 @@ const CQ = {
   ],
   surface: [
     [
-      { q: '우리 눈에 보이는 태양의 둥근 표면은?', c: ['광구', '채층', '코로나'], a: 0, e: '태양의 표면을 광구라고 해요. 3D에서 처음 보이는 밝은 공이 광구예요.' },
-      { q: '광구의 평균 온도는?', c: ['약 600 ℃', '약 6000 ℃', '약 60000 ℃'], a: 1, e: '광구의 평균 온도는 약 6000 ℃예요.' }
+      { q: '그림의 A~D 가운데 태양의 표면(광구)에서 볼 수 있는 것을 모두 고르면?', f: 'sun', c: ['A, B', 'C, D', 'A, C', 'B, D'], a: 0, e: 'A는 흑점, B는 쌀알 무늬로 광구에 나타나요. C(채층)와 D(코로나)는 태양의 대기예요.' },
+      { q: '광구의 평균 온도는?', k: 1, c: ['약 600 ℃', '약 6000 ℃', '약 60000 ℃'], a: 1, e: '광구의 평균 온도는 약 6000 ℃예요.' }
     ],
     [
-      { q: '흑점이 어둡게 보이는 까닭은?', c: ['빛을 전혀 내지 않아서', '주변보다 온도가 낮아서', '달이 가려서'], a: 1, e: '흑점도 약 4000 ℃로 빛을 내요. 주변 광구보다 온도가 낮아서 상대적으로 어둡게 보여요.' },
-      { q: '광구 아래의 대류 때문에 생기는, 쌀알을 뿌려 놓은 것 같은 무늬는?', c: ['흑점', '쌀알 무늬', '홍염'], a: 1, e: '쌀알 무늬 하나의 지름은 약 1000 km예요. 「쌀알 무늬 가까이」로 확대해 보세요.' },
+      { q: '흑점은 약 4000 ℃로 뜨거운데도 검게 보인다. 그 까닭은?', c: ['빛을 전혀 내지 않아서', '주변 광구보다 온도가 낮아 덜 밝아서', '달이 흑점을 가려서'], a: 1, e: '흑점도 빛을 내요. 약 6000 ℃인 주변 광구가 훨씬 밝아서 상대적으로 어둡게 보여요.' },
+      { q: '쌀알 무늬의 밝은 가운데 P에서 일어나는 일은?', f: 'granule', c: ['뜨거운 물질이 올라온다', '식은 물질이 내려간다', '물질이 움직이지 않는다'], a: 0, e: '광구 아래에서 대류가 일어나요. 뜨거운 물질이 올라오는 가운데는 밝고, 식어서 내려가는 가장자리는 어두워요.' },
       { q: '흑점과 쌀알 무늬가 나타나는 곳은?', c: ['광구', '채층', '코로나'], a: 0, e: '둘 다 태양의 표면인 광구에서 볼 수 있어요.' }
     ],
     [
-      { q: '광구 바로 위를 얇게 둘러싼 붉은색 대기는?', c: ['채층', '코로나', '쌀알 무늬'], a: 0, e: '「광구 가리기」를 누르면 가장자리에 붉은 테두리로 보여요.' },
-      { q: '채층 위로 넓게 뻗어 있는 대기는?', c: ['채층', '코로나', '흑점'], a: 1, e: '코로나는 진주색(백색)으로 보이고, 채층 위로 멀리 뻗어 있어요.' },
-      { q: '태양의 대기를 평소에 보기 어려운 까닭은?', c: ['대기가 투명해서', '광구가 너무 밝아서', '밤에만 보여서'], a: 1, e: '광구의 빛에 묻혀서 보이지 않아요. 달이 광구를 완전히 가리는 개기일식 때 볼 수 있어요.' }
+      { q: '광구가 가려졌을 때의 모습이다. A와 B를 차례로 고르면?', f: 'eclipsed', c: ['채층 – 코로나', '코로나 – 채층', '광구 – 채층'], a: 0, e: 'A는 광구 바로 위의 얇고 붉은 채층, B는 채층 위로 넓게 퍼진 코로나예요.' },
+      { q: '태양의 대기를 평소에 보기 어려운 까닭은?', c: ['대기가 투명해서', '광구가 너무 밝아서', '밤에만 보여서'], a: 1, e: '광구의 빛에 묻혀서 보이지 않아요.' },
+      { q: '코로나를 맨눈으로 보기 좋은 때는?', c: ['개기일식이 일어날 때', '부분일식이 일어날 때', '보름달이 뜬 밤'], a: 0, e: '달이 광구를 완전히 가려야 코로나가 보여요. 부분일식 때는 남은 광구가 너무 밝아요.' }
     ]
   ],
   activity: [
     [
-      { q: '광구에서 코로나까지 물질이 불꽃이나 고리 모양으로 솟아오르는 현상은?', c: ['홍염', '플레어', '쌀알 무늬'], a: 0, e: '홍염은 태양의 대기에서 볼 수 있어요. 「홍염 보기」를 눌러 보세요.' },
-      { q: '흑점 부근에서 일어나는 강력한 폭발은?', c: ['홍염', '플레어', '코로나'], a: 1, e: '플레어가 일어나면 채층의 일부가 매우 밝아지고, 많은 물질과 에너지가 우주로 나가요.' }
+      { q: '태양 가장자리의 A와 흑점 옆에서 번쩍인 B를 차례로 고르면?', f: 'events', c: ['홍염 – 플레어', '플레어 – 홍염', '코로나 – 흑점'], a: 0, e: 'A는 물질이 고리 모양으로 솟아오른 홍염, B는 흑점 부근에서 일어난 폭발인 플레어예요.' },
+      { q: '홍염과 플레어에 대한 설명으로 옳은 것은?', c: ['둘 다 광구에서 일어난다', '흑점 수가 많을 때 자주 나타난다', '플레어는 물질이 고리 모양으로 솟아오르는 현상이다'], a: 1, e: '홍염과 플레어는 태양의 대기에서 나타나고, 태양 활동이 활발할수록 자주 나타나요.' }
     ],
     [
-      { q: '흑점 수는 약 몇 년을 주기로 많아졌다 적어질까?', c: ['약 1년', '약 11년', '약 100년'], a: 1, e: '그래프의 봉우리 1989년, 2001년, 2014년, 2024년 사이가 10~12년이에요.' },
-      { q: '흑점 수가 많을 때 태양의 활동은?', c: ['활발하다', '약하다', '멈춘다'], a: 0, e: '흑점이 많은 때가 태양 활동이 활발한 때예요. 연도를 봉우리로 옮겨 3D 태양을 보세요.' },
-      { q: '태양 활동이 활발할 때 나타나는 변화가 아닌 것은?', c: ['코로나가 커진다', '홍염과 플레어가 자주 나타난다', '흑점 수가 줄어든다'], a: 2, e: '태양 활동이 활발하면 흑점 수는 늘어나요.' }
+      { q: '그래프에서 흑점 수가 가장 많았던 때는?', f: 'ssn', k: 1, c: ['1989년 무렵', '1996년 무렵', '2008년 무렵', '2019년 무렵'], a: 0, e: '1989년 11월 무렵의 13개월 평균 흑점 수가 약 212로 가장 많았어요. 1996, 2008, 2019년 무렵은 골짜기예요.' },
+      { q: '같은 그래프에서 봉우리 사이의 간격을 보고, 2024년 다음 봉우리를 예상하면?', k: 1, c: ['2026년 무렵', '2035년 무렵', '2060년 무렵'], a: 1, e: '봉우리 사이가 약 11년이에요. 2024년 + 11년 ≈ 2035년이에요.' },
+      { q: '흑점 수가 가장 적은 해와 비교하면, 가장 많은 해의 태양은?', c: ['코로나가 커지고 홍염과 플레어가 잦다', '흑점이 많아 더 어둡다', '태양풍이 약해진다'], a: 0, e: '흑점이 많을수록 태양 활동이 활발해요. 연도를 봉우리로 옮겨 3D 태양을 비교해 보세요.' }
     ],
     [
-      { q: '태양에서 우주로 쏟아져 나오는 입자의 흐름은?', c: ['태양풍', '플레어', '코로나'], a: 0, e: '태양 활동이 활발할수록 태양풍이 강해져요.' },
       { q: '태양 활동이 활발할 때 지구에서 생길 수 있는 일이 아닌 것은?', c: ['오로라가 자주 보인다', '인공위성이 고장 난다', '계절이 바뀐다', '무선 통신이 끊긴다'], a: 2, e: '계절 변화는 자전축이 기울어진 채 지구가 공전해서 생겨요. 태양 활동과는 관계가 없어요.' },
-      { q: '오로라가 생기는 까닭은?', c: ['태양풍 입자가 공기 입자와 부딪쳐서', '달빛이 구름에 반사되어서', '번개가 쳐서'], a: 0, e: '태양풍 입자가 지구 대기의 입자와 부딪치면 빛이 나요. 주로 고위도 지역에서 보여요.' }
+      { q: '흑점 수가 많은 해에 오로라는 어떻게 될까?', c: ['더 자주, 더 넓은 지역에서 보인다', '보이지 않는다', '변화가 없다'], a: 0, e: '태양풍이 강해져서 평소에는 오로라가 안 보이던 낮은 위도에서도 보일 수 있어요.' },
+      { q: '오로라가 생기는 까닭은?', c: ['태양풍 입자가 공기 입자와 부딪쳐서', '달빛이 구름에 반사되어서', '번개가 쳐서'], a: 0, e: '태양풍 입자가 지구 대기의 입자와 부딪치면 빛이 나요.' }
     ]
   ],
   rotation: [
@@ -3255,31 +3303,31 @@ const CQ = {
       { q: '천구의 중심에 있는 것은?', c: ['태양', '지구', '북극성'], a: 1, e: '지구에서 하늘을 올려다보는 것이니 천구의 중심에는 지구가 있어요.' }
     ],
     [
-      { q: '지구가 자전하는 방향은?', c: ['서쪽 → 동쪽', '동쪽 → 서쪽', '북쪽 → 남쪽'], a: 0, e: '「별은 제자리」로 놓고 지구가 도는 방향을 손가락으로 따라가 보세요.' },
-      { q: '별이 하루에 한 바퀴씩 도는 것처럼 보이는 까닭은?', c: ['별이 실제로 돌아서', '지구가 자전해서', '지구가 공전해서'], a: 1, e: '별의 일주 운동은 지구의 자전 때문에 나타나는 겉보기 운동이에요.' },
-      { q: '별의 일주 운동 방향은?', c: ['동쪽 → 서쪽', '서쪽 → 동쪽'], a: 0, e: '지구의 자전 방향과 반대예요. 「나는 제자리」로 바꿔 보면 별이 동쪽에서 서쪽으로 돌아요.' },
-      { q: '별은 1시간에 약 몇 도씩 움직여 보일까?', c: ['약 1°', '약 15°', '약 30°'], a: 1, e: '24시간에 360°를 도니까 1시간에 15°예요.' }
+      { q: '지구의 자전 때문에 나타나는 현상이 아닌 것은?', c: ['낮과 밤이 생긴다', '태양이 동쪽에서 떠서 서쪽으로 진다', '별이 북극성을 중심으로 돈다', '계절마다 보이는 별자리가 달라진다'], a: 3, e: '계절마다 별자리가 달라지는 것은 지구의 공전 때문이에요.' },
+      { q: '운동 방향이 나머지와 다른 하나는?', c: ['지구의 자전', '지구의 공전', '태양의 연주 운동', '별의 일주 운동'], a: 3, e: '별의 일주 운동만 동쪽 → 서쪽이고, 나머지는 모두 서쪽 → 동쪽이에요.' },
+      { q: '북쪽 하늘의 별 A가 B로 옮겨 갔다. 움직인 방향은?', f: 'north', k: 1, c: ['㉠ 방향', '㉡ 방향'], a: 0, e: '북쪽 하늘의 별은 북극성을 중심으로 시계 반대 방향(㉠)으로 돌아요.' },
+      { q: '같은 그림에서 별이 A에서 B까지 움직이는 데 걸린 시간은?', k: 1, c: ['1시간', '3시간', '6시간'], a: 1, e: '별은 1시간에 15°씩 돌아요. 45° ÷ 15° = 3시간이에요.' }
     ],
     [
-      { q: '북쪽 하늘의 별은 어떻게 움직여 보일까?', c: ['북극성을 중심으로 시계 반대 방향', '북극성을 중심으로 시계 방향', '왼쪽에서 오른쪽으로 곧게'], a: 0, e: '롤러코스터의 한 바퀴 도는 구간을 떠올려 보세요.' },
-      { q: '동쪽 하늘의 별은?', c: ['오른쪽 위로 떠오른다', '오른쪽 아래로 진다', '제자리에 있다'], a: 0, e: '롤러코스터의 오르막이에요.' },
-      { q: '서쪽 하늘의 별은?', c: ['오른쪽 위로 떠오른다', '오른쪽 아래로 진다', '시계 반대 방향으로 돈다'], a: 1, e: '롤러코스터의 내리막이에요.' },
-      { q: '남쪽 하늘의 별은?', c: ['동쪽에서 서쪽으로 지나간다', '서쪽에서 동쪽으로 지나간다'], a: 0, e: '남쪽을 보고 서면 왼쪽이 동쪽이에요. 별이 왼쪽에서 오른쪽으로 지나가요.' }
+      { q: '우리나라에서 찍은 별의 일주 운동이다. 어느 쪽 하늘일까?', f: ['trail', 'E'], k: 1, c: ['동쪽', '서쪽', '남쪽', '북쪽'], a: 0, e: '별이 지평선에서 오른쪽 위로 비스듬히 떠오르면 동쪽 하늘이에요. 롤러코스터의 오르막이에요.' },
+      { q: '이번에는 어느 쪽 하늘일까?', f: ['trail', 'W'], k: 1, c: ['동쪽', '서쪽', '남쪽', '북쪽'], a: 1, e: '별이 오른쪽 아래로 비스듬히 지평선을 향하면 서쪽 하늘이에요. 롤러코스터의 내리막이에요.' },
+      { q: '이번에는 어느 쪽 하늘일까?', f: ['trail', 'S'], k: 1, c: ['동쪽', '서쪽', '남쪽', '북쪽'], a: 2, e: '별이 왼쪽(동)에서 오른쪽(서)으로 낮게 지나가면 남쪽 하늘이에요.' },
+      { q: '가운데 별 P의 이름과 별들이 도는 방향은?', f: ['trail', 'N'], c: ['북극성, 시계 반대 방향', '북극성, 시계 방향', '태양, 시계 반대 방향'], a: 0, e: '북쪽 하늘에서는 별이 북극성을 중심으로 시계 반대 방향으로 돌아요.' }
     ]
   ],
   revolution: [
     [
-      { q: '지구가 태양 둘레를 한 바퀴 도는 데 걸리는 시간은?', c: ['하루', '한 달', '일 년'], a: 2, e: '하루에 한 바퀴는 자전, 일 년에 한 바퀴는 공전이에요.' },
-      { q: '지구가 공전하는 방향은?', c: ['서쪽 → 동쪽', '동쪽 → 서쪽'], a: 0, e: '자전 방향과 같아요. 「공전시키기」를 눌러 확인해 보세요.' }
+      { q: '지구의 공전 때문에 나타나는 현상은?', c: ['낮과 밤', '별의 일주 운동', '태양의 연주 운동', '달이 동쪽에서 뜨는 것'], a: 2, e: '낮과 밤, 일주 운동, 달이 동쪽에서 뜨는 것은 지구의 자전 때문이에요.' },
+      { q: '지구가 공전하는 방향은?', k: 1, c: ['서쪽 → 동쪽', '동쪽 → 서쪽'], a: 0, e: '자전 방향과 같아요. 「공전시키기」를 눌러 확인해 보세요.' }
     ],
     [
-      { q: '한밤중 남쪽 하늘에서 잘 보이는 별자리는?', c: ['태양 쪽에 있는 별자리', '태양 반대쪽에 있는 별자리'], a: 1, e: '한밤중에는 태양 반대쪽을 바라보고 있어요. 파란 선 끝을 따라가 보세요.' },
-      { q: '계절마다 보이는 별자리가 달라지는 까닭은?', c: ['지구가 자전해서', '지구가 공전해서', '별자리가 움직여서'], a: 1, e: '지구가 공전하며 자리를 옮기면, 한밤중에 바라보는 쪽의 별자리가 바뀌어요.' },
-      { q: '태양 쪽에 있는 별자리를 볼 수 없는 까닭은?', c: ['너무 멀어서', '햇빛 때문에', '지구가 가려서'], a: 1, e: '태양과 같은 쪽에 있어서 낮에 떠 있어요. 햇빛이 밝아 보이지 않아요.' }
+      { q: '지구가 A에 있을 때 한밤중 남쪽 하늘에서 잘 보이는 별자리는?', f: 'zodiac', k: 1, c: ['물고기자리', '쌍둥이자리', '처녀자리', '궁수자리'], a: 2, e: '한밤중에는 태양 반대쪽을 봐요. A에서 태양 반대쪽에는 처녀자리가 있어요.' },
+      { q: '같은 그림에서 지구가 B에 있을 때, 태양 쪽에 있어서 볼 수 없는 별자리는?', k: 1, c: ['물고기자리', '쌍둥이자리', '처녀자리', '궁수자리'], a: 1, e: 'B에서 태양 쪽을 보면 그 뒤에 쌍둥이자리가 있어요. 낮에 떠 있어서 햇빛 때문에 보이지 않아요.' },
+      { q: '계절마다 보이는 별자리가 달라지는 까닭은?', c: ['지구가 자전해서', '지구가 공전해서', '별자리가 움직여서'], a: 1, e: '지구가 공전하며 자리를 옮기면, 한밤중에 바라보는 쪽의 별자리가 바뀌어요.' }
     ],
     [
-      { q: '태양이 별자리 사이를 일 년에 한 바퀴씩 옮겨 가는 것처럼 보이는 운동은?', c: ['일주 운동', '연주 운동'], a: 1, e: '하루 동안의 겉보기 운동은 일주 운동, 일 년 동안의 겉보기 운동은 연주 운동이에요.' },
-      { q: '태양의 연주 운동 방향은?', c: ['서쪽 → 동쪽', '동쪽 → 서쪽'], a: 0, e: '지구의 공전 방향과 같아요. 주황 선 끝이 옮겨 가는 쪽을 보세요.' },
+      { q: '지구가 A → B → C로 공전할 때, 태양이 지나가는 것처럼 보이는 별자리 차례는?', f: 'zodiac', c: ['물고기자리 → 쌍둥이자리 → 처녀자리', '처녀자리 → 궁수자리 → 물고기자리', '물고기자리 → 궁수자리 → 처녀자리'], a: 0, e: '지구에서 태양 쪽을 이은 선 끝을 따라가 보세요. 태양은 별자리 사이를 서쪽에서 동쪽으로 옮겨 가요.' },
+      { q: '태양의 연주 운동 방향과 같은 것은?', c: ['지구의 공전 방향', '별의 일주 운동 방향', '지구 자전의 반대 방향'], a: 0, e: '태양의 연주 운동은 지구의 공전 때문에 나타나서 방향도 같아요.' },
       { q: '태양이 별자리 사이를 지나가는 길은?', c: ['황도', '천구', '은하수'], a: 0, e: '황도에 놓인 12개의 별자리를 황도 12궁이라고 해요. 「황도 표시하기」를 눌러 보세요.' }
     ]
   ],
@@ -3289,11 +3337,11 @@ const CQ = {
       { q: '달에서 햇빛을 받는 쪽은?', c: ['언제나 태양 쪽 절반', '언제나 지구 쪽 절반', '그날그날 다르다'], a: 0, e: '「반쪽 표시」를 켜면 주황 테 안쪽이 햇빛을 받는 절반이에요.' }
     ],
     [
-      { q: '달이 태양과 같은 방향에 있을 때의 위상은?', c: ['삭', '상현', '망', '하현'], a: 0, e: '밝은 쪽이 지구 반대편을 향해서 달이 보이지 않아요.' },
-      { q: '보름달로 보이는 위상은?', c: ['삭', '상현', '망', '하현'], a: 2, e: '달이 태양의 반대 방향에 있을 때예요.' },
-      { q: '오른쪽 반원이 밝게 보이는 달은?', c: ['상현달', '하현달', '그믐달'], a: 0, e: '암기 꿀팁: 상현은 uP. P의 볼록한 쪽이 오른쪽이에요.' },
-      { q: '삭과 상현 사이에서 보이는 달은?', c: ['초승달', '그믐달', '보름달'], a: 0, e: '오른쪽이 가늘게 밝은 달이에요. 하현과 삭 사이에서는 그믐달이 보여요.' },
-      { q: '달이 지구 둘레를 한 바퀴 도는 데 걸리는 시간은?', c: ['약 하루', '약 한 달', '약 일 년'], a: 1, e: '그래서 달의 모양도 약 한 달을 주기로 되풀이돼요.' }
+      { q: '달이 C에 있을 때 지구에서 보이는 모양은?', f: 'moonOrbit', c: [mo(0, '보이지 않음'), mo(45, '초승달'), mo(90, '상현달'), mo(180, '보름달')], a: 2, e: 'C는 태양과 지구를 이은 선과 직각인 자리예요. 오른쪽 반원이 밝은 상현달로 보여요.' },
+      { q: '같은 그림에서 보름달이 보이는 달의 위치는?', k: 1, c: ['A', 'C', 'E', 'G'], a: 2, e: 'E는 태양의 반대 방향인 망이에요. 지구 쪽을 향한 반쪽이 모두 햇빛을 받아요.' },
+      { q: '달이 B에 있을 때 보이는 모양은?', f: 'moonOrbit', c: [mo(45, '초승달'), mo(315, '그믐달'), mo(90, '상현달'), mo(270, '하현달')], a: 0, e: 'B는 삭(A)과 상현(C) 사이예요. 오른쪽이 가늘게 밝은 초승달로 보여요.' },
+      { q: '(가) → (나) → (다)의 차례로 보였다면, 관측 간격은 약 며칠일까?', f: 'moonSeq', k: 1, c: ['약 3일', '약 7일', '약 15일'], a: 1, e: '상현 → 망 → 하현은 각각 달이 한 바퀴의 1/4씩 도는 동안이에요. 약 30일 ÷ 4 ≈ 7일이에요.' },
+      { q: '초승달을 본 날부터 3~4일 뒤에 보이는 달은?', c: [mo(90, '상현달'), mo(180, '보름달'), mo(315, '그믐달')], a: 0, e: '달은 서쪽에서 동쪽으로 공전하며 밝은 부분이 오른쪽부터 넓어져요. 초승달 다음은 상현달이에요.' }
     ],
     [
       { q: '달의 위상이 달라지는 까닭은?', c: ['지구 그림자가 달을 가려서', '태양, 지구, 달의 위치 관계가 달라져서', '달이 스스로 모양을 바꿔서'], a: 1, e: '달이 공전하면서 우리 쪽을 향한 면 가운데 햇빛을 받는 부분이 달라져요.' },
@@ -3303,15 +3351,15 @@ const CQ = {
   ],
   eclipse: [
     [
-      { q: '일식이 일어날 때 세 천체가 놓이는 순서는?', c: ['태양 – 달 – 지구', '태양 – 지구 – 달', '달 – 태양 – 지구'], a: 0, e: '달이 태양과 지구 사이에 들어와 태양을 가려요.' },
-      { q: '일식이 일어날 때 달의 위상은?', c: ['삭', '망', '상현'], a: 0, e: '달이 태양과 같은 방향에 있는 삭일 때예요.' },
-      { q: '달이 태양을 완전히 가리는 현상은?', c: ['개기일식', '부분일식', '개기월식'], a: 0, e: '일부만 가리면 부분일식이에요.' },
-      { q: '일식을 볼 수 있는 곳은?', c: ['달의 그림자가 닿는 지역', '밤인 지역 어디서나', '지구 어디에서나'], a: 0, e: '「가·나·다」를 눌러 그림자 안과 밖을 비교해 보세요.' }
+      { q: '그림에서 개기일식을 볼 수 있는 곳은?', f: 'solar', k: 1, c: ['㉠', '㉡', '㉢'], a: 0, e: '㉠에는 달의 짙은 그림자가 닿아 태양이 완전히 가려져요. ㉡은 옅은 그림자 속이라 부분일식이 보여요.' },
+      { q: '같은 그림의 ㉢에서는?', k: 1, c: ['개기일식을 본다', '부분일식을 본다', '일식을 볼 수 없다'], a: 2, e: '㉢에는 달의 그림자가 닿지 않아요. 일식은 달의 그림자가 생기는 지역에서만 보여요.' },
+      { q: '일식이 일어날 때 달의 위상과 세 천체의 순서는?', c: ['삭, 태양 – 달 – 지구', '망, 태양 – 지구 – 달', '삭, 태양 – 지구 – 달'], a: 0, e: '달이 태양과 같은 방향(삭)에 와서 태양을 가려요.' },
+      { q: '남쪽 하늘에서 일식을 볼 때, 태양은 어느 쪽부터 가려질까?', c: ['오른쪽(서쪽)', '왼쪽(동쪽)', '위쪽'], a: 0, e: '달은 서쪽에서 동쪽으로 공전해서, 태양의 서쪽(오른쪽) 가장자리부터 가려요.' }
     ],
     [
-      { q: '월식이 일어날 때 세 천체가 놓이는 순서는?', c: ['태양 – 달 – 지구', '태양 – 지구 – 달'], a: 1, e: '지구가 태양과 달 사이에 들어와, 달이 지구의 그림자 속으로 들어가요.' },
-      { q: '월식이 일어날 때 달의 위상은?', c: ['삭', '망', '하현'], a: 1, e: '달이 태양의 반대 방향에 있는 망일 때예요.' },
-      { q: '개기월식 때 달은 어떻게 보일까?', c: ['완전히 사라진다', '붉게 보인다', '더 밝아진다'], a: 1, e: '지구의 대기를 지나며 꺾인 붉은빛이 달에 닿아서 붉게 보여요.' },
+      { q: '그림에서 개기월식이 일어나는 달의 위치는?', f: 'lunar', k: 1, c: ['㉠', '㉡', '㉢'], a: 1, e: '㉡에서는 달 전체가 지구의 짙은 그림자 속에 들어가요.' },
+      { q: '같은 그림에서 달이 ㉠에 있을 때 일어나는 현상은?', k: 1, c: ['개기월식', '부분월식', '개기일식'], a: 1, e: '㉠에서는 달의 일부만 지구 그림자에 들어가요.' },
+      { q: '월식 때 달은 어느 쪽부터 가려질까?', c: ['왼쪽(동쪽)', '오른쪽(서쪽)'], a: 0, e: '달은 서쪽에서 동쪽으로 움직이며 지구 그림자로 들어가요. 그래서 달의 동쪽(왼쪽) 가장자리가 먼저 가려져요.' },
       { q: '월식을 볼 수 있는 곳은?', c: ['달의 그림자가 닿는 좁은 지역', '달이 떠 있는 밤인 지역 어디서나'], a: 1, e: '그래서 일식보다 월식을 본 사람이 훨씬 많아요.' }
     ]
   ]
@@ -3324,13 +3372,28 @@ function iyeyo(w) {
   if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 ? '이에요' : '예요';
   return '136780'.indexOf(t.slice(-1)) >= 0 ? '이에요' : '예요';      /* 숫자로 끝나면 읽는 소리로(일·삼·육·칠·팔·영) */
 }
+/* 그림 이름 → SVG, 고를 것 → 단추 안 내용·이름 */
+const figOf = f => { try { return typeof f === 'string' ? FIG[f]() : FIG[f[0]](f[1]); } catch (e) { console.error(e); return ''; } };
+const choiceOf = c => {
+  if (c.indexOf('@m:') === 0) { const p = c.slice(3).split('|'); return { html: FIG.moon(+p[0], 44), name: p[1], ico: true }; }
+  return { html: c, name: c, ico: false };
+};
+/* 문제마다 늘 같은 차례로 섞는다(새로 고쳐도 차례가 바뀌지 않게). k: 1 이면 그대로 */
+function cqOrder(it, seed) {
+  const idx = it.c.map((c, i) => i); if (it.k) return idx;
+  let h = 2166136261; for (const ch of seed + it.q) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  for (let i = idx.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+  return idx;
+}
 function renderCQ(box) {
   const lab = box.dataset.lab, s = +box.dataset.sec, items = (CQ[lab] || [])[s] || [];
   box.innerHTML = items.map((it, i) => {
     const pick = S.cq[cqKey(lab, s, i)], done = pick != null, good = pick === it.a;
-    return '<div class="cqi' + (done ? ' done ' + (good ? 'ok' : 'bad') : '') + '"><p class="cqq">' + it.q + '</p><div class="cqc">'
-      + it.c.map((c, k) => '<button type="button" class="cqb' + (done && k === it.a ? ' right' : '') + (done && k === pick && !good ? ' wrong' : '') + '" data-i="' + i + '" data-k="' + k + '"' + (done ? ' disabled' : '') + '>' + c + '</button>').join('')
-      + '</div>' + (done ? '<p class="cqe"><b>' + (good ? '맞았어요.' : '정답은 「' + it.c[it.a] + '」' + iyeyo(it.c[it.a]) + '.') + '</b>' + it.e + '</p>' : '') + '</div>';
+    const right = choiceOf(it.c[it.a]).name;
+    return '<div class="cqi' + (done ? ' done ' + (good ? 'ok' : 'bad') : '') + '"><p class="cqq">' + it.q + '</p>'
+      + (it.f ? '<div class="cqf">' + figOf(it.f) + '</div>' : '') + '<div class="cqc">'
+      + cqOrder(it, cqKey(lab, s, i)).map(k => { const o = choiceOf(it.c[k]); return '<button type="button" class="cqb' + (o.ico ? ' ico' : '') + (done && k === it.a ? ' right' : '') + (done && k === pick && !good ? ' wrong' : '') + '" data-i="' + i + '" data-k="' + k + '"' + (o.ico ? ' aria-label="' + o.name + '" title="' + (done ? o.name : '') + '"' : '') + (done ? ' disabled' : '') + '>' + o.html + (o.ico && done ? '<small>' + o.name + '</small>' : '') + '</button>'; }).join('')
+      + '</div>' + (done ? '<p class="cqe"><b>' + (good ? '맞았어요.' : '정답은 「' + right + '」' + iyeyo(right) + '.') + '</b>' + it.e + '</p>' : '') + '</div>';
   }).join('');
 }
 function cqCount(lab) {
@@ -3391,12 +3454,10 @@ const FAQ = {
     ['화성은 위성이 2개인데 왜 지구형 행성이에요?', '위성 수 하나만으로 나누지 않아요. 화성은 질량과 반지름이 작고 표면이 단단하며 고리가 없어서 지구형 행성입니다.']
   ],
   surface: [
-    ['흑점은 정말 검은색이에요?', '아니에요. 흑점도 약 4000 ℃로 뜨겁고 빛을 내요. 주변 광구(약 6000 ℃)가 훨씬 밝아서 그 옆에서 어둡게 보일 뿐입니다.'],
     ['쌀알 무늬는 쌀알만큼 작아요?', '모양이 쌀알 같다는 뜻이에요. 무늬 하나의 지름이 1000 km쯤 됩니다.'],
     ['채층과 코로나는 왜 평소에 안 보여요?', '광구가 너무 밝아서 그 빛에 묻혀요. 개기일식처럼 광구가 가려질 때 볼 수 있습니다.']
   ],
   activity: [
-    ['흑점이 많아지면 태양이 어두워져요?', '아니에요. 흑점이 많은 때가 태양의 활동이 활발한 때예요. 홍염과 플레어가 자주 나타나고 태양풍도 강해집니다.'],
     ['태양풍이 강해지면 사람도 위험해요?', '땅 위에 있는 우리는 지구의 대기와 자기장이 막아 주어서 괜찮아요. 영향을 받는 것은 인공위성, 전력 시스템, 무선 통신, 위성 위치 확인 시스템(GPS) 같은 것들입니다.'],
     ['다음 극대기는 언제쯤이에요?', '흑점 수는 약 11년을 주기로 변해요. 가장 최근의 봉우리가 2024년 무렵이니, 다음 봉우리는 2035년 무렵으로 예상할 수 있습니다.']
   ],
@@ -3413,7 +3474,6 @@ const FAQ = {
   phase: [
     ['망일 때는 지구가 태양과 달 사이에 있잖아요. 햇빛이 지구에 가려져서 달이 안 보여야 하는 것 아니에요?', '달이 도는 길은 지구가 도는 길과 약 5° 기울어져 있어요. 그래서 망일 때 달은 대부분 지구 그림자의 위나 아래로 비켜 지나가고, 햇빛을 그대로 받아 보름달로 보입니다. 세 천체가 정확히 일직선이 되는 드문 때에만 달이 지구 그림자에 들어가는데, 그것이 월식이에요.'],
     ['상현달은 달의 절반이 밝은 거예요?', '밝은 것은 언제나 달의 절반이에요. 그 가운데 지구에서 보이는 부분이 달 전체의 1/4이고, 구의 1/4을 정면에서 보면 반원으로 보여서 반달이 됩니다.'],
-    ['달의 어두운 부분은 지구 그림자예요?', '아니에요. 달은 언제나 태양 쪽 절반이 밝아요. 어두운 부분은 햇빛을 받지 못한 반대쪽 절반이 우리 쪽으로 돌아와 보이는 것입니다.'],
     ['초승달과 그믐달은 어떻게 구별해요?', '초승달은 오른쪽이 가늘게 밝고, 그믐달은 왼쪽이 가늘게 밝아요. 삭과 상현 사이가 초승달, 하현과 삭 사이가 그믐달입니다.']
   ],
   eclipse: [
@@ -3429,7 +3489,263 @@ function initFAQ() {
   });
 }
 
-/* ═══════════════════════ 탭 · 문제 진도 · 교사 모드 · 시작 ═══════════════════════ */
+/* ═══════════════════════ 문제 그림 — 모두 코드로 직접 그린 SVG(교과서·문제집 그림을 쓰지 않는다) ═══════════════════════
+   FIG.이름(값) → SVG 글자. 우주 장면은 어두운 바탕, 자료 그래프는 흰 바탕. */
+const FIG = (() => {
+  const D = Math.PI / 180;
+  const BG = '#0b1426', INK = '#e9eefb', DIM = '#9fb0cf', LINE = '#3a4a6e';
+  const SUN = '#f5b44a', EARTH = '#2a6fdb', MOONL = '#f1e3a6', MOOND = '#2b3140', MOT = '#ff8fb8';
+  const f = n => +n.toFixed(1);
+  const T = (x, y, s, o) => { o = o || {}; return '<text x="' + f(x) + '" y="' + f(y) + '" font-size="' + (o.fs || 12) + '" font-weight="' + (o.fw || 700) + '" fill="' + (o.c || INK) + '" text-anchor="' + (o.a || 'middle') + '"' + (o.extra || '') + '>' + s + '</text>'; };
+  const C = (x, y, r, fill, o) => '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + fill + '"' + (o || '') + '/>';
+  const Ln = (x1, y1, x2, y2, c, w, o) => '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="' + c + '" stroke-width="' + (w || 1.5) + '"' + (o || '') + '/>';
+  const head = (x, y, ang, c, s) => { s = s || 7; const a1 = ang + 2.6, a2 = ang - 2.6; return '<path d="M' + f(x) + ' ' + f(y) + 'L' + f(x + s * Math.cos(a1)) + ' ' + f(y + s * Math.sin(a1)) + 'L' + f(x + s * Math.cos(a2)) + ' ' + f(y + s * Math.sin(a2)) + 'Z" fill="' + c + '"/>'; };
+  const Ar = (x1, y1, x2, y2, c, w) => Ln(x1, y1, x2 - (x2 - x1) * .08, y2 - (y2 - y1) * .08, c, w) + head(x2, y2, Math.atan2(y2 - y1, x2 - x1), c);
+  /* 원호 화살표: 중심 (cx,cy), 반지름 r, 각 a0→a1(수학 각도, 위쪽이 +) */
+  const arcAr = (cx, cy, r, a0, a1, c, w) => {
+    const p = a => [cx + r * Math.cos(a * D), cy - r * Math.sin(a * D)], s = p(a0), e = p(a1), big = Math.abs(a1 - a0) > 180 ? 1 : 0, sw = a1 > a0 ? 0 : 1;
+    const sg = a1 > a0 ? 1 : -1, tang = Math.atan2(-Math.cos(a1 * D) * sg, -Math.sin(a1 * D) * sg);     /* 끝점에서 움직이는 방향 */
+    return '<path d="M' + f(s[0]) + ' ' + f(s[1]) + 'A' + r + ' ' + r + ' 0 ' + big + ' ' + sw + ' ' + f(e[0]) + ' ' + f(e[1]) + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 1.6) + '"/>' + head(e[0], e[1], tang, c);
+  };
+  const tag = (x, y, s, o) => { o = o || {}; return C(x, y, o.r || 10, o.bg || '#fff') + T(x, y + 4.2, s, { fs: o.fs || 12, c: o.c || '#0a1317', fw: 800 }); };
+  const svg = (w, h, body, light) => '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,\'Noto Sans KR\',sans-serif" role="img">'
+    + '<rect width="' + w + '" height="' + h + '" rx="12" fill="' + (light ? '#f7f9fc' : BG) + '"/>' + body + '</svg>';
+  const stars = (w, h, n, seed) => { let s = '', k = seed || 7; for (let i = 0; i < n; i++) { k = (k * 9301 + 49297) % 233280; const x = k / 233280 * w; k = (k * 9301 + 49297) % 233280; const y = k / 233280 * h; s += C(x, y, .8 + (i % 3) * .35, '#fff', ' opacity=".45"'); } return s; };
+  /* 반쪽만 밝은 공(빛이 오른쪽에서 올 때) */
+  const halfLit = (x, y, r, lit, dark, dir) => C(x, y, r, dark) + '<path d="M' + f(x) + ' ' + f(y - r) + 'A' + r + ' ' + r + ' 0 0 ' + (dir < 0 ? 0 : 1) + ' ' + f(x) + ' ' + f(y + r) + 'Z" fill="' + lit + '"/>';
+  /* 밝은 반쪽이 화면 각도 ang(0 = 오른쪽, 90 = 아래)를 향하는 공 */
+  const litToward = (x, y, r, lit, dark, ang) => '<g transform="rotate(' + f(ang) + ' ' + f(x) + ' ' + f(y) + ')">' + halfLit(x, y, r, lit, dark, 1) + '</g>';
+
+  /* 지구에서 본 달의 모양. deg: 0 삭 · 90 상현 · 180 망 · 270 하현 */
+  function moon(deg, size) {
+    const s = size || 44, r = s * .4, cx = s / 2, cy = s / 2, t = ((deg % 360) + 360) % 360;
+    let lit = '';
+    if (Math.abs(t - 180) < 2) lit = C(cx, cy, r, MOONL);
+    else if (t > 2 && t < 358) {
+      const wax = t < 180, cres = t < 90 || t > 270, rx = Math.abs(Math.cos(t * D)) * r;
+      lit = '<path d="M' + cx + ' ' + f(cy - r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 ' + (wax ? 1 : 0) + ' ' + cx + ' ' + f(cy + r)
+        + 'A' + f(rx) + ' ' + f(r) + ' 0 0 ' + (wax ? (cres ? 0 : 1) : (cres ? 1 : 0)) + ' ' + cx + ' ' + f(cy - r) + 'Z" fill="' + MOONL + '"/>';
+    }
+    return '<svg viewBox="0 0 ' + s + ' ' + s + '" xmlns="http://www.w3.org/2000/svg"><rect width="' + s + '" height="' + s + '" rx="8" fill="' + BG + '"/>' + C(cx, cy, r, MOOND, ' stroke="#55607a" stroke-width=".8"') + lit + '</svg>';
+  }
+
+  return {
+    moon,
+    /* 태양 – 행성 – 위성 */
+    system() {
+      let b = stars(320, 170, 26, 3);
+      b += '<ellipse cx="62" cy="88" rx="0" ry="0"/>' + '<ellipse cx="150" cy="92" rx="118" ry="44" fill="none" stroke="' + LINE + '" stroke-dasharray="4 5"/>';
+      b += C(62, 92, 24, SUN, ' opacity=".18"') + C(62, 92, 17, SUN);
+      const px = 228, py = 128; b += C(px, py, 24, 'none', ' stroke="' + LINE + '" stroke-dasharray="3 4"') + halfLit(px, py, 9, '#7fb0ff', '#1d3566', -1);
+      b += halfLit(px + 17, py - 16, 4, '#d9d4c7', '#3b3f4b', -1);
+      b += tag(62, 54, 'A') + tag(px, py + 26, 'B') + tag(px + 32, py - 30, 'C');
+      return svg(320, 170, b);
+    },
+    /* 분류 순서도 — 빈 상자 A·B·C */
+    flow() {
+      const q = (y, s) => '<rect x="14" y="' + y + '" width="196" height="30" rx="8" fill="#fff" stroke="#ced0d4"/>' + T(112, y + 19.5, s, { fs: 11.5, c: '#1c1e21' });
+      const box = (y, s) => '<rect x="262" y="' + (y + 2) + '" width="46" height="26" rx="13" fill="#fff" stroke="#2f8f6b" stroke-width="1.6"/>' + T(285, y + 19.5, s, { fs: 13, c: '#24775a', fw: 800 });
+      const no = y => Ar(212, y + 15, 258, y + 15, '#8595a4', 1.4) + T(235, y + 10, '아니요', { fs: 9.5, c: '#5d6c7b' });
+      const yes = y => Ar(112, y + 31, 112, y + 45, '#8595a4', 1.4) + T(130, y + 42, '예', { fs: 9.5, c: '#5d6c7b' });
+      let b = q(10, '태양을 중심으로 공전하는가?') + no(10) + box(10, 'A') + yes(10);
+      b += q(56, '모양이 둥근가?') + no(56) + box(56, 'B') + yes(56);
+      b += q(102, '궤도 주변에서 지배적인 역할을 하는가?') + no(102) + box(102, 'C') + yes(102);
+      b += '<rect x="76" y="150" width="72" height="26" rx="13" fill="#fff" stroke="#2f8f6b" stroke-width="1.6"/>' + T(112, 167.5, '행성', { fs: 13, c: '#24775a', fw: 800 });
+      return svg(320, 186, b, true);
+    },
+    /* 혜성의 궤도와 세 위치 */
+    comet() {
+      let b = stars(320, 180, 30, 11);
+      const cx = 170, cy = 92, rx = 122, ry = 52, sx = cx - Math.sqrt(rx * rx - ry * ry);
+      b += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="' + LINE + '" stroke-dasharray="4 5"/>';
+      b += C(sx, cy, 15, SUN, ' opacity=".2"') + C(sx, cy, 10, SUN) + T(sx + 2, cy - 20, '태양', { fs: 11, c: DIM });
+      const P = (deg, lab, dx, dy) => { const x = cx + rx * Math.cos(deg * D), y = cy - ry * Math.sin(deg * D); return C(x, y, 4.5, '#dbe9ff') + tag(x + dx, y + dy, lab, { r: 9.5 }); };
+      b += P(0, '㉠', 0, -20) + P(205, '㉡', -6, 22) + P(72, '㉢', 0, -20);
+      return svg(320, 180, b);
+    },
+    /* 행성 8개: 반지름–질량(로그 눈금) */
+    scatter() {
+      const M = [0.06, 0.82, 1, 0.11, 317.9, 95.1, 14.5, 17.1], R = [0.38, 0.95, 1, 0.53, 11.2, 9.45, 4.01, 3.88];
+      const X = r => 48 + (Math.log10(r) + .5) / 1.6 * 250, Y = m => 152 - (Math.log10(m) + 1.4) / 4 * 126;
+      let b = Ln(48, 18, 48, 160, '#8595a4', 1.2) + Ln(48, 160, 306, 160, '#8595a4', 1.2);
+      b += T(56, 14, '질량 ↑', { fs: 10.5, c: '#5d6c7b', a: 'start' }) + T(304, 176, '반지름 →', { fs: 10.5, c: '#5d6c7b', a: 'end' });
+      b += '<ellipse cx="' + f((X(.38) + X(1)) / 2) + '" cy="' + f((Y(.06) + Y(1)) / 2) + '" rx="36" ry="30" fill="rgba(42,111,219,.08)" stroke="#2a6fdb" stroke-dasharray="4 3"/>';
+      b += '<ellipse cx="' + f((X(3.88) + X(11.2)) / 2) + '" cy="' + f((Y(14.5) + Y(318)) / 2) + '" rx="56" ry="36" fill="rgba(217,130,43,.08)" stroke="#d9822b" stroke-dasharray="4 3"/>';
+      for (let i = 0; i < 8; i++) b += C(X(R[i]), Y(M[i]), 4.2, i < 4 ? '#2a6fdb' : '#d9822b');
+      b += tag(X(.62) - 46, Y(.3) - 18, 'A', { bg: '#2a6fdb', c: '#fff' }) + tag(X(6.5) - 66, Y(60) - 14, 'B', { bg: '#d9822b', c: '#fff' });
+      return svg(320, 186, b, true);
+    },
+    /* 행성 네 개의 모습 (가)~(라) */
+    planets() {
+      let b = stars(320, 130, 22, 5);
+      const lab = (x, s) => T(x, 120, s, { fs: 12, c: DIM });
+      /* (가) 고리가 뚜렷한 큰 행성 */
+      b += '<ellipse cx="44" cy="62" rx="38" ry="10" fill="none" stroke="#d9c79a" stroke-width="4" opacity=".9"/>' + C(44, 62, 22, '#e3cf9b') + '<path d="M22 62a22 22 0 0 0 44 0" fill="#d6bd85"/>' + '<path d="M8 66a38 10 0 0 0 72 0" fill="none" stroke="#d9c79a" stroke-width="4"/>' + lab(44, '(가)');
+      /* (나) 작은 붉은 행성 */
+      b += C(124, 64, 12, '#c8613d') + C(120, 58, 3, '#a64a2c') + C(129, 69, 2.2, '#a64a2c') + C(124, 53, 2.5, '#f3e8e0', ' opacity=".9"') + lab(124, '(나)');
+      /* (다) 줄무늬가 있는 큰 행성 */
+      b += C(204, 62, 28, '#d8a774');
+      [-16, -7, 3, 13].forEach((dy, i) => { b += '<rect x="176" y="' + (62 + dy) + '" width="56" height="' + (i % 2 ? 4 : 5) + '" fill="' + (i % 2 ? '#b97c4f' : '#c99062') + '" opacity=".85"/>'; });
+      b += C(204, 62, 28, 'none', ' stroke="#0b1426" stroke-width="0"') + '<ellipse cx="214" cy="70" rx="6" ry="3.4" fill="#b5523a"/>';
+      b += '<path d="M176 62a28 28 0 0 0 56 0a28 28 0 0 0 -56 0" fill="none"/>' + lab(204, '(다)');
+      /* (라) 작은 회색 행성 */
+      b += C(282, 66, 9, '#a9a49b') + C(279, 63, 1.8, '#7f7a72') + C(285, 69, 1.4, '#7f7a72') + C(283, 61, 1.2, '#7f7a72') + lab(282, '(라)');
+      return svg(320, 130, b).replace('<rect x="176"', '<clipPath id="jc"><circle cx="204" cy="62" r="28"/></clipPath><g clip-path="url(#jc)"><rect x="176"').replace('<ellipse cx="214" cy="70"', '</g><ellipse cx="214" cy="70"');
+    },
+    /* 태양의 표면과 대기 A~D */
+    sun() {
+      let b = '';
+      b += '<defs><radialGradient id="crn" cx="50%" cy="50%" r="50%"><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+        + '<radialGradient id="ph" cx="45%" cy="45%" r="60%"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e58a2b"/></radialGradient></defs>';
+      b += C(120, 95, 92, 'url(#crn)') + C(120, 95, 58, '#e8433a') + C(120, 95, 55, 'url(#ph)');
+      for (let i = 0; i < 26; i++) { const a = i * 137.5 * D, rr = 12 + (i * 7.3) % 36; b += C(120 + rr * Math.cos(a), 95 + rr * Math.sin(a), 2.2, '#fff1c9', ' opacity=".35"'); }
+      b += '<ellipse cx="100" cy="80" rx="7" ry="5" fill="#5a2a0c"/><ellipse cx="100" cy="80" rx="3.5" ry="2.6" fill="#2a1306"/>';
+      b += Ln(100, 80, 228, 34, '#fff', 1, ' opacity=".7"') + tag(240, 34, 'A');
+      b += Ln(138, 112, 228, 82, '#fff', 1, ' opacity=".7"') + tag(240, 82, 'B');
+      b += Ln(170, 122, 228, 130, '#fff', 1, ' opacity=".7"') + tag(240, 130, 'C');
+      b += Ln(196, 160, 228, 172, '#fff', 1, ' opacity=".7"') + tag(240, 172, 'D');
+      b += T(296, 38, '어두운 점', { fs: 10, c: DIM, a: 'end' }) + T(300, 86, '쌀알 같은 무늬', { fs: 10, c: DIM, a: 'end' }) + T(300, 134, '붉은 테두리', { fs: 10, c: DIM, a: 'end' }) + T(300, 176, '넓게 퍼진 빛', { fs: 10, c: DIM, a: 'end' });
+      return svg(320, 190, b);
+    },
+    /* 쌀알 무늬 단면: 가운데로 올라오고 가장자리로 내려간다 */
+    granule() {
+      let b = '<rect x="20" y="40" width="280" height="110" rx="8" fill="#fde7c4"/>';
+      b += '<rect x="20" y="40" width="280" height="14" fill="#f6c46c"/>' + T(160, 32, '광구(표면)', { fs: 11, c: '#8a5a00' });
+      [0, 1, 2].forEach(i => {
+        const cx = 66 + i * 94;
+        b += '<ellipse cx="' + cx + '" cy="47" rx="30" ry="6" fill="#fff4d6"/>' + Ln(cx + 47, 40, cx + 47, 54, '#a86a1c', 3);
+        b += Ar(cx, 140, cx, 62, '#e0452f', 3) + Ar(cx + 36, 58, cx + 44, 136, '#2a6fdb', 2.2) + Ar(cx - 36, 58, cx - 44, 136, '#2a6fdb', 2.2);
+      });
+      b += tag(66, 98, 'P', { bg: '#0a1317', c: '#fff', r: 9 });
+      b += T(160, 168, '빨간 화살표: 뜨거운 물질 · 파란 화살표: 식은 물질', { fs: 10, c: '#5d6c7b' });
+      return svg(320, 178, b, true);
+    },
+    /* 광구가 가려졌을 때 */
+    eclipsed() {
+      let b = '<defs><radialGradient id="cr2" cx="50%" cy="50%" r="50%"><stop offset=".38" stop-color="#fff" stop-opacity=".8"/><stop offset=".62" stop-color="#e8eefc" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
+      b += C(130, 90, 92, 'url(#cr2)');
+      [20, 75, 160, 215, 290].forEach(a => { const x = 130 + 92 * Math.cos(a * D), y = 90 + 80 * Math.sin(a * D); b += '<path d="M' + f(130 + 40 * Math.cos(a * D)) + ' ' + f(90 + 40 * Math.sin(a * D)) + 'L' + f(x) + ' ' + f(y) + '" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>'; });
+      b += C(130, 90, 37, '#ff4d5e') + C(130, 90, 34.5, '#05070d');
+      b += Ln(160, 68, 232, 50, '#fff', 1, ' opacity=".8"') + tag(244, 50, 'A') + Ln(196, 118, 232, 130, '#fff', 1, ' opacity=".8"') + tag(244, 130, 'B');
+      return svg(320, 180, b);
+    },
+    /* 태양 가장자리의 A(솟아오른 고리)와 B(흑점 옆에서 번쩍) */
+    events() {
+      let b = '<defs><radialGradient id="ph2" cx="30%" cy="70%" r="80%"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e2832b"/></radialGradient></defs>';
+      b += '<path d="M0 180 L0 95 A240 240 0 0 1 250 180 Z" fill="url(#ph2)"/>';
+      b += '<path d="M118 112 C110 60, 170 40, 176 92" fill="none" stroke="#ff6a3d" stroke-width="7" stroke-linecap="round" opacity=".95"/>';
+      b += '<path d="M126 108 C122 72, 160 58, 168 96" fill="none" stroke="#ffb08a" stroke-width="2.5" opacity=".8"/>';
+      b += '<ellipse cx="74" cy="150" rx="8" ry="5" fill="#4a210a"/>' + C(88, 144, 9, '#fffbe6') + C(88, 144, 16, '#fff', ' opacity=".35"');
+      b += tag(150, 26, 'A') + Ln(150, 36, 150, 52, '#fff', 1, ' opacity=".8"') + tag(122, 168, 'B') + Ln(112, 162, 98, 150, '#fff', 1, ' opacity=".8"');
+      return svg(320, 180, b);
+    },
+    /* 흑점 수(13개월 평균, NOAA) */
+    ssn() {
+      const x0 = 40, x1 = 306, y0 = 150, y1 = 18, Y0 = 1985, Y1 = 2027;
+      const X = y => x0 + (y - Y0) / (Y1 - Y0) * (x1 - x0), Y = v => y0 - v / 250 * (y0 - y1);
+      let b = '';
+      [50, 100, 150, 200].forEach(v => { b += Ln(x0, Y(v), x1, Y(v), '#e3e8ef', 1) + T(x0 - 5, Y(v) + 3.5, v, { fs: 9, c: '#8595a4', a: 'end', fw: 600 }); });
+      [1990, 2000, 2010, 2020].forEach(y => { b += Ln(X(y), y0, X(y), y0 + 4, '#8595a4', 1) + T(X(y), y0 + 16, y, { fs: 9.5, c: '#5d6c7b', fw: 600 }); });
+      b += Ln(x0, y0, x1, y0, '#8595a4', 1.2) + Ln(x0, y1, x0, y0, '#8595a4', 1.2);
+      let d = '';
+      SSN_SM.forEach((v, i) => { if (v == null || v < 0) return; d += (d ? 'L' : 'M') + f(X(Y0 + (i + .5) / 12)) + ' ' + f(Y(v)); });
+      b += '<path d="' + d + '" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>';
+      b += T(x0 + 4, 12, '흑점 수', { fs: 10, c: '#5d6c7b', a: 'start' }) + T(x1, 176, '연도', { fs: 10, c: '#5d6c7b', a: 'end' });
+      return svg(320, 182, b, true);
+    },
+    /* 북쪽 하늘: 별이 A에서 B로 45° 움직였다 */
+    north() {
+      let b = stars(320, 190, 30, 17);
+      const cx = 160, cy = 92, r = 64, P = a => [cx + r * Math.cos(a * D), cy - r * Math.sin(a * D)];
+      b += C(cx, cy, r, 'none', ' stroke="' + LINE + '" stroke-dasharray="3 4"');
+      b += C(cx, cy, 4.5, '#fff8d6') + T(cx + 14, cy + 4, '북극성', { fs: 10.5, c: DIM, a: 'start' });
+      const A = P(150), Bp = P(195);
+      b += '<path d="M' + f(cx) + ' ' + f(cy) + 'L' + f(A[0]) + ' ' + f(A[1]) + '" stroke="' + DIM + '" stroke-dasharray="2 3"/>' + '<path d="M' + f(cx) + ' ' + f(cy) + 'L' + f(Bp[0]) + ' ' + f(Bp[1]) + '" stroke="' + DIM + '" stroke-dasharray="2 3"/>';
+      b += '<path d="M' + f(cx + 20 * Math.cos(150 * D)) + ' ' + f(cy - 20 * Math.sin(150 * D)) + 'A20 20 0 0 0 ' + f(cx + 20 * Math.cos(195 * D)) + ' ' + f(cy - 20 * Math.sin(195 * D)) + '" fill="none" stroke="#ffd166" stroke-width="1.6"/>' + T(cx - 34, cy + 4, '45°', { fs: 11, c: '#ffd166' });
+      b += C(A[0], A[1], 4, '#fff') + tag(A[0] - 18, A[1] - 8, 'A', { r: 9 }) + C(Bp[0], Bp[1], 4, '#fff') + tag(Bp[0] - 18, Bp[1] + 8, 'B', { r: 9 });
+      b += arcAr(cx, cy, r + 14, 40, 95, '#7fd1ff', 2) + tag(cx + (r + 26) * Math.cos(70 * D), cy - (r + 26) * Math.sin(70 * D), '㉠', { r: 9.5 });
+      b += arcAr(cx, cy, r + 14, 0, -55, '#ff9ab8', 2) + tag(cx + (r + 26) * Math.cos(-30 * D), cy - (r + 26) * Math.sin(-30 * D) + 4, '㉡', { r: 9.5 });
+      b += Ln(10, 178, 310, 178, '#5b6b8f', 1.5) + T(300, 172, '북쪽 지평선', { fs: 10, c: DIM, a: 'end' });
+      return svg(320, 190, b);
+    },
+    /* 별의 일주 운동 사진 모양. d: 'E' | 'W' | 'S' | 'N' (그림에 방향은 적지 않는다) */
+    trail(d) {
+      let b = stars(320, 170, 26, d.charCodeAt(0));
+      const c = '#9fd0ff';
+      if (d === 'E' || d === 'W') {
+        const up = d === 'E';
+        for (let i = 0; i < 6; i++) {
+          const x = 30 + i * 46, y = 150;
+          const x1 = up ? x : x + 30, y1 = up ? y : 30 + i * 4, x2 = up ? x + 64 : x + 94, y2 = up ? 40 + i * 3 : y;
+          if (up) b += Ar(x1, y1 - 6, x2, y2, c, 2); else b += Ar(x1, y1, x2, y2 - 6, c, 2);
+        }
+      } else if (d === 'S') {
+        for (let i = 0; i < 5; i++) { const y = 54 + i * 20, w = 210 - i * 8; b += '<path d="M' + (160 - w / 2) + ' ' + (y + 34) + 'Q160 ' + (y - 22) + ' ' + (160 + w / 2) + ' ' + (y + 34) + '" fill="none" stroke="' + c + '" stroke-width="2"/>' + head(160 + w / 2, y + 34, Math.atan2(56, w / 2), c); }
+      } else {
+        const cx = 160, cy = 78; b += C(cx, cy, 3.5, '#fff8d6') + tag(cx, cy - 16, 'P', { r: 8.5, fs: 11 });
+        [24, 42, 60, 78].forEach((r, i) => { b += arcAr(cx, cy, r, 200 + i * 25, 285 + i * 25, c, 2); });
+      }
+      b += '<rect x="0" y="152" width="320" height="18" fill="#060a14"/>' + Ln(0, 152, 320, 152, '#5b6b8f', 1.5) + T(306, 166, '지평선', { fs: 10, c: DIM, a: 'end' });
+      return svg(320, 170, b);
+    },
+    /* 지구의 공전 궤도와 네 별자리. 지구 위치 A(왼쪽) B(아래) C(오른쪽) D(위), 시계 반대 방향으로 공전 */
+    zodiac() {
+      let b = stars(320, 250, 24, 29);
+      const cx = 160, cy = 124;
+      b += C(cx, cy, 58, 'none', ' stroke="' + LINE + '" stroke-dasharray="4 5"') + C(cx, cy, 16, SUN, ' opacity=".2"') + C(cx, cy, 11, SUN) + T(cx, cy + 27, '태양', { fs: 10.5, c: DIM });
+      b += arcAr(cx, cy, 70, 200, 245, MOT, 1.8);
+      const E = (x, y, lab, dx, dy) => litToward(x, y, 7, '#7fb0ff', '#1d3566', Math.atan2(cy - y, cx - x) / D) + tag(x + dx, y + dy, lab, { r: 9 });
+      b += E(cx - 58, cy, 'A', -20, 0) + E(cx, cy + 58, 'B', 0, 20) + E(cx + 58, cy, 'C', 20, 0) + E(cx, cy - 58, 'D', 0, -20);
+      const Z = (x, y, s) => '<rect x="' + (x - 34) + '" y="' + (y - 11) + '" width="68" height="22" rx="11" fill="#13203d" stroke="#3a4a6e"/>' + T(x, y + 4, s, { fs: 11, c: '#cfe0ff' });
+      b += Z(cx + 122, cy, '물고기자리') + Z(cx, 14, '쌍둥이자리') + Z(cx - 122, cy, '처녀자리') + Z(cx, 236, '궁수자리');
+      return svg(320, 250, b);
+    },
+    /* 달의 공전 궤도 A~H, 햇빛은 오른쪽에서 */
+    moonOrbit() {
+      let b = stars(320, 230, 22, 41);
+      const cx = 140, cy = 114, r = 78;
+      b += C(cx, cy, r, 'none', ' stroke="' + LINE + '" stroke-dasharray="4 5"') + arcAr(cx, cy, r + 16, 100, 140, MOT, 1.8);
+      b += halfLit(cx, cy, 15, '#7fb0ff', '#1d3566', 1) + T(cx, cy + 32, '지구', { fs: 10.5, c: DIM });
+      'ABCDEFGH'.split('').forEach((L, i) => { const a = i * 45, x = cx + r * Math.cos(a * D), y = cy - r * Math.sin(a * D); b += halfLit(x, y, 8, MOONL, MOOND, 1) + tag(cx + (r + 22) * Math.cos(a * D), cy - (r + 22) * Math.sin(a * D), L, { r: 8.5, fs: 11 }); });
+      [-60, -20, 20, 60].forEach(dy => { b += Ar(312, cy + dy, 268, cy + dy, SUN, 2); });
+      b += T(292, cy - 74, '햇빛', { fs: 11, c: SUN });
+      return svg(320, 230, b);
+    },
+    /* 며칠 간격으로 본 달 (가)(나)(다) */
+    moonSeq() {
+      let b = '';
+      [[90, '(가)'], [180, '(나)'], [270, '(다)']].forEach((q, i) => { b += '<g transform="translate(' + (34 + i * 96) + ' 12)">' + moon(q[0], 60).replace('<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">', '').replace('</svg>', '') + '</g>' + T(64 + i * 96, 92, q[1], { fs: 12, c: DIM }); });
+      return svg(320, 104, b);
+    },
+    /* 일식: 태양 – 달 – 지구, 지구 표면의 ㉠㉡㉢ */
+    solar() {
+      let b = stars(320, 200, 18, 53);
+      b += C(-30, 100, 80, SUN, ' opacity=".25"') + C(-30, 100, 66, SUN) + T(14, 190, '태양', { fs: 10.5, c: DIM });
+      const mx = 150, my = 100, mr = 9, ex = 270, ey = 100, er = 42;
+      b += '<path d="M' + mx + ' ' + (my - mr) + 'L' + (ex - er + 2) + ' ' + (ey - 30) + 'L' + (ex - er + 2) + ' ' + (ey + 30) + 'L' + mx + ' ' + (my + mr) + 'Z" fill="#8a97b5" opacity=".28"/>';
+      b += '<path d="M' + mx + ' ' + (my - mr) + 'L' + (ex - er + 1) + ' ' + ey + 'L' + mx + ' ' + (my + mr) + 'Z" fill="#05070d" opacity=".85"/>';
+      b += halfLit(ex, ey, er, '#3f7fe0', '#14284f', -1) + T(ex + 6, ey + er + 18, '지구', { fs: 10.5, c: DIM });
+      b += C(mx, my, mr, MOOND, ' stroke="#8a93ad" stroke-width="1"') + T(mx, my - 16, '달', { fs: 10.5, c: DIM });
+      const S = (deg, lab, dx, dy) => { const x = ex + er * Math.cos(deg * D), y = ey - er * Math.sin(deg * D); return C(x, y, 3.2, '#ffd166') + tag(x + dx, y + dy, lab, { r: 9 }); };
+      b += S(180, '㉠', -20, 0) + S(150, '㉡', -18, -12) + S(104, '㉢', -4, -20);
+      return svg(320, 200, b);
+    },
+    /* 월식: 태양 – 지구 – 그림자, 달의 위치 ㉠㉡㉢ */
+    lunar() {
+      let b = stars(320, 200, 18, 61);
+      b += C(-30, 100, 76, SUN, ' opacity=".25"') + C(-30, 100, 62, SUN) + T(14, 190, '태양', { fs: 10.5, c: DIM });
+      const ex = 120, ey = 100, er = 30;
+      b += '<path d="M' + ex + ' ' + (ey - er) + 'L318 ' + (ey - 8) + 'L318 ' + (ey + 8) + 'L' + ex + ' ' + (ey + er) + 'Z" fill="#05070d" opacity=".9"/>';
+      b += halfLit(ex, ey, er, '#3f7fe0', '#14284f', -1) + T(ex, ey + er + 18, '지구', { fs: 10.5, c: DIM });
+      b += Ln(232, 24, 232, 176, LINE, 1.2, ' stroke-dasharray="4 4"') + T(246, 186, '달이 지나는 길', { fs: 9.5, c: DIM });
+      const M = (y, lab) => C(232, y, 9, '#c9c3b3') + tag(256, y, lab, { r: 9 });
+      b += M(44, '㉢') + M(82, '㉠') + C(232, 106, 9, '#c9c3b3') + tag(208, 106, '㉡', { r: 9 });
+      return svg(320, 200, b);
+    }
+  };
+})();
+
+/* ═══════════════════════ 탭 · 문제 진도 · 시작 ═══════════════════════ */
 const PARTS = {
   p1: [['bodies', '천체 여섯 가지'], ['planets', '지구형 행성 VS 목성형 행성']],
   p2: [['surface', '표면과 대기'], ['activity', '태양 활동']],
@@ -3495,7 +3811,7 @@ function fitChrome() {
   if (GL_OK && E.renderer) E.resize();
   const L = E.labs.activity; if (L && L.built && L.drawChart) L.drawChart();
 }
-function applyTeacher() { document.body.classList.toggle('teacher', !!S.teacher); $('#btnTeacher').classList.toggle('on', !!S.teacher); }
+
 function applySnd() { $('#btnSnd').textContent = S.snd ? '소리 켬' : '소리 끔'; }
 
 function boot() {
@@ -3506,14 +3822,16 @@ function boot() {
   }
   Pop.init(); Tour.init();
   delete S.cz; delete S.lv;                       /* 예전 판의 빈칸 기록은 더 쓰지 않는다 */
-  initCQ(); initOX(); initFAQ(); applyFz(); applyTeacher(); applySnd(); progress();
+  initCQ(); initOX(); initFAQ(); applyFz(); applySnd(); progress();
   $('#btnGoal').addEventListener('click', () => { const rev = $('.rev.on'); if (rev) { Tour.stop(); showGoal(rev.dataset.lab); } });
   $$('#tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-  $('#btnTeacher').addEventListener('click', () => { S.teacher = !S.teacher; save(); applyTeacher(); });
+
   $('#btnSnd').addEventListener('click', () => { S.snd = !S.snd; save(); applySnd(); if (S.snd) A.blip(); });
   $('#btnFz').addEventListener('click', () => { S.fz = (S.fz + 1) % 3; save(); applyFz(); });
   $('#btnReset').addEventListener('click', () => { const rev = $('.rev.on'); if (!rev) return; resetLab(rev); save(); progress(); });
   $('#btnResetAll').addEventListener('click', () => { $$('.rev').forEach(resetLab); S.cq = {}; S.ox = {}; S.box = {}; save(); progress(); $('#panel').scrollTop = 0; });
+  /* 시점 초기화: 지금 장면의 처음 시점으로 카메라만 되돌린다(장면·시간은 그대로) */
+  $('#btnHome').addEventListener('click', () => { const L = E.active; if (L && L.built && L.resetView) { L._fly = null; L.follow = L.key === 'phase' ? L.follow : null; L.resetView(); } });
   $('#btnFs').addEventListener('click', () => { const el = $('#stagecol'); if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); });
   document.addEventListener('fullscreenchange', () => { setTimeout(fitChrome, 60); setTimeout(fitChrome, 350); });
   addEventListener('resize', fitChrome);
