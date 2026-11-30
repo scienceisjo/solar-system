@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>태양계 3D 복습 실험실 · VII. 태양계 · 중1 과학</title>
-<meta name="description" content="중1 과학 VII. 태양계 — 교과서 그림을 3D로 돌려 보며 본문을 복습하는 실험실">
+<meta name="description" content="중1 과학 VII. 태양계 — 교과서 그림을 3D로 돌려 보며 개념 확인 문제와 OX로 복습하는 실험실">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -231,21 +231,6 @@ main{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(350px,1fr);heigh
 .go{flex:none;font-size:13px;font-weight:700;color:var(--primary-deep);background:rgba(0,100,224,.07);border:1px solid rgba(0,100,224,.35);border-radius:100px;padding:5px 12px;white-space:nowrap}
 .go:hover{background:var(--primary);color:#fff}
 .gos{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
-.cloze-line{font-size:16px;line-height:2.05;color:var(--ink2);margin-top:2px}
-.cloze{display:inline-block;min-width:54px;text-align:center;padding:0 12px;margin:0 2px;border-radius:100px;background:var(--soft);border:1px dashed var(--stone);color:transparent;cursor:pointer;font-weight:800;transition:.15s;user-select:none;line-height:1.55}
-.cloze::after{content:"?";font-size:12px;color:var(--steel);font-weight:800}
-.cloze:hover{background:#fff;border-color:var(--ink)}
-.cloze.revealed{border:1px solid;cursor:default;animation:clozePop .42s;background:#fff}
-.cloze.revealed::after{content:none}
-.cloze.revealed[data-c=c1]{color:#b8661a}.cloze.revealed[data-c=c2]{color:var(--c2)}.cloze.revealed[data-c=c3]{color:var(--c3)}
-.cloze.revealed[data-c=c4]{color:#24775a}.cloze.revealed[data-c=c5]{color:var(--c5)}.cloze.revealed[data-c=c6]{color:var(--c6)}
-@keyframes clozePop{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
-.cloze.off{display:inline;min-width:0;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font-weight:inherit;cursor:auto;user-select:text;animation:none}
-.cloze.off::after{content:none}
-.chip.lvs{gap:3px;padding:3px 4px 3px 12px}
-.chip.lvs button{font-size:13px;font-weight:800;min-width:30px;padding:3px 8px;border-radius:100px;border:0;background:transparent;color:var(--steel)}
-.chip.lvs button:hover{background:var(--soft)}
-.chip.lvs button.on{background:var(--ink);color:#fff}
 .card.faq h3{margin-bottom:2px}
 details.fq{border-top:1px solid var(--hair-soft)}
 details.fq:first-of-type{border-top:0}
@@ -255,8 +240,6 @@ details.fq>summary::before{content:"Q";flex:none;font-family:var(--num);font-wei
 details.fq>p{display:flex;gap:8px;font-size:14.5px;line-height:1.65;color:var(--ink2);padding:0 0 11px}
 details.fq>p::before{content:"A";flex:none;font-family:var(--num);font-weight:700;color:var(--c5)}
 .seg button{white-space:normal;line-height:1.25}
-.cloze-done{display:none;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--ok)}
-.cloze-set.alldone .cloze-done{display:flex}
 .tip{font-size:13px;color:var(--steel);margin-top:10px}
 .t1{color:#b8661a}.t2{color:var(--c2)}.t3{color:var(--c3)}.t4{color:#24775a}.t5{color:var(--c5)}.t6{color:var(--c6)}
 b.k{color:var(--ink);font-weight:800}
@@ -297,6 +280,23 @@ details.more .in .gos{margin-top:8px}
 .flow .q[data-ans]::after{content:attr(data-ans);position:absolute;right:8px;top:-9px;font-size:11.5px;font-weight:800;line-height:1.6;padding:0 8px;border-radius:100px;background:var(--primary);color:#fff}
 .flow .q[data-ans="아니요"]::after{background:var(--c5)}
 
+/* 개념 확인 문제 */
+.cqs{margin-top:4px}
+.cqi{padding:10px 0 11px;border-top:1px solid var(--hair-soft)}
+.cqi:first-child{border-top:0;padding-top:4px}
+.cqq{font-size:16px;font-weight:700;line-height:1.5;color:var(--ink)}
+.cqq::before{content:"Q. ";font-family:var(--num);font-weight:700;color:var(--primary)}
+.cqc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cqb{font-size:14.5px;font-weight:700;line-height:1.35;text-align:left;color:var(--ink2);background:#fff;border:1.5px solid var(--hair);border-radius:12px;padding:7px 13px;transition:.12s}
+.cqb:hover{background:var(--soft);border-color:var(--ink)}
+.cqi.done .cqb{cursor:default;opacity:.42}
+.cqi.done .cqb:hover{background:#fff;border-color:var(--hair)}
+.cqi.done .cqb.right{opacity:1;background:rgba(49,162,76,.1);border-color:var(--ok);color:#1f7a37}
+.cqi.done .cqb.wrong{opacity:1;background:rgba(228,30,63,.07);border-color:var(--crit);color:var(--crit);text-decoration:line-through}
+.cqe{margin-top:8px;font-size:14px;line-height:1.6;color:var(--ink2);background:var(--soft);border-radius:10px;padding:7px 11px}
+.cqe b{margin-right:6px}
+.cqi.ok .cqe b{color:#1f7a37}
+.cqi.bad .cqe b{color:var(--crit)}
 /* 교과서마다 표현이 다른 곳 */
 .note.diff{border-left-color:var(--c4);background:#f1f8f5}
 .note.diff b{color:#1d6b55}
@@ -380,7 +380,6 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 @media print{
  main{display:block;height:auto}.stagecol{display:none}.panel{overflow:visible;border:0}
  .rev{display:block!important;break-inside:avoid;margin-bottom:18px}
- .cloze{color:#111!important;border-style:solid}.cloze::after{content:none}
  .note.class{display:flex!important}nav.tabs,.top .chip,.go,.seg{display:none!important}
 }
 
@@ -389,7 +388,7 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 <script type="application/json" id="click-science">
 {"id":"solar-3dlab", "subject":"earth", "unit":"태양계", "grade":"중1", "tags":["sim","3d"],
  "title":"태양계 3D 복습 실험실",
- "desc":"태양계 천체, 태양의 표면과 활동, 지구의 자전과 공전, 달의 위상, 일식과 월식을 교과서 그림 순서대로 3D로 돌려 보며 본문을 빈칸으로 복습합니다.",
+ "desc":"태양계 천체, 태양의 표면과 활동, 지구의 자전과 공전, 달의 위상, 일식과 월식을 교과서 그림 순서대로 3D로 돌려 보며 개념 확인 문제와 OX로 복습합니다.",
  "shot":"?thumb=1", "added":"2026-11-26"}
 </script>
 </head>
@@ -399,9 +398,8 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
   <div class="top">
     <h1>태양계 3D 복습 실험실<small>VII. 태양계 · 교과서 228~247쪽</small></h1>
     <span class="sp"></span>
-    <span class="chip" id="prog" title="이 차시에서 연 빈칸 / 전체 빈칸">빈칸 <span class="n" id="progN">0/0</span></span>
-    <button class="chip" id="btnReset" type="button" title="이 차시의 빈칸을 다시 가립니다">빈칸 다시 가리기</button>
-    <span class="chip lvs" id="lvBox" title="빈칸을 얼마나 많이 낼지 고릅니다">빈칸 수<button type="button" data-lv="3">상</button><button type="button" data-lv="2">중</button><button type="button" data-lv="1">하</button></span>
+    <span class="chip" id="prog" title="이 차시에서 푼 문제 / 전체 문제(개념 확인 + OX)">푼 문제 <span class="n" id="progN">0/0</span></span>
+    <button class="chip" id="btnReset" type="button" title="이 차시의 개념 확인 문제와 OX를 처음 상태로 되돌립니다">다시 풀기</button>
     <button class="chip" id="btnGoal" type="button" title="이 실험실의 학습 목표를 다시 봅니다">학습 목표</button>
     <button class="chip" id="btnFz" type="button" title="글자 크기 바꾸기">글자 <span class="n" id="fzN">100%</span></button>
     <button class="chip" id="btnSnd" type="button">소리 켬</button>
@@ -563,7 +561,7 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
   </div>
 </div>
 
-<!-- ═════════════════════ 오른쪽: 교과서 본문 복습 ═════════════════════ -->
+<!-- ═════════════════════ 오른쪽: 개념 확인 문제와 OX ═════════════════════ -->
 <aside class="panel" id="panel"><div class="panel-in">
 
   <div class="seg" id="seg" hidden></div>
@@ -573,27 +571,15 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <h2>태양계에는 어떤 천체가 있을까</h2>
     <p class="where">교과서 <b>228~231쪽</b> · <b>그림 7-1</b> 태양계를 구성하는 천체의 특징</p>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">1</span>태양과 행성, 위성<span class="sp"></span><button class="go" data-view="tour" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">태양계는 태양, <span class="cloze" data-ans="행성" data-c="c4" data-i="1">　</span>, 왜소 행성, 소행성, <span class="cloze" data-ans="위성" data-c="c4" data-i="2">　</span>, 혜성과 같이 다양한 천체로 이루어져 있다.</p>
-      <p class="cloze-line">태양계의 중심에는 스스로 <span class="cloze" data-ans="빛" data-c="c1" data-i="3">　</span>을 내는 천체인 <span class="cloze" data-ans="태양" data-c="c1" data-i="4">　</span>이 있다.</p>
-      <p class="cloze-line">행성은 <span class="cloze" data-ans="태양" data-c="c1" data-i="5">　</span>을 중심으로 공전하고 모양이 <span class="cloze" data-ans="둥글다" data-c="c4" data-i="6">　</span>. 태양계 행성은 수성, 금성, 지구, 화성, 목성, 토성, 천왕성, <span class="cloze" data-ans="해왕성" data-c="c4" data-i="7">　</span>이다.</p>
-      <p class="cloze-line">위성은 <span class="cloze" data-ans="행성" data-c="c4" data-i="8">　</span>을 중심으로 공전한다. 달은 <span class="cloze" data-ans="지구" data-c="c2" data-i="9">　</span>의 위성이다.</p>
-      <p class="cloze-line xl">태양과 태양 둘레를 도는 천체들, 그리고 이들이 차지하는 <span class="cloze" data-ans="공간" data-c="c4" data-i="10">　</span>을 통틀어 <span class="cloze" data-ans="태양계" data-c="c1" data-i="11">　</span>라고 한다.</p>
-      <p class="cloze-line xl">태양은 태양계에서 <span class="cloze" data-ans="유일하게" data-c="c1" data-i="12">　</span> 스스로 빛을 내며, 주로 <span class="cloze" data-ans="수소" data-c="c1" data-i="13">　</span>와 <span class="cloze" data-ans="헬륨" data-c="c1" data-i="14">　</span>으로 이루어져 있다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="bodies" data-sec="0"></div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">2</span>소행성, 왜소 행성, 혜성<span class="sp"></span></h3>
       <div class="gos"><button class="go" data-view="belt" type="button">소행성 띠</button><button class="go" data-view="pluto" type="button">명왕성</button><button class="go" data-view="comet" type="button">혜성</button></div>
-      <p class="cloze-line">소행성은 태양을 중심으로 공전하고 모양이 <span class="cloze" data-ans="불규칙" data-c="c4" data-i="15">　</span>하며, 주로 <span class="cloze" data-ans="화성" data-c="c4" data-i="16">　</span>과 <span class="cloze" data-ans="목성" data-c="c4" data-i="17">　</span> 사이에서 띠를 이루어 분포한다.</p>
-      <p class="cloze-line">왜소 행성은 태양을 중심으로 공전하고 모양이 <span class="cloze" data-ans="둥글다" data-c="c4" data-i="18">　</span>. 그러나 궤도 주변의 다른 천체들에게 <span class="cloze" data-ans="지배적인 역할" data-c="c5" data-i="19">　</span>을 하지 못하고, 다른 행성의 <span class="cloze" data-ans="위성" data-c="c4" data-i="20">　</span>이 아니다.</p>
-      <p class="cloze-line">혜성은 <span class="cloze" data-ans="얼음" data-c="c4" data-i="21">　</span>과 먼지로 이루어져 있고, 태양과 가까워질 때는 <span class="cloze" data-ans="꼬리" data-c="c4" data-i="22">　</span>가 생긴다.</p>
-      <p class="cloze-line xl">왜소 행성은 태양 둘레를 돌고 모양이 둥글지만, 행성에 비해 <span class="cloze" data-ans="질량" data-c="c4" data-i="23">　</span>과 <span class="cloze" data-ans="크기" data-c="c4" data-i="24">　</span>가 작다.</p>
-      <p class="cloze-line xl">소행성은 모양이 불규칙하고 크기가 <span class="cloze" data-ans="다양" data-c="c4" data-i="25">　</span>하다.</p>
-      <p class="cloze-line xl">혜성은 대부분 태양 둘레를 <span class="cloze" data-ans="타원" data-c="c5" data-i="26">　</span> 궤도로 돌고, 꼬리는 태양의 <span class="cloze" data-ans="반대쪽" data-c="c5" data-i="27">　</span>으로 생긴다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="bodies" data-sec="1"></div>
     </div>
 
     <div class="card">
@@ -634,9 +620,9 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <h2>지구형 행성 VS 목성형 행성</h2>
     <p class="where">교과서 <b>230쪽</b> · 태양계 행성 구분하기 자료</p>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">1</span>무엇으로 나눌까<span class="sp"></span><button class="go" data-view="row" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">태양계 행성은 <span class="cloze" data-ans="질량" data-c="c4" data-i="28">　</span>, <span class="cloze" data-ans="반지름" data-c="c4" data-i="29">　</span>과 같은 특징에 따라 지구형 행성과 목성형 행성으로 구분할 수 있다.</p>
+      <div class="cqs" data-lab="planets" data-sec="0"></div>
       <table class="dt" id="plTable">
         <thead><tr><th>행성</th><th data-k="mass">질량</th><th data-k="rad">반지름</th><th data-k="moon">위성 수(개)</th><th data-k="ring">고리</th></tr></thead>
         <tbody>
@@ -651,35 +637,22 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
         </tbody>
       </table>
       <p class="src">질량과 반지름은 지구를 1로 했을 때의 값 · 교과서 230쪽 자료(미국항공우주국, 2023)</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">2</span>지구형 행성<span class="sp"></span><button class="go" data-view="small" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">지구형 행성은 질량과 반지름이 비교적 <span class="cloze" data-ans="작다" data-c="c4" data-i="30">　</span>. <span class="cloze" data-ans="암석" data-c="c4" data-i="31">　</span>으로 이루어져 표면이 <span class="cloze" data-ans="단단" data-c="c4" data-i="32">　</span>하고, 고리가 <span class="cloze" data-ans="없으며" data-c="c4" data-i="33">　</span>, 위성 수가 <span class="cloze" data-ans="적다" data-c="c4" data-i="34">　</span>.</p>
-      <p class="cloze-line"><span class="cloze" data-ans="수성" data-c="c4" data-i="35">　</span>, 금성, 지구, <span class="cloze" data-ans="화성" data-c="c4" data-i="36">　</span>은 지구형 행성에 속한다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="planets" data-sec="1"></div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">3</span>목성형 행성<span class="sp"></span><button class="go" data-view="split" type="button">지구형 VS 목성형으로 나누기</button></h3>
-      <p class="cloze-line">목성형 행성은 질량과 반지름이 비교적 <span class="cloze" data-ans="크다" data-c="c4" data-i="37">　</span>. <span class="cloze" data-ans="기체" data-c="c4" data-i="38">　</span>로 이루어져 단단한 표면이 <span class="cloze" data-ans="없고" data-c="c4" data-i="39">　</span>, 고리가 <span class="cloze" data-ans="있으며" data-c="c4" data-i="40">　</span>, 위성 수가 <span class="cloze" data-ans="많다" data-c="c4" data-i="41">　</span>.</p>
-      <p class="cloze-line">목성, <span class="cloze" data-ans="토성" data-c="c4" data-i="42">　</span>, 천왕성, <span class="cloze" data-ans="해왕성" data-c="c4" data-i="43">　</span>은 목성형 행성에 속한다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="planets" data-sec="2"></div>
     </div>
 
-    <div class="card cloze-set xl">
+    <div class="card cq-card">
       <h3><span class="no">4</span>행성마다 다른 점<span class="sp"></span></h3>
-      <p class="cloze-line"><b class="k">수성</b> 대기가 거의 없어서 낮과 밤의 <span class="cloze" data-ans="온도 차" data-c="c5" data-i="44">　</span>가 아주 크다. 표면에는 <span class="cloze" data-ans="운석 구덩이" data-c="c4" data-i="45">　</span>가 많다.</p>
-      <p class="cloze-line"><b class="k">금성</b> <span class="cloze" data-ans="이산화 탄소" data-c="c4" data-i="46">　</span>로 된 두꺼운 대기에 싸여 있어 표면 온도가 매우 <span class="cloze" data-ans="높다" data-c="c1" data-i="47">　</span>.</p>
-      <p class="cloze-line"><b class="k">지구</b> 표면에 액체 상태의 <span class="cloze" data-ans="물" data-c="c2" data-i="48">　</span>이 있고 <span class="cloze" data-ans="생명체" data-c="c2" data-i="49">　</span>가 사는 하나뿐인 행성이다.</p>
-      <p class="cloze-line"><b class="k">화성</b> 표면이 <span class="cloze" data-ans="붉게" data-c="c5" data-i="50">　</span> 보이고 물이 흐른 자국이 남아 있다. 극지방에는 흰색의 <span class="cloze" data-ans="극관" data-c="c4" data-i="51">　</span>이 있다.</p>
-      <p class="cloze-line"><b class="k">목성</b> 적도와 나란한 <span class="cloze" data-ans="줄무늬" data-c="c4" data-i="52">　</span>가 있고, 대기의 소용돌이인 <span class="cloze" data-ans="대적점" data-c="c5" data-i="53">　</span>이 보인다.</p>
-      <p class="cloze-line"><b class="k">토성</b> 뚜렷한 <span class="cloze" data-ans="고리" data-c="c4" data-i="54">　</span>가 있고 위성이 많다.</p>
-      <p class="cloze-line"><b class="k">천왕성</b> 청록색으로 보이고, <span class="cloze" data-ans="자전축" data-c="c5" data-i="55">　</span>이 공전 궤도면과 거의 나란하다.</p>
-      <p class="cloze-line"><b class="k">해왕성</b> 대기의 소용돌이인 <span class="cloze" data-ans="대흑점" data-c="c5" data-i="56">　</span>이 있다.</p>
+      <div class="cqs" data-lab="planets" data-sec="3"></div>
       <p class="tip">목성과 토성은 주로 수소와 헬륨으로 이루어져 있고, 목성·천왕성·해왕성에는 희미한 고리가 있어요.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
     </div>
 
     <div class="card ox" data-ox="planets"></div>
@@ -702,34 +675,21 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <h2>태양의 표면과 대기</h2>
     <p class="where">교과서 <b>233쪽</b> · <b>그림 7-2</b> 태양의 광구와 대기</p>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">1</span>광구<span class="sp"></span><button class="go" data-view="whole" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">스스로 빛을 내는 천체의 표면을 <span class="cloze" data-ans="광구" data-c="c1" data-i="57">　</span>라고 한다. 태양의 광구는 평균 온도가 약 <span class="cloze" data-ans="6000 ℃" data-c="c1" data-i="58">　</span>이다.</p>
-      <p class="cloze-line xl">우리 눈에 보이는 태양의 둥근 <span class="cloze" data-ans="표면" data-c="c1" data-i="59">　</span>을 광구라고 한다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="surface" data-sec="0"></div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">2</span>흑점과 쌀알 무늬<span class="sp"></span></h3>
       <div class="gos"><button class="go" data-view="spot" type="button">흑점 가까이</button><button class="go" data-view="gran" type="button">쌀알 무늬 가까이</button></div>
-      <p class="cloze-line">광구에는 <span class="cloze" data-ans="흑점" data-c="c6" data-i="60">　</span>과 <span class="cloze" data-ans="쌀알 무늬" data-c="c1" data-i="61">　</span>가 나타난다.</p>
-      <p class="cloze-line">흑점은 광구에 나타나는 불규칙한 모양의 <span class="cloze" data-ans="어두운" data-c="c6" data-i="62">　</span> 부분으로, 주변보다 온도가 <span class="cloze" data-ans="낮아" data-c="c6" data-i="63">　</span> 어둡게 보인다.</p>
-      <p class="cloze-line">쌀알 무늬는 광구에 나타나는 <span class="cloze" data-ans="쌀알" data-c="c1" data-i="64">　</span> 모양의 무늬이다.</p>
-      <p class="cloze-line xl">쌀알 무늬는 광구 <span class="cloze" data-ans="아래" data-c="c1" data-i="65">　</span>에서 일어나는 <span class="cloze" data-ans="대류" data-c="c5" data-i="66">　</span> 때문에 생긴다. 지름은 약 1000 km이고 5분쯤 지나면 사라진다.</p>
-      <p class="cloze-line xl">태양 표면의 온도는 약 6000 ℃, 흑점의 온도는 약 <span class="cloze" data-ans="4000 ℃" data-c="c6" data-i="67">　</span>이다. 흑점의 수명과 크기, 모양은 여러 가지이다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="surface" data-sec="1"></div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">3</span>태양의 대기<span class="sp"></span></h3>
       <div class="gos"><button class="go" data-view="occ" type="button">광구 가리기</button><button class="go" data-view="chromo" type="button">채층</button><button class="go" data-view="corona" type="button">코로나</button></div>
-      <p class="cloze-line">태양의 대기는 <span class="cloze" data-ans="채층" data-c="c5" data-i="68">　</span>과 <span class="cloze" data-ans="코로나" data-c="c1" data-i="69">　</span>로 구분된다.</p>
-      <p class="cloze-line">채층은 광구 바로 위를 <span class="cloze" data-ans="얇게" data-c="c5" data-i="70">　</span> 둘러싼 부분이며 <span class="cloze" data-ans="붉은색" data-c="c5" data-i="71">　</span>을 띤다.</p>
-      <p class="cloze-line">코로나는 채층 위로 <span class="cloze" data-ans="넓게" data-c="c1" data-i="72">　</span> 뻗어 있는 부분이며 <span class="cloze" data-ans="진주색" data-c="c1" data-i="73">　</span>을 띤다.</p>
-      <p class="cloze-line">평소에는 광구가 밝아서 대기를 보기 어렵지만, 광구가 <span class="cloze" data-ans="가려지면" data-c="c6" data-i="74">　</span> 대기를 볼 수 있다.</p>
-      <p class="cloze-line xl">코로나는 채층 위로 멀리 뻗어 있는 <span class="cloze" data-ans="백색" data-c="c1" data-i="75">　</span>의 대기층이다.</p>
-      <p class="cloze-line xl">태양의 대기는 광구보다 <span class="cloze" data-ans="어두워서" data-c="c6" data-i="76">　</span> 평소에는 볼 수 없고, <span class="cloze" data-ans="달" data-c="c3" data-i="77">　</span>이 광구를 완전히 가릴 때 볼 수 있다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="surface" data-sec="2"></div>
     </div>
 
     <details class="memo"><summary>암기 꿀팁 <b>광흑쌀 · 채코홍플</b></summary><div class="in">
@@ -760,15 +720,10 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <h2>태양이 활발해지면</h2>
     <p class="where">교과서 <b>234~235쪽</b> · <b>그림 7-3</b> 홍염과 플레어 · <b>그림 7-4</b> 태양 활동이 지구에 미치는 영향</p>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">1</span>홍염과 플레어<span class="sp"></span></h3>
       <div class="gos"><button class="go" data-view="prom" type="button">홍염 보기</button><button class="go" data-view="flare" type="button">플레어 터뜨리기</button></div>
-      <p class="cloze-line">태양의 대기에서는 <span class="cloze" data-ans="홍염" data-c="c5" data-i="78">　</span>과 <span class="cloze" data-ans="플레어" data-c="c1" data-i="79">　</span>가 나타나기도 한다.</p>
-      <p class="cloze-line">홍염은 <span class="cloze" data-ans="광구" data-c="c1" data-i="80">　</span>에서 <span class="cloze" data-ans="코로나" data-c="c1" data-i="81">　</span>까지 물질이 솟아오르는 현상으로, 불꽃이나 고리 등 다양한 모양으로 나타난다.</p>
-      <p class="cloze-line">플레어는 <span class="cloze" data-ans="흑점" data-c="c6" data-i="82">　</span> 부근에서 강력한 <span class="cloze" data-ans="폭발" data-c="c1" data-i="83">　</span>이 일어나는 현상으로, 플레어가 나타나면 <span class="cloze" data-ans="채층" data-c="c5" data-i="84">　</span>의 일부가 매우 밝아진다.</p>
-      <p class="cloze-line xl">홍염은 광구나 <span class="cloze" data-ans="채층" data-c="c5" data-i="85">　</span>의 물질이 불꽃처럼 코로나까지 뻗어 나가는 현상이다.</p>
-      <p class="cloze-line xl">플레어가 일어나면 많은 <span class="cloze" data-ans="물질" data-c="c1" data-i="86">　</span>과 <span class="cloze" data-ans="에너지" data-c="c1" data-i="87">　</span>가 우주 공간으로 나간다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="activity" data-sec="0"></div>
     </div>
 
     <details class="memo"><summary>암기 꿀팁 <b>광흑쌀 · 채코홍플</b></summary><div class="in">
@@ -777,30 +732,18 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
       <p class="mn-s">앞의 세 글자는 표면, 뒤의 네 글자는 대기 쪽이에요. 광구와 채층, 코로나는 「표면과 대기」에서 볼 수 있어요.</p>
     </div></details>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">2</span>흑점 수와 태양 활동<span class="sp"></span><button class="go" data-view="sun" type="button">태양 보기</button></h3>
-      <p class="cloze-line">광구에서는 흑점이 생겨나기도 하고 사라지기도 하면서 그 <span class="cloze" data-ans="개수" data-c="c6" data-i="88">　</span>가 달라진다.</p>
-      <p class="cloze-line">흑점 수는 약 <span class="cloze" data-ans="11년" data-c="c6" data-i="89">　</span>을 주기로 많아졌다 적어지는데, 태양의 활동이 <span class="cloze" data-ans="활발할수록" data-c="c1" data-i="90">　</span> 많아진다.</p>
-      <p class="cloze-line">태양의 활동이 활발해지면 <span class="cloze" data-ans="코로나" data-c="c1" data-i="91">　</span>가 커지고, 홍염과 플레어가 <span class="cloze" data-ans="자주" data-c="c1" data-i="92">　</span> 나타난다.</p>
+      <div class="cqs" data-lab="activity" data-sec="1"></div>
       <div class="chartbox"><canvas id="ssnChart" width="600" height="210" aria-label="흑점 수 변화 그래프"></canvas></div>
       <div class="maxes" id="ssnMax"></div>
       <p class="src">흑점 수는 달마다 센 값을 13개월 평균한 것 · 자료: 미국해양대기청(NOAA) 우주기상예측센터, 2026년 11월 확인. 그래프를 끌면 그해의 태양으로 바뀌어요.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">3</span>태양풍과 지구<span class="sp"></span><button class="go" data-view="wind" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">태양에서는 <span class="cloze" data-ans="전기적 성질" data-c="c1" data-i="93">　</span>을 띤 입자들이 우주로 방출되는데, 이를 <span class="cloze" data-ans="태양풍" data-c="c1" data-i="94">　</span>이라고 한다.</p>
-      <p class="cloze-line">태양 활동이 활발할 때 태양풍은 더욱 <span class="cloze" data-ans="강해지며" data-c="c1" data-i="95">　</span>, 이때 지구는 영향을 받는다.</p>
-      <p class="cloze-line"><span class="cloze" data-ans="인공위성" data-c="c2" data-i="96">　</span>의 센서가 고장 나 기능을 못할 수 있고, <span class="cloze" data-ans="전력 시스템" data-c="c2" data-i="97">　</span> 오류로 전기가 끊기거나 화재가 날 수 있다.</p>
-      <p class="cloze-line">전파 신호가 방해를 받아 <span class="cloze" data-ans="무선 전파 통신" data-c="c2" data-i="98">　</span> 장애가 발생할 수 있고, <span class="cloze" data-ans="위성 위치 확인 시스템" data-c="c2" data-i="99">　</span>(GPS) 오류로 정확한 위치 정보를 확인하기 어려울 수 있다.</p>
-      <p class="cloze-line"><span class="cloze" data-ans="오로라" data-c="c5" data-i="100">　</span>가 더 자주 발생하고, 다른 때보다 선명하고 넓게 관측된다.</p>
-      <p class="cloze-line">오늘날에는 태양 활동을 지속적으로 <span class="cloze" data-ans="관측" data-c="c1" data-i="101">　</span>하고 <span class="cloze" data-ans="예보" data-c="c1" data-i="102">　</span>하여 태양 활동으로 생길 수 있는 영향에 대비하고 있다.</p>
-      <p class="cloze-line xl">태양에서 나오는 <span class="cloze" data-ans="입자" data-c="c1" data-i="103">　</span>의 흐름을 태양풍이라고 한다.</p>
-      <p class="cloze-line xl">오로라는 태양풍이 <span class="cloze" data-ans="공기 입자" data-c="c2" data-i="104">　</span>와 부딪쳐 빛을 내는 현상이다.</p>
-      <p class="cloze-line xl">북극 지방 하늘을 지나는 비행기의 승객이나 우주인이 <span class="cloze" data-ans="태양 방사선" data-c="c1" data-i="105">　</span>에 노출될 수 있고, 대규모 <span class="cloze" data-ans="정전" data-c="c2" data-i="106">　</span>이 일어날 수도 있다.</p>
+      <div class="cqs" data-lab="activity" data-sec="2"></div>
       <p class="tip"><b class="k">오로라</b>는 태양에서 방출된 전기적 성질을 띤 입자가 지구 대기에 부딪쳐 빛을 내는 현상이에요.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
     </div>
 
     <div class="note diff"><div><b>교과서마다 표현이 조금 달라요</b> 태양풍을 「전기적 성질을 띤 입자들」이라고도 하고 「입자의 흐름」이라고도 해요.</div></div>
@@ -825,34 +768,22 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <h2>별이 도는 걸까, 내가 도는 걸까</h2>
     <p class="where">교과서 <b>238~239쪽</b> · <b>그림 7-5</b> 지구의 자전과 천체의 일주 운동 · <b>그림 7-6</b> 우리나라에서 관측한 천체의 일주 운동</p>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">1</span>천구<span class="sp"></span><button class="go" data-view="space" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">지구에서 밤하늘을 보면 별들은 거대한 구의 안쪽에 붙어 있는 것처럼 보인다. 이러한 가상의 구를 <span class="cloze" data-ans="천구" data-c="c4" data-i="107">　</span>라고 하고, 천구의 중심에는 <span class="cloze" data-ans="지구" data-c="c2" data-i="108">　</span>가 있다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="rotation" data-sec="0"></div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">2</span>지구의 자전과 일주 운동<span class="sp"></span></h3>
       <div class="gos"><button class="go" data-view="frameStar" type="button">별은 제자리</button><button class="go" data-view="frameEarth" type="button">나는 제자리</button></div>
-      <p class="cloze-line">지구는 <span class="cloze" data-ans="자전축" data-c="c5" data-i="109">　</span>을 중심으로 <span class="cloze" data-ans="서쪽" data-c="c5" data-i="110">　</span>에서 <span class="cloze" data-ans="동쪽" data-c="c5" data-i="111">　</span>으로 자전한다.</p>
-      <p class="cloze-line">따라서 지구에 있는 관측자에게 천체는 <span class="cloze" data-ans="북극성" data-c="c4" data-i="112">　</span>을 중심으로 하루에 <span class="cloze" data-ans="한 바퀴" data-c="c5" data-i="113">　</span>씩 <span class="cloze" data-ans="동쪽" data-c="c5" data-i="114">　</span>에서 <span class="cloze" data-ans="서쪽" data-c="c5" data-i="115">　</span>으로 원을 그리며 도는 것처럼 보인다.</p>
-      <p class="cloze-line">이와 같이 지구의 자전으로 하루 동안 나타나는 천체의 겉보기 운동을 천체의 <span class="cloze" data-ans="일주 운동" data-c="c5" data-i="116">　</span>이라고 한다.</p>
-      <p class="cloze-line">태양과 달도 <span class="cloze" data-ans="동쪽" data-c="c5" data-i="117">　</span>에서 떠서 <span class="cloze" data-ans="서쪽" data-c="c5" data-i="118">　</span>으로 지는 것처럼 보인다.</p>
-      <p class="cloze-line xl">지구는 <span class="cloze" data-ans="하루" data-c="c5" data-i="119">　</span>에 한 바퀴씩 자전한다. 별의 일주 운동 방향은 지구의 자전 방향과 <span class="cloze" data-ans="반대" data-c="c5" data-i="120">　</span>이다.</p>
-      <p class="cloze-line xl">우주에서 보면 별은 <span class="cloze" data-ans="움직이지 않고" data-c="c4" data-i="121">　</span> 지구가 자전하고 있다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="rotation" data-sec="1"></div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">3</span>우리나라에서 본 하늘<span class="sp"></span><button class="go" data-view="dome" type="button">하늘 돔</button></h3>
       <div class="gos"><button class="go" data-view="N" type="button">북쪽 하늘</button><button class="go" data-view="E" type="button">동쪽 하늘</button><button class="go" data-view="S" type="button">남쪽 하늘</button><button class="go" data-view="W" type="button">서쪽 하늘</button></div>
-      <p class="cloze-line">북쪽 하늘을 보면 천체가 북극성을 중심으로 <span class="cloze" data-ans="시계 반대" data-c="c5" data-i="122">　</span> 방향으로 도는 것처럼 보인다.</p>
-      <p class="cloze-line">남쪽 하늘을 보면 천체가 <span class="cloze" data-ans="동쪽" data-c="c5" data-i="123">　</span>에서 <span class="cloze" data-ans="서쪽" data-c="c5" data-i="124">　</span>으로 이동하는 것처럼 보인다.</p>
-      <p class="cloze-line">동쪽 하늘에서는 천체가 오른쪽 <span class="cloze" data-ans="위" data-c="c5" data-i="125">　</span>로 떠오르고, 서쪽 하늘에서는 오른쪽 <span class="cloze" data-ans="아래" data-c="c5" data-i="126">　</span>로 진다.</p>
-      <p class="cloze-line xl">별은 동쪽 하늘에서 <span class="cloze" data-ans="비스듬히" data-c="c5" data-i="127">　</span> 떠서 <span class="cloze" data-ans="남쪽" data-c="c5" data-i="128">　</span> 하늘을 거쳐 서쪽 하늘로 비스듬히 진다.</p>
-      <p class="cloze-line xl">북쪽 하늘의 별은 북극성을 중심으로 1시간에 약 <span class="cloze" data-ans="15°" data-c="c5" data-i="129">　</span>씩 돈다.</p>
+      <div class="cqs" data-lab="rotation" data-sec="2"></div>
       <p class="tip">북쪽을 보고 서면 오른쪽이 동쪽, 왼쪽이 서쪽이에요. <b class="k">북극성</b>은 천구의 북극 가까이에 있지만 정확히 북극에 있지는 않습니다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
     </div>
 
     <details class="memo"><summary>암기 꿀팁 <b>롤러코스터</b></summary><div class="in">
@@ -894,29 +825,19 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <h2>계절마다 별자리가 달라지는 까닭</h2>
     <p class="where">교과서 <b>240~241쪽</b> · <b>그림 7-7</b> 지구의 공전과 별자리 변화</p>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">1</span>지구의 공전<span class="sp"></span><button class="go" data-view="orbit" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">지구는 <span class="cloze" data-ans="태양" data-c="c1" data-i="130">　</span>을 중심으로 <span class="cloze" data-ans="일 년" data-c="c5" data-i="131">　</span>에 한 바퀴씩 <span class="cloze" data-ans="서쪽" data-c="c5" data-i="132">　</span>에서 <span class="cloze" data-ans="동쪽" data-c="c5" data-i="133">　</span>으로 공전한다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="revolution" data-sec="0"></div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">2</span>한밤중 남쪽 하늘의 별자리<span class="sp"></span><button class="go" data-view="night" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">한밤중 남쪽 하늘에서는 태양의 <span class="cloze" data-ans="반대쪽" data-c="c2" data-i="134">　</span>에 있는 별자리를 볼 수 있다.</p>
-      <p class="cloze-line">지구는 태양을 중심으로 <span class="cloze" data-ans="공전" data-c="c5" data-i="135">　</span>하기 때문에 지구에서 볼 수 있는 별자리는 <span class="cloze" data-ans="계절" data-c="c5" data-i="136">　</span>에 따라 달라진다.</p>
-      <p class="cloze-line">봄철 한밤중 남쪽 하늘에서는 <span class="cloze" data-ans="처녀자리" data-c="c4" data-i="137">　</span>를, 여름철에는 <span class="cloze" data-ans="궁수자리" data-c="c4" data-i="138">　</span>를 볼 수 있다.</p>
-      <p class="cloze-line xl">태양 쪽에 있는 별자리는 <span class="cloze" data-ans="태양 빛" data-c="c1" data-i="139">　</span> 때문에 보기 어렵다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="revolution" data-sec="1"></div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">3</span>태양의 연주 운동<span class="sp"></span><button class="go" data-view="sunline" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">태양은 지구가 공전함에 따라 별자리를 배경으로 <span class="cloze" data-ans="서쪽" data-c="c5" data-i="140">　</span>에서 <span class="cloze" data-ans="동쪽" data-c="c5" data-i="141">　</span>으로 이동하여 <span class="cloze" data-ans="일 년" data-c="c5" data-i="142">　</span> 뒤에는 처음 위치로 되돌아오는 것처럼 보인다.</p>
-      <p class="cloze-line">이와 같이 지구의 공전으로 일 년 동안 나타나는 태양의 겉보기 운동을 태양의 <span class="cloze" data-ans="연주 운동" data-c="c5" data-i="143">　</span>이라고 한다.</p>
-      <p class="cloze-line">봄철 태양은 <span class="cloze" data-ans="물고기자리" data-c="c4" data-i="144">　</span>에 있는 것처럼 보인다.</p>
-      <p class="cloze-line xl">태양이 별자리 사이를 지나가는 길을 <span class="cloze" data-ans="황도" data-c="c1" data-i="145">　</span>, 황도에 놓인 12개의 별자리를 <span class="cloze" data-ans="황도 12궁" data-c="c4" data-i="146">　</span>이라고 한다.</p>
-      <p class="cloze-line xl">태양의 연주 운동 방향은 지구의 <span class="cloze" data-ans="공전" data-c="c5" data-i="147">　</span> 방향과 같다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="revolution" data-sec="2"></div>
     </div>
 
     <div class="card ox" data-ox="revolution"></div>
@@ -940,24 +861,15 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <h2>달의 모양이 달라지는 까닭</h2>
     <p class="where">교과서 <b>242~244쪽</b> · <b>그림 7-8</b> 달의 공전과 위상 변화</p>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">1</span>달이 밝게 보이는 까닭<span class="sp"></span><button class="go" data-view="tilt" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">달의 위상은 지구에서 보이는 달의 <span class="cloze" data-ans="모양" data-c="c3" data-i="148">　</span>을 말한다.</p>
-      <p class="cloze-line">달은 <span class="cloze" data-ans="햇빛" data-c="c1" data-i="149">　</span>을 <span class="cloze" data-ans="반사" data-c="c1" data-i="150">　</span>하여 밝게 보인다. 달도 위치에 따라 위상이 달라진다.</p>
-      <p class="cloze-line xl">달은 스스로 빛을 내지 <span class="cloze" data-ans="못하고" data-c="c6" data-i="151">　</span>, 햇빛을 받은 부분만 밝게 보인다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="phase" data-sec="0"></div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">2</span>달의 공전과 위상<span class="sp"></span><button class="go" data-view="top" type="button">그림 7-8 방향</button></h3>
       <div class="gos"><button class="go" data-view="p0" type="button">삭</button><button class="go" data-view="p90" type="button">상현</button><button class="go" data-view="p180" type="button">망</button><button class="go" data-view="p270" type="button">하현</button></div>
-      <p class="cloze-line">달은 <span class="cloze" data-ans="서쪽" data-c="c5" data-i="152">　</span>에서 <span class="cloze" data-ans="동쪽" data-c="c5" data-i="153">　</span>으로 지구 주위를 <span class="cloze" data-ans="공전" data-c="c5" data-i="154">　</span>한다.</p>
-      <p class="cloze-line">달이 태양과 같은 방향에 있을 때를 <span class="cloze" data-ans="삭" data-c="c3" data-i="155">　</span>이라고 한다. 이때 지구에서는 달이 <span class="cloze" data-ans="보이지 않는다" data-c="c6" data-i="156">　</span>.</p>
-      <p class="cloze-line">달이 태양의 반대 방향에 있을 때를 <span class="cloze" data-ans="망" data-c="c3" data-i="157">　</span>이라고 한다. 이때 달은 <span class="cloze" data-ans="보름달" data-c="c3" data-i="158">　</span>로 보인다.</p>
-      <p class="cloze-line">달과 태양이 지구를 중심으로 <span class="cloze" data-ans="직각" data-c="c5" data-i="159">　</span>을 이루어 달의 오른쪽 반원이 보일 때를 <span class="cloze" data-ans="상현" data-c="c3" data-i="160">　</span>, 왼쪽 반원이 보일 때를 <span class="cloze" data-ans="하현" data-c="c3" data-i="161">　</span>이라고 한다.</p>
-      <p class="cloze-line xl">달은 약 <span class="cloze" data-ans="한 달" data-c="c5" data-i="162">　</span>에 한 바퀴씩 지구 둘레를 돈다.</p>
-      <p class="cloze-line xl">달이 삭과 상현 사이에 있을 때는 <span class="cloze" data-ans="초승달" data-c="c3" data-i="163">　</span>, 하현과 삭 사이에 있을 때는 <span class="cloze" data-ans="그믐달" data-c="c3" data-i="164">　</span>로 보인다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="phase" data-sec="1"></div>
     </div>
 
     <details class="memo"><summary>암기 꿀팁 <b>상현은 uP, 하현은 down</b></summary><div class="in">
@@ -982,13 +894,11 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
       <p class="mn-s">이름의 진짜 유래는 아니고, 모양을 떠올리는 요령이에요. 위의 「상현」「하현」 버튼으로 작은 창의 달과 비교해 보세요.</p>
     </div></details>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">3</span>위상이 달라지는 까닭<span class="sp"></span></h3>
       <div class="gos"><button class="go" data-view="half" type="button">반쪽 표시 켜기</button><button class="go" data-view="tan" type="button">시야 접선으로 보기</button></div>
-      <p class="cloze-line">달이 지구를 중심으로 <span class="cloze" data-ans="공전" data-c="c5" data-i="165">　</span>하면서 태양, 지구, 달의 <span class="cloze" data-ans="상대적인 위치" data-c="c5" data-i="166">　</span>가 달라지기 때문에 달의 위상이 달라진다.</p>
-      <p class="cloze-line">달의 위상은 달의 위치에 따라 달라지므로, 같은 날 달을 관측하면 달의 위상은 <span class="cloze" data-ans="어디에서나" data-c="c2" data-i="167">　</span> 같게 보인다.</p>
+      <div class="cqs" data-lab="phase" data-sec="2"></div>
       <p class="tip">달은 언제나 태양 쪽 절반이 밝아요. 우리는 그 가운데 관찰자의 시야에 들어온 부분만 봅니다. <b class="k">구를 정면에서 보면 원</b>으로, <b class="k">구의 1/4을 보면 반원</b>으로 보여요. 「시야 접선으로 보기」나 「재생 모드」에서 확인해 보세요.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
     </div>
 
     <div class="card ox" data-ox="phase"></div>
@@ -1013,25 +923,15 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     <h2>태양이 가려질 때, 달이 가려질 때</h2>
     <p class="where">교과서 <b>246~247쪽</b> · <b>그림 7-9</b> 일식과 월식</p>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">1</span>일식<span class="sp"></span><button class="go" data-view="solar" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">지구에서 보았을 때 달이 <span class="cloze" data-ans="태양" data-c="c1" data-i="168">　</span>을 가리는 현상을 <span class="cloze" data-ans="일식" data-c="c6" data-i="169">　</span>이라고 한다.</p>
-      <p class="cloze-line">일식은 달이 <span class="cloze" data-ans="삭" data-c="c3" data-i="170">　</span>의 위치에 와서 태양, <span class="cloze" data-ans="달" data-c="c3" data-i="171">　</span>, 지구가 순서대로 <span class="cloze" data-ans="일직선" data-c="c5" data-i="172">　</span>상에 있을 때 일어난다.</p>
-      <p class="cloze-line">달이 태양을 완전히 가리면 <span class="cloze" data-ans="개기일식" data-c="c6" data-i="173">　</span>, 일부를 가리면 <span class="cloze" data-ans="부분일식" data-c="c6" data-i="174">　</span>이라고 한다.</p>
-      <p class="cloze-line">일식은 지구에서 달의 <span class="cloze" data-ans="그림자" data-c="c6" data-i="175">　</span>가 생기는 지역에서만 볼 수 있다.</p>
-      <p class="cloze-line xl">개기일식은 달이 태양 <span class="cloze" data-ans="전체" data-c="c6" data-i="176">　</span>를 가리는 지역에서, 부분일식은 태양의 <span class="cloze" data-ans="일부" data-c="c6" data-i="177">　</span>를 가리는 지역에서 볼 수 있다.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
+      <div class="cqs" data-lab="eclipse" data-sec="0"></div>
     </div>
 
-    <div class="card cloze-set">
+    <div class="card cq-card">
       <h3><span class="no">2</span>월식<span class="sp"></span><button class="go" data-view="lunar" type="button">이 장면 보기</button></h3>
-      <p class="cloze-line">지구에서 보았을 때 달이 지구의 <span class="cloze" data-ans="그림자" data-c="c6" data-i="178">　</span>에 들어가 가려지는 현상을 <span class="cloze" data-ans="월식" data-c="c6" data-i="179">　</span>이라고 한다.</p>
-      <p class="cloze-line">월식은 달이 <span class="cloze" data-ans="망" data-c="c3" data-i="180">　</span>의 위치에 와서 태양, <span class="cloze" data-ans="지구" data-c="c2" data-i="181">　</span>, 달이 순서대로 일직선상에 있을 때 일어난다.</p>
-      <p class="cloze-line">달이 지구의 그림자에 완전히 가려져 <span class="cloze" data-ans="붉게" data-c="c5" data-i="182">　</span> 보이면 <span class="cloze" data-ans="개기월식" data-c="c6" data-i="183">　</span>, 일부가 가려지면 <span class="cloze" data-ans="부분월식" data-c="c6" data-i="184">　</span>이라고 한다.</p>
-      <p class="cloze-line">월식은 지구에서 <span class="cloze" data-ans="밤" data-c="c6" data-i="185">　</span>인 지역 어디에서나 볼 수 있다.</p>
-      <p class="cloze-line xl">개기월식은 달 <span class="cloze" data-ans="전체" data-c="c6" data-i="186">　</span>가 지구 그림자 속으로 들어갈 때, 부분월식은 달의 일부가 들어갈 때 볼 수 있다.</p>
+      <div class="cqs" data-lab="eclipse" data-sec="1"></div>
       <p class="tip">개기월식 때 달이 붉게 보이는 까닭은 빛이 지구의 대기를 지날 때 흩어지면서 달에 붉은 빛이 상대적으로 많이 도달하기 때문이에요.</p>
-      <div class="cloze-done">이 문단은 다 채웠어요</div>
     </div>
 
     <div class="card">
@@ -1064,7 +964,7 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
     </div></details>
   </section>
 
-  <p style="margin-top:18px;text-align:center"><button class="chip" id="btnResetAll" type="button" title="다음 반 수업을 위해 모든 차시의 빈칸과 가방, OX를 처음 상태로 되돌립니다">모든 차시의 빈칸 다시 가리기</button></p>
+  <p style="margin-top:18px;text-align:center"><button class="chip" id="btnResetAll" type="button" title="다음 반 수업을 위해 모든 차시의 문제와 가방을 처음 상태로 되돌립니다">모든 차시 처음부터</button></p>
 
 </div></aside>
 </main>
@@ -1076,7 +976,7 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 <script>
 "use strict";
 /* ═══════════════════════ 설정·상태 ═══════════════════════ */
-const SAVE = 'solar_3dlab_v2';      /* v2: 문장이 늘어 빈칸 번호가 바뀌어서 저장 이름을 새로 쓴다 */
+const SAVE = 'solar_3dlab_v2';
 const BUILD = 'v11-26 a';
 const TAU = Math.PI * 2, DEG = Math.PI / 180;
 const COL = { sun: 0xd9822b, earth: 0x2a6fdb, moon: 0x7c6bb5, planet: 0x2f8f6b, motion: 0xc23b6e, shadow: 0x4b4f5c, primary: 0x0064e0 };
@@ -1087,11 +987,11 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
-let S = { tab: 'p1', seg: {}, cz: {}, teacher: false, fz: -1, snd: true, box: {} };
+let S = { tab: 'p1', seg: {}, cq: {}, ox: {}, teacher: false, fz: -1, snd: true, box: {} };
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE) || '{}')); } catch (e) {}
 function save() { try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {} }
 
-/* 소리 — 빈칸·가방·OX·뽑기에서만 짧게 */
+/* 소리 — 문제·가방·OX·뽑기에서만 짧게 */
 const A = {
   ctx: null,
   tone(f, d, v) {
@@ -1298,7 +1198,7 @@ E.init = function () {
     e.preventDefault(); E.dead = true; if ($('#glLost')) return;
     const d = document.createElement('div'); d.id = 'glLost'; d.className = 'cap';
     d.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:9;max-width:80%';
-    d.innerHTML = '3D 화면이 멈췄어요. 빈칸은 그대로 남아 있습니다.<br><button class="cb go" type="button" style="margin-top:.6em">3D 화면 다시 불러오기</button>';
+    d.innerHTML = '3D 화면이 멈췄어요. 푼 문제는 그대로 남아 있습니다.<br><button class="cb go" type="button" style="margin-top:.6em">3D 화면 다시 불러오기</button>';
     E.stage.appendChild(d); $('button', d).addEventListener('click', () => location.reload());
   });
   if (window.ResizeObserver) new ResizeObserver(() => E.resize()).observe(E.stage);
@@ -3268,11 +3168,190 @@ function initOX() {
     card.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       const lab = card.dataset.ox;
-      if (b.classList.contains('oxr')) { resetOX(lab); save(); return; }
+      if (b.classList.contains('oxr')) { resetOX(lab); save(); progress(); return; }
       if (!b.dataset.v || S.ox[lab + b.dataset.i]) return;
       S.ox[lab + b.dataset.i] = b.dataset.v; save();
       if (b.dataset.v === OX[lab][b.dataset.i][1]) A.pop(); else A.no();
-      renderOX(card);
+      renderOX(card); progress();
+    });
+  });
+}
+
+/* ═══════════════════════ 개념 확인 문제 — 고르면 맞았는지와 풀이가 나온다 ═══════════════════════
+   교과서 문장을 옮기지 않고 새로 쓴 문제다. CQ[실험실][카드 차례] = [{ q: 문제, c: [고를 것], a: 정답 차례(0부터), e: 풀이 }]
+   카드 차례는 복습 칸에서 위에서부터 센 「개념 확인」 카드 순서(0부터)다. */
+const CQ = {
+  bodies: [
+    [
+      { q: '태양계에서 스스로 빛을 내는 천체는?', c: ['태양', '지구', '달', '목성'], a: 0, e: '스스로 빛을 내는 천체는 태양 하나뿐이에요. 행성과 위성은 햇빛을 반사해서 보여요.' },
+      { q: '행성이 공전하는 중심은?', c: ['지구', '태양', '위성'], a: 1, e: '행성은 태양을 중심으로 공전하고 모양이 둥글어요.' },
+      { q: '달은 어떤 종류의 천체일까?', c: ['행성', '위성', '소행성', '혜성'], a: 1, e: '달은 지구를 중심으로 공전해요. 행성을 중심으로 공전하는 천체를 위성이라고 해요.' },
+      { q: '태양계 행성은 모두 몇 개일까?', c: ['7개', '8개', '9개'], a: 1, e: '수성, 금성, 지구, 화성, 목성, 토성, 천왕성, 해왕성 여덟 개예요.' }
+    ],
+    [
+      { q: '소행성이 주로 모여 있는 곳은?', c: ['수성과 금성 사이', '화성과 목성 사이', '토성과 천왕성 사이'], a: 1, e: '소행성은 주로 화성과 목성 사이에서 띠를 이뤄요. 모양은 대부분 불규칙해요.' },
+      { q: '명왕성이 행성이 아닌 까닭은?', c: ['모양이 둥글지 않아서', '태양을 돌지 않아서', '궤도 주변의 다른 천체들에게 지배적인 역할을 하지 못해서'], a: 2, e: '명왕성은 태양을 돌고 모양도 둥글어요. 하지만 궤도 주변에 비슷한 천체가 많이 남아 있어서 왜소 행성으로 분류해요.' },
+      { q: '태양에 가까워지면 꼬리가 생기는 천체는?', c: ['소행성', '왜소 행성', '혜성', '위성'], a: 2, e: '혜성은 얼음과 먼지로 이루어져 있어요. 태양에 가까워지면 얼음이 기체로 바뀌고 먼지가 흩어지며 꼬리가 생겨요.' },
+      { q: '혜성의 꼬리는 어느 쪽으로 뻗을까?', c: ['지나온 길 쪽', '태양 쪽', '태양의 반대쪽'], a: 2, e: '혜성이 어느 쪽으로 움직이든 꼬리는 늘 태양의 반대쪽을 향해요. 3D에서 혜성을 따라가 보세요.' }
+    ]
+  ],
+  planets: [
+    [
+      { q: '표에서 질량이 가장 큰 행성은?', c: ['지구', '토성', '목성', '해왕성'], a: 2, e: '목성의 질량은 지구의 약 318배예요. 「질량」 순서로 줄을 세워 보세요.' },
+      { q: '행성을 줄 세우면 어디에서 크게 갈라질까?', c: ['금성과 지구 사이', '화성과 목성 사이', '토성과 천왕성 사이'], a: 1, e: '질량, 반지름, 위성 수 무엇으로 비교해도 화성과 목성 사이에서 크게 벌어져요.' }
+    ],
+    [
+      { q: '지구형 행성이 아닌 것은?', c: ['수성', '금성', '화성', '목성'], a: 3, e: '지구형 행성은 수성, 금성, 지구, 화성이에요. 목성은 목성형 행성이에요.' },
+      { q: '지구형 행성의 표면은 무엇으로 되어 있을까?', c: ['단단한 암석', '기체', '얼음 고리'], a: 0, e: '지구형 행성은 암석으로 되어 있어 표면이 단단해요. 고리가 없고 위성은 없거나 적어요.' }
+    ],
+    [
+      { q: '목성형 행성끼리 묶은 것은?', c: ['목성 · 토성 · 천왕성 · 해왕성', '지구 · 목성 · 토성 · 화성', '수성 · 금성 · 토성 · 천왕성'], a: 0, e: '태양에서 먼 쪽의 네 행성이 목성형 행성이에요.' },
+      { q: '목성형 행성의 특징으로 알맞은 것은?', c: ['표면이 단단하다', '고리가 있다', '위성이 없다'], a: 1, e: '목성형 행성은 기체로 되어 있어 단단한 표면이 없고, 고리가 있으며 위성이 많아요.' },
+      { q: '지구형 행성과 비교하면 목성형 행성의 질량과 반지름은?', c: ['더 크다', '더 작다', '거의 같다'], a: 0, e: '목성형 행성은 질량과 반지름이 모두 커요. 「지구형 VS 목성형으로 나누기」를 눌러 비교해 보세요.' }
+    ],
+    [
+      { q: '대기가 거의 없어 낮과 밤의 온도 차가 아주 큰 행성은?', c: ['수성', '금성', '화성'], a: 0, e: '수성은 대기가 거의 없어 열을 붙잡아 두지 못해요. 표면에 운석 구덩이도 많아요.' },
+      { q: '두꺼운 이산화 탄소 대기 때문에 표면 온도가 매우 높은 행성은?', c: ['수성', '금성', '화성'], a: 1, e: '금성은 태양에서 수성보다 멀지만, 두꺼운 대기가 열을 가두어 표면이 더 뜨거워요.' },
+      { q: '표면이 붉게 보이고 극지방에 흰 극관이 있는 행성은?', c: ['금성', '화성', '목성'], a: 1, e: '화성에는 물이 흘렀던 흔적도 남아 있어요.' },
+      { q: '자전축이 거의 누운 채로 도는 행성은?', c: ['토성', '천왕성', '해왕성'], a: 1, e: '천왕성은 자전축이 공전 궤도면과 거의 나란해요. 3D에서 고리가 세로로 선 행성을 찾아보세요.' },
+      { q: '대기의 커다란 소용돌이인 대적점이 보이는 행성은?', c: ['목성', '토성', '해왕성'], a: 0, e: '목성 표면에는 적도와 나란한 줄무늬와 대적점이 있어요.' }
+    ]
+  ],
+  surface: [
+    [
+      { q: '우리 눈에 보이는 태양의 둥근 표면은?', c: ['광구', '채층', '코로나'], a: 0, e: '태양의 표면을 광구라고 해요. 3D에서 처음 보이는 밝은 공이 광구예요.' },
+      { q: '광구의 평균 온도는?', c: ['약 600 ℃', '약 6000 ℃', '약 60000 ℃'], a: 1, e: '광구의 평균 온도는 약 6000 ℃예요.' }
+    ],
+    [
+      { q: '흑점이 어둡게 보이는 까닭은?', c: ['빛을 전혀 내지 않아서', '주변보다 온도가 낮아서', '달이 가려서'], a: 1, e: '흑점도 약 4000 ℃로 빛을 내요. 주변 광구보다 온도가 낮아서 상대적으로 어둡게 보여요.' },
+      { q: '광구 아래의 대류 때문에 생기는, 쌀알을 뿌려 놓은 것 같은 무늬는?', c: ['흑점', '쌀알 무늬', '홍염'], a: 1, e: '쌀알 무늬 하나의 지름은 약 1000 km예요. 「쌀알 무늬 가까이」로 확대해 보세요.' },
+      { q: '흑점과 쌀알 무늬가 나타나는 곳은?', c: ['광구', '채층', '코로나'], a: 0, e: '둘 다 태양의 표면인 광구에서 볼 수 있어요.' }
+    ],
+    [
+      { q: '광구 바로 위를 얇게 둘러싼 붉은색 대기는?', c: ['채층', '코로나', '쌀알 무늬'], a: 0, e: '「광구 가리기」를 누르면 가장자리에 붉은 테두리로 보여요.' },
+      { q: '채층 위로 넓게 뻗어 있는 대기는?', c: ['채층', '코로나', '흑점'], a: 1, e: '코로나는 진주색(백색)으로 보이고, 채층 위로 멀리 뻗어 있어요.' },
+      { q: '태양의 대기를 평소에 보기 어려운 까닭은?', c: ['대기가 투명해서', '광구가 너무 밝아서', '밤에만 보여서'], a: 1, e: '광구의 빛에 묻혀서 보이지 않아요. 달이 광구를 완전히 가리는 개기일식 때 볼 수 있어요.' }
+    ]
+  ],
+  activity: [
+    [
+      { q: '광구에서 코로나까지 물질이 불꽃이나 고리 모양으로 솟아오르는 현상은?', c: ['홍염', '플레어', '쌀알 무늬'], a: 0, e: '홍염은 태양의 대기에서 볼 수 있어요. 「홍염 보기」를 눌러 보세요.' },
+      { q: '흑점 부근에서 일어나는 강력한 폭발은?', c: ['홍염', '플레어', '코로나'], a: 1, e: '플레어가 일어나면 채층의 일부가 매우 밝아지고, 많은 물질과 에너지가 우주로 나가요.' }
+    ],
+    [
+      { q: '흑점 수는 약 몇 년을 주기로 많아졌다 적어질까?', c: ['약 1년', '약 11년', '약 100년'], a: 1, e: '그래프의 봉우리 1989년, 2001년, 2014년, 2024년 사이가 10~12년이에요.' },
+      { q: '흑점 수가 많을 때 태양의 활동은?', c: ['활발하다', '약하다', '멈춘다'], a: 0, e: '흑점이 많은 때가 태양 활동이 활발한 때예요. 연도를 봉우리로 옮겨 3D 태양을 보세요.' },
+      { q: '태양 활동이 활발할 때 나타나는 변화가 아닌 것은?', c: ['코로나가 커진다', '홍염과 플레어가 자주 나타난다', '흑점 수가 줄어든다'], a: 2, e: '태양 활동이 활발하면 흑점 수는 늘어나요.' }
+    ],
+    [
+      { q: '태양에서 우주로 쏟아져 나오는 입자의 흐름은?', c: ['태양풍', '플레어', '코로나'], a: 0, e: '태양 활동이 활발할수록 태양풍이 강해져요.' },
+      { q: '태양 활동이 활발할 때 지구에서 생길 수 있는 일이 아닌 것은?', c: ['오로라가 자주 보인다', '인공위성이 고장 난다', '계절이 바뀐다', '무선 통신이 끊긴다'], a: 2, e: '계절 변화는 자전축이 기울어진 채 지구가 공전해서 생겨요. 태양 활동과는 관계가 없어요.' },
+      { q: '오로라가 생기는 까닭은?', c: ['태양풍 입자가 공기 입자와 부딪쳐서', '달빛이 구름에 반사되어서', '번개가 쳐서'], a: 0, e: '태양풍 입자가 지구 대기의 입자와 부딪치면 빛이 나요. 주로 고위도 지역에서 보여요.' }
+    ]
+  ],
+  rotation: [
+    [
+      { q: '별들이 붙어 있는 것처럼 보이는 가상의 둥근 하늘은?', c: ['천구', '황도', '대기권'], a: 0, e: '천구는 설명하기 쉽게 만든 가상의 구예요. 실제 별들은 저마다 거리가 달라요.' },
+      { q: '천구의 중심에 있는 것은?', c: ['태양', '지구', '북극성'], a: 1, e: '지구에서 하늘을 올려다보는 것이니 천구의 중심에는 지구가 있어요.' }
+    ],
+    [
+      { q: '지구가 자전하는 방향은?', c: ['서쪽 → 동쪽', '동쪽 → 서쪽', '북쪽 → 남쪽'], a: 0, e: '「별은 제자리」로 놓고 지구가 도는 방향을 손가락으로 따라가 보세요.' },
+      { q: '별이 하루에 한 바퀴씩 도는 것처럼 보이는 까닭은?', c: ['별이 실제로 돌아서', '지구가 자전해서', '지구가 공전해서'], a: 1, e: '별의 일주 운동은 지구의 자전 때문에 나타나는 겉보기 운동이에요.' },
+      { q: '별의 일주 운동 방향은?', c: ['동쪽 → 서쪽', '서쪽 → 동쪽'], a: 0, e: '지구의 자전 방향과 반대예요. 「나는 제자리」로 바꿔 보면 별이 동쪽에서 서쪽으로 돌아요.' },
+      { q: '별은 1시간에 약 몇 도씩 움직여 보일까?', c: ['약 1°', '약 15°', '약 30°'], a: 1, e: '24시간에 360°를 도니까 1시간에 15°예요.' }
+    ],
+    [
+      { q: '북쪽 하늘의 별은 어떻게 움직여 보일까?', c: ['북극성을 중심으로 시계 반대 방향', '북극성을 중심으로 시계 방향', '왼쪽에서 오른쪽으로 곧게'], a: 0, e: '롤러코스터의 한 바퀴 도는 구간을 떠올려 보세요.' },
+      { q: '동쪽 하늘의 별은?', c: ['오른쪽 위로 떠오른다', '오른쪽 아래로 진다', '제자리에 있다'], a: 0, e: '롤러코스터의 오르막이에요.' },
+      { q: '서쪽 하늘의 별은?', c: ['오른쪽 위로 떠오른다', '오른쪽 아래로 진다', '시계 반대 방향으로 돈다'], a: 1, e: '롤러코스터의 내리막이에요.' },
+      { q: '남쪽 하늘의 별은?', c: ['동쪽에서 서쪽으로 지나간다', '서쪽에서 동쪽으로 지나간다'], a: 0, e: '남쪽을 보고 서면 왼쪽이 동쪽이에요. 별이 왼쪽에서 오른쪽으로 지나가요.' }
+    ]
+  ],
+  revolution: [
+    [
+      { q: '지구가 태양 둘레를 한 바퀴 도는 데 걸리는 시간은?', c: ['하루', '한 달', '일 년'], a: 2, e: '하루에 한 바퀴는 자전, 일 년에 한 바퀴는 공전이에요.' },
+      { q: '지구가 공전하는 방향은?', c: ['서쪽 → 동쪽', '동쪽 → 서쪽'], a: 0, e: '자전 방향과 같아요. 「공전시키기」를 눌러 확인해 보세요.' }
+    ],
+    [
+      { q: '한밤중 남쪽 하늘에서 잘 보이는 별자리는?', c: ['태양 쪽에 있는 별자리', '태양 반대쪽에 있는 별자리'], a: 1, e: '한밤중에는 태양 반대쪽을 바라보고 있어요. 파란 선 끝을 따라가 보세요.' },
+      { q: '계절마다 보이는 별자리가 달라지는 까닭은?', c: ['지구가 자전해서', '지구가 공전해서', '별자리가 움직여서'], a: 1, e: '지구가 공전하며 자리를 옮기면, 한밤중에 바라보는 쪽의 별자리가 바뀌어요.' },
+      { q: '태양 쪽에 있는 별자리를 볼 수 없는 까닭은?', c: ['너무 멀어서', '햇빛 때문에', '지구가 가려서'], a: 1, e: '태양과 같은 쪽에 있어서 낮에 떠 있어요. 햇빛이 밝아 보이지 않아요.' }
+    ],
+    [
+      { q: '태양이 별자리 사이를 일 년에 한 바퀴씩 옮겨 가는 것처럼 보이는 운동은?', c: ['일주 운동', '연주 운동'], a: 1, e: '하루 동안의 겉보기 운동은 일주 운동, 일 년 동안의 겉보기 운동은 연주 운동이에요.' },
+      { q: '태양의 연주 운동 방향은?', c: ['서쪽 → 동쪽', '동쪽 → 서쪽'], a: 0, e: '지구의 공전 방향과 같아요. 주황 선 끝이 옮겨 가는 쪽을 보세요.' },
+      { q: '태양이 별자리 사이를 지나가는 길은?', c: ['황도', '천구', '은하수'], a: 0, e: '황도에 놓인 12개의 별자리를 황도 12궁이라고 해요. 「황도 표시하기」를 눌러 보세요.' }
+    ]
+  ],
+  phase: [
+    [
+      { q: '달이 밝게 보이는 까닭은?', c: ['스스로 빛을 내서', '햇빛을 반사해서', '지구의 빛을 받아서'], a: 1, e: '달은 스스로 빛을 내지 못해요. 햇빛을 받은 부분만 밝게 보여요.' },
+      { q: '달에서 햇빛을 받는 쪽은?', c: ['언제나 태양 쪽 절반', '언제나 지구 쪽 절반', '그날그날 다르다'], a: 0, e: '「반쪽 표시」를 켜면 주황 테 안쪽이 햇빛을 받는 절반이에요.' }
+    ],
+    [
+      { q: '달이 태양과 같은 방향에 있을 때의 위상은?', c: ['삭', '상현', '망', '하현'], a: 0, e: '밝은 쪽이 지구 반대편을 향해서 달이 보이지 않아요.' },
+      { q: '보름달로 보이는 위상은?', c: ['삭', '상현', '망', '하현'], a: 2, e: '달이 태양의 반대 방향에 있을 때예요.' },
+      { q: '오른쪽 반원이 밝게 보이는 달은?', c: ['상현달', '하현달', '그믐달'], a: 0, e: '암기 꿀팁: 상현은 uP. P의 볼록한 쪽이 오른쪽이에요.' },
+      { q: '삭과 상현 사이에서 보이는 달은?', c: ['초승달', '그믐달', '보름달'], a: 0, e: '오른쪽이 가늘게 밝은 달이에요. 하현과 삭 사이에서는 그믐달이 보여요.' },
+      { q: '달이 지구 둘레를 한 바퀴 도는 데 걸리는 시간은?', c: ['약 하루', '약 한 달', '약 일 년'], a: 1, e: '그래서 달의 모양도 약 한 달을 주기로 되풀이돼요.' }
+    ],
+    [
+      { q: '달의 위상이 달라지는 까닭은?', c: ['지구 그림자가 달을 가려서', '태양, 지구, 달의 위치 관계가 달라져서', '달이 스스로 모양을 바꿔서'], a: 1, e: '달이 공전하면서 우리 쪽을 향한 면 가운데 햇빛을 받는 부분이 달라져요.' },
+      { q: '상현일 때, 관찰자 쪽을 향한 달의 반쪽 가운데 햇빛을 받는 부분은?', c: ['전체', '오른쪽 절반', '없음'], a: 1, e: '「시야 접선으로 보기」를 눌러 보세요. 노란 조각이 그 부분이에요.' },
+      { q: '오늘 우리나라에서 보름달이 보였다면, 같은 날 밤 다른 나라에서 보이는 달은?', c: ['반달', '똑같이 보름달', '보이지 않는다'], a: 1, e: '달의 모양은 태양, 지구, 달의 위치로 정해지니 지구 어디에서 보아도 같아요.' }
+    ]
+  ],
+  eclipse: [
+    [
+      { q: '일식이 일어날 때 세 천체가 놓이는 순서는?', c: ['태양 – 달 – 지구', '태양 – 지구 – 달', '달 – 태양 – 지구'], a: 0, e: '달이 태양과 지구 사이에 들어와 태양을 가려요.' },
+      { q: '일식이 일어날 때 달의 위상은?', c: ['삭', '망', '상현'], a: 0, e: '달이 태양과 같은 방향에 있는 삭일 때예요.' },
+      { q: '달이 태양을 완전히 가리는 현상은?', c: ['개기일식', '부분일식', '개기월식'], a: 0, e: '일부만 가리면 부분일식이에요.' },
+      { q: '일식을 볼 수 있는 곳은?', c: ['달의 그림자가 닿는 지역', '밤인 지역 어디서나', '지구 어디에서나'], a: 0, e: '「가·나·다」를 눌러 그림자 안과 밖을 비교해 보세요.' }
+    ],
+    [
+      { q: '월식이 일어날 때 세 천체가 놓이는 순서는?', c: ['태양 – 달 – 지구', '태양 – 지구 – 달'], a: 1, e: '지구가 태양과 달 사이에 들어와, 달이 지구의 그림자 속으로 들어가요.' },
+      { q: '월식이 일어날 때 달의 위상은?', c: ['삭', '망', '하현'], a: 1, e: '달이 태양의 반대 방향에 있는 망일 때예요.' },
+      { q: '개기월식 때 달은 어떻게 보일까?', c: ['완전히 사라진다', '붉게 보인다', '더 밝아진다'], a: 1, e: '지구의 대기를 지나며 꺾인 붉은빛이 달에 닿아서 붉게 보여요.' },
+      { q: '월식을 볼 수 있는 곳은?', c: ['달의 그림자가 닿는 좁은 지역', '달이 떠 있는 밤인 지역 어디서나'], a: 1, e: '그래서 일식보다 월식을 본 사람이 훨씬 많아요.' }
+    ]
+  ]
+};
+
+const cqKey = (lab, s, i) => lab + '.' + s + '.' + i;
+/* 「정답은 ○○이에요/예요」 — 끝 글자에 받침이 있으면 「이에요」 */
+function iyeyo(w) {
+  const t = String(w).trim(), c = t.charCodeAt(t.length - 1);
+  if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 ? '이에요' : '예요';
+  return '136780'.indexOf(t.slice(-1)) >= 0 ? '이에요' : '예요';      /* 숫자로 끝나면 읽는 소리로(일·삼·육·칠·팔·영) */
+}
+function renderCQ(box) {
+  const lab = box.dataset.lab, s = +box.dataset.sec, items = (CQ[lab] || [])[s] || [];
+  box.innerHTML = items.map((it, i) => {
+    const pick = S.cq[cqKey(lab, s, i)], done = pick != null, good = pick === it.a;
+    return '<div class="cqi' + (done ? ' done ' + (good ? 'ok' : 'bad') : '') + '"><p class="cqq">' + it.q + '</p><div class="cqc">'
+      + it.c.map((c, k) => '<button type="button" class="cqb' + (done && k === it.a ? ' right' : '') + (done && k === pick && !good ? ' wrong' : '') + '" data-i="' + i + '" data-k="' + k + '"' + (done ? ' disabled' : '') + '>' + c + '</button>').join('')
+      + '</div>' + (done ? '<p class="cqe"><b>' + (good ? '맞았어요.' : '정답은 「' + it.c[it.a] + '」' + iyeyo(it.c[it.a]) + '.') + '</b>' + it.e + '</p>' : '') + '</div>';
+  }).join('');
+}
+function cqCount(lab) {
+  let n = 0, done = 0, ok = 0;
+  (CQ[lab] || []).forEach((sec, s) => sec.forEach((it, i) => { n++; const p = S.cq[cqKey(lab, s, i)]; if (p != null) { done++; if (p === it.a) ok++; } }));
+  return { n, done, ok };
+}
+function resetCQ(lab) {
+  Object.keys(S.cq).forEach(k => { if (k.indexOf(lab + '.') === 0) delete S.cq[k]; });
+  $$('.cqs[data-lab="' + lab + '"]').forEach(renderCQ);
+}
+function initCQ() {
+  if (!S.cq) S.cq = {};
+  $$('.cqs').forEach(box => {
+    renderCQ(box);
+    box.addEventListener('click', e => {
+      const b = e.target.closest('.cqb'); if (!b || b.disabled) return;
+      const lab = box.dataset.lab, s = +box.dataset.sec, i = +b.dataset.i, k = +b.dataset.k, it = CQ[lab][s][i];
+      S.cq[cqKey(lab, s, i)] = k; save();
+      if (k === it.a) A.pop(); else A.no();
+      renderCQ(box); progress();
     });
   });
 }
@@ -3350,7 +3429,7 @@ function initFAQ() {
   });
 }
 
-/* ═══════════════════════ 탭 · 빈칸 · 교사 모드 · 시작 ═══════════════════════ */
+/* ═══════════════════════ 탭 · 문제 진도 · 교사 모드 · 시작 ═══════════════════════ */
 const PARTS = {
   p1: [['bodies', '천체 여섯 가지'], ['planets', '지구형 행성 VS 목성형 행성']],
   p2: [['surface', '표면과 대기'], ['activity', '태양 활동']],
@@ -3377,62 +3456,29 @@ function showTab(tab, lab) {
   if (!GOAL_SEEN[lab]) { GOAL_SEEN[lab] = 1; showGoal(lab); }
 }
 
-/* 빈칸 */
-function reveal(c, quiet) { c.textContent = c.dataset.ans; c.classList.add('revealed'); if (quiet) c.style.animation = 'none'; }
-function hide(c) { c.textContent = '　'; c.classList.remove('revealed'); c.style.animation = ''; delete S.cz[c.dataset.i]; }
-function checkSet(set, sound) {
-  if (!set) return;
-  const cs = $$('.cloze:not(.off)', set), all = cs.length > 0 && cs.every(c => c.classList.contains('revealed'));
-  if (all && !set.classList.contains('alldone')) { set.classList.add('alldone'); if (sound) A.pop(); }
-  if (!all) set.classList.remove('alldone');
+/* 진도: 이 실험실에서 푼 문제(개념 확인 + OX) */
+function oxCount(lab) {
+  const items = OX[lab] || []; let done = 0;
+  items.forEach((it, i) => { if (S.ox[lab + i]) done++; });
+  return { n: items.length, done };
 }
-/* 빈칸 수 — 하: 핵심 용어만 / 중: 기본 문장의 빈칸 / 상: 덧붙인 문장까지 전부.
-   빈칸마다 단계(1·2·3)를 매겨 두고, 고른 단계보다 높은 빈칸은 그냥 글자로 보여 준다. */
-const KEYWORDS = new Set(['행성', '위성', '태양', '빛', '불규칙', '지배적인 역할', '꼬리', '질량', '반지름', '암석', '기체',
-  '광구', '흑점', '쌀알 무늬', '채층', '코로나', '홍염', '플레어', '폭발', '11년', '태양풍', '오로라',
-  '천구', '자전축', '일주 운동', '북극성', '시계 반대', '공전', '계절', '연주 운동', '반대쪽', '일 년',
-  '모양', '반사', '삭', '망', '상현', '하현', '보름달', '상대적인 위치',
-  '일식', '월식', '개기일식', '부분일식', '개기월식', '부분월식', '그림자', '일직선']);
-function applyLv() {
-  if (!(S.lv >= 1 && S.lv <= 3)) S.lv = 2;
-  $$('.cloze').forEach(c => {
-    const off = Number(c.dataset.lv) > S.lv; c.classList.toggle('off', off);
-    if (off) { c.textContent = c.dataset.ans; c.classList.remove('revealed'); c.removeAttribute('role'); c.removeAttribute('tabindex'); c.removeAttribute('title'); }
-    else {
-      c.setAttribute('role', 'button'); c.tabIndex = 0; c.title = '먼저 답을 말해 본 뒤 눌러서 확인';
-      if (S.cz[c.dataset.i]) reveal(c, true); else { c.textContent = '　'; c.classList.remove('revealed'); }
-    }
-  });
-  $$('.cloze-set').forEach(s => checkSet(s, false));
-  $$('#lvBox button').forEach(b => b.classList.toggle('on', Number(b.dataset.lv) === S.lv));
-  progress();
-}
-function initCloze() {
-  $$('.cloze').forEach(c => {
-    c.dataset.lv = c.closest('.xl') ? 3 : (KEYWORDS.has(c.dataset.ans) ? 1 : 2);
-    const f = () => { if (c.classList.contains('off') || c.classList.contains('revealed')) return; reveal(c); S.cz[c.dataset.i] = 1; save(); A.blip(); checkSet(c.closest('.cloze-set'), true); progress(); };
-    c.addEventListener('click', f);
-    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } });
-  });
-  $$('#lvBox button').forEach(b => b.addEventListener('click', () => { S.lv = Number(b.dataset.lv); save(); applyLv(); }));
-  applyLv();
-}
+function labDone(lab) { const a = cqCount(lab), b = oxCount(lab); return { n: a.n + b.n, done: a.done + b.done }; }
 function progress() {
   const rev = $('.rev.on'); if (!rev) return;
-  const cs = $$('.cloze:not(.off)', rev), n = cs.filter(c => c.classList.contains('revealed')).length;
-  $('#progN').textContent = n + '/' + cs.length;
+  const d = labDone(rev.dataset.lab);
+  $('#progN').textContent = d.done + '/' + d.n;
   $$('#tabs button').forEach(b => {
-    const labs = PARTS[b.dataset.tab].map(l => l[0]);
-    const all = $$('.cloze:not(.off)').filter(c => labs.indexOf(c.closest('.rev').dataset.lab) >= 0);
-    const done = all.length > 0 && all.every(c => c.classList.contains('revealed'));
+    const all = PARTS[b.dataset.tab].map(l => labDone(l[0]));
+    const done = all.every(x => x.n > 0 && x.done >= x.n);
     b.classList.toggle('done', done); $('.sn', b).textContent = done ? '✓' : b.dataset.tab.slice(1);
   });
 }
 function resetLab(rev) {
-  $$('.cloze', rev).forEach(c => { if (c.classList.contains('off')) delete S.cz[c.dataset.i]; else hide(c); }); $$('.cloze-set', rev).forEach(s => s.classList.remove('alldone')); $$('.card', rev).forEach(c => c.classList.remove('cur'));
-  resetOX(rev.dataset.lab);
-  const L = E.labs[rev.dataset.lab]; if (L && L.built && L.reset) L.reset();
-  if (rev.dataset.lab === 'bodies') S.box = {};
+  const lab = rev.dataset.lab;
+  $$('.card', rev).forEach(c => c.classList.remove('cur'));
+  resetCQ(lab); resetOX(lab);
+  const L = E.labs[lab]; if (L && L.built && L.reset) L.reset();
+  if (lab === 'bodies') S.box = {};
 }
 
 /* 머리 줄 버튼들 */
@@ -3456,17 +3502,18 @@ function boot() {
   if (/[?&]thumb=1/.test(location.search)) document.documentElement.classList.add('thumb');
   try { E.init(); } catch (e) {
     GL_OK = false; console.error(e);
-    $('#stage').insertAdjacentHTML('beforeend', '<div class="cap" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;text-align:center">이 기기에서는 3D 화면을 띄울 수 없어요. 크롬이나 엣지 브라우저로 다시 열어 주세요. 오른쪽의 복습 문장은 그대로 쓸 수 있습니다.</div>');
+    $('#stage').insertAdjacentHTML('beforeend', '<div class="cap" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;text-align:center">이 기기에서는 3D 화면을 띄울 수 없어요. 크롬이나 엣지 브라우저로 다시 열어 주세요. 오른쪽의 개념 확인 문제와 OX는 그대로 풀 수 있습니다.</div>');
   }
   Pop.init(); Tour.init();
-  initCloze(); initOX(); initFAQ(); applyFz(); applyTeacher(); applySnd();
+  delete S.cz; delete S.lv;                       /* 예전 판의 빈칸 기록은 더 쓰지 않는다 */
+  initCQ(); initOX(); initFAQ(); applyFz(); applyTeacher(); applySnd(); progress();
   $('#btnGoal').addEventListener('click', () => { const rev = $('.rev.on'); if (rev) { Tour.stop(); showGoal(rev.dataset.lab); } });
   $$('#tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
   $('#btnTeacher').addEventListener('click', () => { S.teacher = !S.teacher; save(); applyTeacher(); });
   $('#btnSnd').addEventListener('click', () => { S.snd = !S.snd; save(); applySnd(); if (S.snd) A.blip(); });
   $('#btnFz').addEventListener('click', () => { S.fz = (S.fz + 1) % 3; save(); applyFz(); });
   $('#btnReset').addEventListener('click', () => { const rev = $('.rev.on'); if (!rev) return; resetLab(rev); save(); progress(); });
-  $('#btnResetAll').addEventListener('click', () => { $$('.rev').forEach(resetLab); S.cz = {}; S.box = {}; save(); progress(); $('#panel').scrollTop = 0; });
+  $('#btnResetAll').addEventListener('click', () => { $$('.rev').forEach(resetLab); S.cq = {}; S.ox = {}; S.box = {}; save(); progress(); $('#panel').scrollTop = 0; });
   $('#btnFs').addEventListener('click', () => { const el = $('#stagecol'); if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); });
   document.addEventListener('fullscreenchange', () => { setTimeout(fitChrome, 60); setTimeout(fitChrome, 350); });
   addEventListener('resize', fitChrome);
