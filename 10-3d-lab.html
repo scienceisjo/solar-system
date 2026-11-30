@@ -384,6 +384,7 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 .lb.rg.rp{background:rgba(78,90,128,.92);border:1.5px solid #ffd166;color:#fff1c8}
 .lb.rg.ro{background:rgba(7,11,20,.7);border:1.5px dashed rgba(255,255,255,.55);color:#eef2fa}
 .lb.rg.sel{box-shadow:0 0 0 2.5px #fff}
+#labels svg.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .ctl .grp[hidden]{display:none}
 .ctl .cb.why{background:#fff;color:#0a1317;font-weight:800}
 .ctl .cb.why:hover{background:#eaf2ff}
@@ -411,6 +412,31 @@ html.thumb main{display:block;height:100vh}html.thumb .stagecol{height:100vh}
 .sw-dot{width:2em;height:2em;border-radius:50%;border:1.5px solid var(--hair);background:#fff;font-weight:800;font-size:.85em;color:var(--steel)}
 .sw-dot.on{background:var(--ink);border-color:var(--ink);color:#fff}
 @media (max-width:560px){.sw-cap{flex-direction:column}.sw-eye{align-self:center}}
+
+/* 응원 캐릭터(승재쌤 아이콘) — 오른쪽 아래 */
+.cheer{position:fixed;right:16px;bottom:18px;z-index:40;display:flex;align-items:flex-end;gap:10px;pointer-events:none;font-family:var(--disp)}
+.cheer>*{pointer-events:auto}
+.ch-av{position:relative;flex:none;width:86px;height:86px;border-radius:50%;border:0;padding:0;background:#fff;box-shadow:0 6px 20px rgba(10,19,23,.28);cursor:pointer}
+.ch-av img{position:absolute;left:7px;top:7px;width:72px;height:72px;border-radius:50%;object-fit:cover}
+.ch-ring{position:absolute;inset:0;width:86px;height:86px;transform:rotate(-90deg)}
+.ch-ring circle{fill:none;stroke-width:4.5}
+.ch-ring .bg{stroke:#e3e8ee}
+.ch-ring .fg{stroke:var(--primary);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ch-n{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font:800 11px/1 var(--num);background:var(--ink);color:#fff;border-radius:100px;padding:3px 7px;white-space:nowrap}
+.ch-av.hop{animation:chHop .55s}
+@keyframes chHop{30%{transform:translateY(-9px) rotate(-7deg)}65%{transform:translateY(0) rotate(5deg)}}
+.ch-bub{max-width:min(290px,64vw);margin-bottom:44px;background:#fff;color:var(--ink2);border:2px solid var(--ink);border-radius:18px 18px 4px 18px;padding:.6em .9em;font-size:15px;font-weight:700;line-height:1.45;box-shadow:0 8px 26px rgba(10,19,23,.2);cursor:pointer;animation:chIn .32s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes chIn{0%{transform:translateY(10px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.panel-in{padding-bottom:110px}
+.pop-box.chwin{text-align:center;max-width:min(94%,26em)}
+.chw img{width:118px;height:118px;border-radius:50%;display:block;margin:0 auto .5em;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--primary)}
+.chw h2{font-size:1.5em;font-weight:800;color:var(--ink);letter-spacing:-.5px;margin:.35em 0 .3em}
+.chw-s{font-weight:700;color:var(--ink)}
+.chw-d{font-size:.86em;color:var(--steel)}
+.chw .pop-btns{justify-content:center}
+html.thumb .cheer{display:none!important}
+@media (max-width:920px){.cheer{right:10px;bottom:10px}.ch-av{width:58px;height:58px}.ch-av img{left:5px;top:5px;width:48px;height:48px}.ch-ring{width:58px;height:58px}}
+@media print{.cheer{display:none!important}}
 
 @media (max-width:920px){
  main{display:block;height:auto}
@@ -3098,9 +3124,9 @@ defLab('eclipse', {
     E.label(L, '지구', earth, { cls: 'c2', name: true, up: 2.15 });
     E.label(L, '달', moon, { cls: 'c3', name: true, up: .9 });
     /* 월식 원뿔 이름표(일식은 지구 위 핀 이름표가 같은 색으로 대신한다) */
-    const lbUe = V3(-2.6, 0, 0), lbPe = V3(-3.9, -(RE + PE_K * 3.9) * .86, 0);
-    E.label(L, '본그림자', lbUe, { cls: 'rg ru sm', name: true, dy: -22, when: () => !isS() });
-    E.label(L, '반그림자', lbPe, { cls: 'rg rp sm', name: true, when: () => !isS() });
+    const lbUe = V3(-3.0, 0, 0), lbPe = V3(-3.6, 0, 0);          /* 화살표가 가리킬 곳(반그림자 쪽은 매 장면 띠 가운데로 옮김) */
+    const lbUL = E.label(L, '본그림자', lbUe, { cls: 'rg ru sm', name: true, when: () => !isS() });
+    const lbPL = E.label(L, '반그림자', lbPe, { cls: 'rg rp sm', name: true, when: () => !isS() });
     E.label(L, '밤인 지역 <i>어디서나 월식이 보인다</i>', V3(-RE * .55, -RE * .9, 0), { cls: 'c2 sm', name: true, dy: 34, when: () => !isS() });
 
     /* 작은 창: 일식은 2D 그림, 월식은 지구에서 달을 보는 카메라 */
@@ -3168,13 +3194,62 @@ defLab('eclipse', {
         ? '<span class="t">그림 7-9 · 일식</span>달이 <b class="k3">삭</b>의 위치에 와서 <b class="k1">태양</b> – <b class="k3">달</b> – <b class="k2">지구</b>가 순서대로 일직선에 놓이면, 달의 그림자가 닿는 곳에서 태양이 가려져 보여요. 검은 <b>본그림자</b> 속에서는 <b>개기일식</b>, 회색 <b>반그림자</b> 속에서는 <b>부분일식</b>이 보입니다.' + T
         : '<span class="t">그림 7-9 · 월식</span>달이 <b class="k3">망</b>의 위치에 와서 <b class="k1">태양</b> – <b class="k2">지구</b> – <b class="k3">달</b>이 순서대로 일직선에 놓이면, 달이 지구의 그림자 속으로 들어가 가려져요. 지구의 <b>본그림자</b>에 완전히 들어가면 <b>개기월식</b>, 일부만 들어가면 <b>부분월식</b>이에요.' + T;
     }
-    /* 핀 이름표: 화면에서 지구 중심 → 핀 방향으로 바깥에 놓아 세 개가 서로 겹치지 않게 한다 */
-    const pe = V3(), pq = V3();
+    /* ── 그림자 이름표는 그림자 원뿔 바깥에 두고 화살표로 가리킨다(글자가 그림자를 가리지 않게) ──
+       화면에서 그림자 축에 수직인 방향으로, 반그림자 테두리보다 더 바깥에 이름표를 놓는다 */
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const ldSvg = document.createElementNS(SVGNS, 'svg'); ldSvg.setAttribute('class', 'leaders');
+    ldSvg.innerHTML = '<defs>' + [['ru', '#ff6b8a'], ['rp', '#ffd166'], ['ro', '#e8edf7']].map(c => '<marker id="ldA' + c[0] + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="' + c[1] + '"/></marker>').join('') + '</defs>';
+    E.labelBox.insertBefore(ldSvg, E.labelBox.firstChild);
+    L.onShow = () => { ldSvg.style.display = ''; }; L.onHide = () => { ldSvg.style.display = 'none'; };
+    const ldOf = () => { const l = document.createElementNS(SVGNS, 'line'); l.setAttribute('stroke-width', '2.2'); l.setAttribute('stroke-linecap', 'round'); ldSvg.appendChild(l); return l; };
+    const pinLd = pins.map(ldOf), lunLd = [ldOf(), ldOf()];
+    const sp = V3(), sA = { x: 0, y: 0 }, sB = { x: 0, y: 0 }, sC = { x: 0, y: 0 }, sE = { x: 0, y: 0 }, sP = { x: 0, y: 0 }, wv = V3(), cw = V3(), ax = V3();
+    const scr = (v, o) => { sp.copy(v).project(L.camera); o.x = (sp.x * .5 + .5) * E.w; o.y = (-sp.y * .5 + .5) * E.h; o.z = sp.z; return o; };
+    /* 축 위 점 c 에서 반지름 r 인 원뿔 단면의 화면 반폭(px)과 화면 수직 방향 */
+    function coneAt(c, dir, r) {
+      wv.crossVectors(dir, cw.copy(L.camera.position).sub(c)); if (wv.lengthSq() < 1e-8) wv.set(0, 1, 0); wv.normalize();
+      scr(c, sC); scr(cw.copy(c).addScaledVector(wv, r), sE);
+      const nx = sE.x - sC.x, ny = sE.y - sC.y, h = Math.hypot(nx, ny) || 1; return { h: h, nx: nx / h, ny: ny / h };
+    }
+    /* 이름표 lb 를 화면 좌표 (x,y) 에 두고, 이름표 가장자리에서 목표점 (tx,ty) 까지 화살표 선 ln 을 긋는다 */
+    function leader(lb, ln, x, y, tx, ty, code) {
+      const show = lb.el.style.display !== 'none' && sP.z < 1;
+      lb.o.dx = x - tx; lb.o.dy = y - ty;
+      const dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy), hw = lb.el.offsetWidth / 2 + 4, hh = lb.el.offsetHeight / 2 + 4;
+      const t = Math.min(dx ? hw / Math.abs(dx) : 9, dy ? hh / Math.abs(dy) : 9);
+      if (!show || t >= .92 || d < 12) { ln.setAttribute('visibility', 'hidden'); return; }
+      ln.setAttribute('visibility', 'visible');
+      ln.setAttribute('x1', (x + dx * t).toFixed(1)); ln.setAttribute('y1', (y + dy * t).toFixed(1));
+      ln.setAttribute('x2', (tx - dx / d * 3).toFixed(1)); ln.setAttribute('y2', (ty - dy / d * 3).toFixed(1));
+      ln.setAttribute('stroke', { ru: '#ff6b8a', rp: '#ffd166', ro: '#e8edf7' }[code]); ln.setAttribute('marker-end', 'url(#ldA' + code + ')');
+      ln.setAttribute('stroke-dasharray', code === 'ro' ? '5 4' : '');
+    }
+    const GAP = 40;
     function pinLabels() {
-      if (!isS()) return;
-      pe.set(0, 0, 0).project(L.camera);
-      pins.forEach(p => { pq.copy(p.position).project(L.camera); let x = (pq.x - pe.x) * E.w / 2, y = -(pq.y - pe.y) * E.h / 2; const n = Math.hypot(x, y);
-        if (n < 6) { x = 0; y = -1; } else { x /= n; y /= n; } const o = p.userData.lb.o; o.dx = x * 56; o.dy = y * 28; });
+      if (isS()) {
+        lunLd.forEach(l => l.setAttribute('visibility', 'hidden'));
+        /* 달 → 지구 쪽 축의 60% 자리에서 반그림자 단면 반폭을 재고, 그보다 바깥에 이름표 둘(위·아래)을 둔다 */
+        const f = .6; ax.copy(mp).addScaledVector(u, len * f);
+        const cs = coneAt(ax, u, RMo + (RHO_P - RMo) * f), base = { x: sC.x, y: sC.y };
+        scr(pins[1].position, sP); let s1 = Math.sign(cs.nx * (sP.x - base.x) + cs.ny * (sP.y - base.y)); if (!s1 || Math.abs(cs.nx * (sP.x - base.x) + cs.ny * (sP.y - base.y)) < 3) s1 = cs.ny < 0 ? 1 : -1;
+        const side = [-s1, s1];
+        pins.forEach((p, i) => {
+          const lb = p.userData.lb, code = REG[pinReg[i]][1]; scr(p.position, sP);
+          let x, y;
+          if (i < 2) { const k = side[i] * (cs.h + GAP); x = base.x + cs.nx * k; y = base.y + cs.ny * k; }
+          else { scr(V3(0, 0, 0), sA); let rx = sP.x - sA.x, ry = sP.y - sA.y; const n = Math.hypot(rx, ry) || 1; x = sP.x + rx / n * 92; y = sP.y + ry / n * 50; }
+          leader(lb, pinLd[i], x, y, sP.x, sP.y, code);
+        });
+      } else {
+        pinLd.forEach(l => l.setAttribute('visibility', 'hidden'));
+        /* 월식: 본그림자 이름표는 위, 반그림자 이름표는 아래. 화살표는 원뿔 속을 가리킨다 */
+        ax.set(-1, 0, 0);
+        const cu = coneAt(lbUe, ax, RE + PE_K * 3.0), bu = { x: sC.x, y: sC.y }, up = cu.ny < 0 ? 1 : -1;
+        scr(lbUe, sP); leader(lbUL, lunLd[0], bu.x + cu.nx * up * (cu.h + GAP), bu.y + cu.ny * up * (cu.h + GAP), sP.x, sP.y, 'ru');
+        const rU = RE - UM_K * 3.6, rP = RE + PE_K * 3.6, cp = coneAt(V3(-3.6, 0, 0), ax, rP), bp = { x: sC.x, y: sC.y }, upP = cp.ny < 0 ? 1 : -1;
+        lbPe.set(-3.6, 0, 0).addScaledVector(wv, -upP * (rU + rP) / 2);          /* 아래쪽 반그림자 띠 한가운데 */
+        scr(lbPe, sP); leader(lbPL, lunLd[1], bp.x - cp.nx * upP * (cp.h + GAP), bp.y - cp.ny * upP * (cp.h + GAP), sP.x, sP.y, 'rp');
+      }
     }
     /* 원뿔 테두리 선은 카메라가 움직일 때마다 다시 긋는다 */
     function sil() {
@@ -3612,7 +3687,7 @@ function initOX() {
       if (!b.dataset.v || S.ox[lab + b.dataset.i]) return;
       S.ox[lab + b.dataset.i] = b.dataset.v; save();
       if (b.dataset.v === OX[lab][b.dataset.i][1]) A.pop(); else A.no();
-      renderOX(card); progress();
+      renderOX(card); progress(); Cheer.answer(b.dataset.v === OX[lab][b.dataset.i][1], lab);
     });
   });
 }
@@ -3808,7 +3883,7 @@ function initCQ() {
       const lab = box.dataset.lab, s = +box.dataset.sec, i = +b.dataset.i, k = +b.dataset.k, it = CQ[lab][s][i];
       S.cq[cqKey(lab, s, i)] = k; save();
       if (k === it.a) A.pop(); else A.no();
-      renderCQ(box); progress();
+      renderCQ(box); progress(); Cheer.answer(k === it.a, lab);
     });
   });
 }
@@ -4139,6 +4214,113 @@ const FIG = (() => {
   };
 })();
 
+/* ═══════════════════════ 응원 캐릭터 — 승재쌤 아이콘이 문제 푸는 걸 놀리듯 응원한다 ═══════════════════════
+   오른쪽 아래 동그란 얼굴 + 전체 진행 고리(모든 차시의 개념 확인 + OX).
+   답을 고를 때 · 연속 정답/오답 · 차시 절반/완료 · 한참 안 풀 때 말풍선이 뜬다. 모든 차시를 다 풀면 「완주 인증」 창.
+   저장: S.ch = { hi: 처음 인사 본 적 } */
+const Cheer = (() => {
+  const IMG = 'data:image/webp;base64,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';   /* 승재쌤 아이콘(강사소개 profile.webp 를 176px 로 줄임) */
+  const SAY = {
+    hi: ['왔어? 여기 문제 다 풀면 선생님이 인정해 준다. 진짜로.'],
+    back: ['또 왔네? {left}문제 남았다. 오늘 끝내 보자.', '어서 와. 남은 문제 {left}개가 기다리고 있었어.'],
+    ok: ['오, 맞혔네? 찍은 거 아니지?', '어쭈, 제법인데?', '정답. 이 정도는 껌이지?', '맞았어. 근데 다음 건 좀 어려울걸?', '오케이, 이대로 쭉 가자.', '뭐야, 왜 잘해?'],
+    no: ['땡! 괜찮아, 틀려야 기억에 남아.', '아깝다~ 아래 설명 읽고 가자.', '에이, 이거 시험에 나온다?', '틀렸네? 위에 3D 한 번 돌려 보고 와.', '괜찮아. 지금 틀린 건 시험 땐 안 틀린다.'],
+    s3: ['3연속 정답! 오늘 뭐 먹었어?'],
+    s5: ['5연속?! 이러다 선생님보다 잘하겠는데?'],
+    s8: ['8연속… 혹시 답 외워 왔어?'],
+    n3: ['잠깐! 3D 장면부터 다시 보고 오자. 그럼 바로 풀려.'],
+    half: ['벌써 반! 나머지 반만 하면 이 차시 끝.'],
+    lab: ['이 차시 끝! 탭에 ✓ 붙은 거 봤어? 다음 차시도 가 보자.', '다 풀었네? 인정. 다음 차시로 가자.'],
+    idle: ['문제는 안 풀고 3D만 돌리는 거 다 보인다?', '돌려 보기만 하면 점수 안 올라간다? 아래 문제도 풀어 보자.'],
+    near: ['거의 다 왔어! {left}문제만 더.'],
+    tap0: ['아직 0문제… 오늘 시작해 볼까?'],
+    tap: ['전체 {n}문제 중 {done}문제 풀었어. {left}문제 남았다!', '{pct}% 왔다. 끝까지 가면 완주 인증 나온다?'],
+    done: ['다 풀었잖아? 인증 다시 볼래?']
+  };
+  const RING = 2 * Math.PI * 33;
+  let el, bub, av, num, fg, tmr = 0, last = {}, ok = 0, no = 0, idleLab = '', idleT = 0, teased = {}, wasAll = false;
+  const labs = () => Object.values(PARTS).flat().map(x => x[0]);
+  function total() {
+    let n = 0, done = 0, good = 0;
+    labs().forEach(l => {
+      const c = cqCount(l); n += c.n; done += c.done; good += c.ok;
+      (OX[l] || []).forEach((it, i) => { n++; const v = S.ox[l + i]; if (v) { done++; if (v === it[1]) good++; } });
+    });
+    return { n, done, ok: good, left: n - done, pct: n ? Math.round(done / n * 100) : 0 };
+  }
+  function pick(k) { const a = SAY[k]; let i = Math.floor(Math.random() * a.length); if (a.length > 1 && i === last[k]) i = (i + 1) % a.length; last[k] = i; return a[i]; }
+  function say(k, ms) {
+    if (!el) return;
+    const t = total(); let s = pick(k);
+    Object.keys(t).forEach(x => { s = s.split('{' + x + '}').join(t[x]); });
+    bub.textContent = s; bub.hidden = false; bub.style.animation = 'none'; void bub.offsetWidth; bub.style.animation = '';
+    av.classList.remove('hop'); void av.offsetWidth; av.classList.add('hop');
+    clearTimeout(tmr); tmr = setTimeout(() => { bub.hidden = true; }, ms || 4200);
+  }
+  function ring() {
+    if (!el) return; const t = total();
+    fg.style.strokeDashoffset = (RING * (1 - (t.n ? t.done / t.n : 0))).toFixed(1);
+    num.textContent = t.done + '/' + t.n;
+    av.setAttribute('aria-label', '선생님 응원 · 전체 ' + t.n + '문제 중 ' + t.done + '문제 풂');
+    return t;
+  }
+  /* 완주 인증 */
+  function win() {
+    const t = total(), d = new Date();
+    const box = Pop.open('<div class="chw"><img src="' + IMG + '" alt=""><span class="goal-k">완주 인증</span><h2>태양계 3D 올인원 완주!</h2>'
+      + '<p>개념 확인과 OX <b>' + t.n + '문제</b>를 끝까지 다 풀었어요. 맞힌 문제는 <b>' + t.ok + '개</b>예요.</p>'
+      + '<p class="chw-s">「진짜 다 풀었네? 인정. 시험 날 이 기억 그대로 가져가자.」</p>'
+      + '<p class="chw-d">' + d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. · 이 화면을 선생님에게 보여 주세요</p>'
+      + '<div class="pop-btns"><button class="pbtn main" type="button" data-a="ok">고마워요, 쌤!</button></div></div>', { cls: 'chwin' });
+    if (box) $('[data-a="ok"]', box).addEventListener('click', () => Pop.close());
+  }
+  /* 문제 하나를 풀었을 때(개념 확인·OX 둘 다) */
+  function answer(good, lab) {
+    if (!el) return;
+    idleT = 0;
+    const t = ring(), d = labDone(lab), prev = d.done - 1;
+    if (good) { ok++; no = 0; } else { no++; ok = 0; }
+    if (!t.left) { if (!wasAll) { wasAll = true; bub.hidden = true; setTimeout(win, 700); } return; }
+    wasAll = false;
+    if (d.done >= d.n) return say('lab', 5200);
+    if (t.left <= 5) return say('near');
+    if (prev < d.n / 2 && d.done >= d.n / 2) return say('half');
+    if (good && (ok === 3 || ok === 5 || ok === 8)) return say('s' + ok);
+    if (!good && no === 3) return say('n3', 5200);
+    if (Math.random() < (good ? .72 : .9)) say(good ? 'ok' : 'no');
+  }
+  /* 한참 동안 문제를 안 풀면 한 번 놀린다(차시마다 한 번) */
+  function tick() {
+    const rev = $('.rev.on'); if (!rev) return;
+    const lab = rev.dataset.lab;
+    if (lab !== idleLab) { idleLab = lab; idleT = 0; return; }
+    idleT += 5;
+    if (idleT < 55 || teased[lab] || !bub.hidden || Pop.isOpen || (typeof Tour !== 'undefined' && Tour.state !== 'off') || document.hidden) return;
+    const d = labDone(lab); if (d.done >= d.n) return;
+    teased[lab] = 1; say('idle', 5200);
+  }
+  function init() {
+    if (document.documentElement.classList.contains('thumb')) return;
+    el = document.createElement('div'); el.className = 'cheer';
+    el.innerHTML = '<div class="ch-bub" role="status" aria-live="polite" hidden></div>'
+      + '<button class="ch-av" type="button"><svg class="ch-ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="bg" cx="36" cy="36" r="33"/><circle class="fg" cx="36" cy="36" r="33"/></svg>'
+      + '<img alt="" src="' + IMG + '"><b class="ch-n"></b></button>';
+    document.body.appendChild(el);
+    bub = $('.ch-bub', el); av = $('.ch-av', el); num = $('.ch-n', el); fg = $('.ch-ring .fg', el);
+    fg.style.strokeDasharray = RING.toFixed(1);
+    const t = ring(); wasAll = !t.left;
+    av.addEventListener('click', () => { const t = total(); if (!t.left) { win(); return; } say(t.done ? 'tap' : 'tap0'); });
+    bub.addEventListener('click', () => { bub.hidden = true; });
+    if (!S.ch) S.ch = {};
+    setTimeout(() => {
+      if (!S.ch.hi) { S.ch.hi = 1; save(); say('hi', 5600); }
+      else if (t.done && t.left) say('back', 5000);
+    }, 3500);
+    setInterval(tick, 5000);
+  }
+  return { init, answer, ring, say };
+})();
+
 /* ═══════════════════════ 탭 · 문제 진도 · 시작 ═══════════════════════ */
 const PARTS = {
   p1: [['bodies', '천체 여섯 가지'], ['planets', '지구형 행성 VS 목성형 행성']],
@@ -4182,6 +4364,7 @@ function progress() {
     const done = all.every(x => x.n > 0 && x.done >= x.n);
     b.classList.toggle('done', done); $('.sn', b).textContent = done ? '✓' : b.dataset.tab.slice(1);
   });
+  Cheer.ring();
 }
 function resetLab(rev) {
   const lab = rev.dataset.lab;
@@ -4216,7 +4399,7 @@ function boot() {
   }
   Pop.init(); Tour.init();
   delete S.cz; delete S.lv;                       /* 예전 판의 빈칸 기록은 더 쓰지 않는다 */
-  initCQ(); initOX(); initFAQ(); applyFz(); applySnd(); progress();
+  initCQ(); initOX(); initFAQ(); applyFz(); applySnd(); progress(); Cheer.init();
   $('#btnGoal').addEventListener('click', () => { const rev = $('.rev.on'); if (rev) { Tour.stop(); showGoal(rev.dataset.lab); } });
   $$('#tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
